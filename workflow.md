@@ -51,7 +51,7 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
    ```
    Cambia `app/package.json`, `app/package-lock.json`, `worker/pyproject.toml`, `worker/shinobi_worker/__init__.py` y `worker/uv.lock` (en el worker con la forma PEP 440: `0.2.0a1`).
 2. Escribe las novedades en `lanzamientos/notas/<X.Y.Z>/<versión>.md` (plantilla de la [spec 09 §3](ux/09-descarga-e-instalacion.md#3-notas-de-cada-release), con "Sin probar en esta versión"). Son **obligatorias**: con una etiqueta, el workflow falla si no existen o si conservan una línea `> Borrador`. «Qué cambió», «Todos los cambios» y «Compilación» los añade el workflow debajo.
-3. Con todo en `develop`, ensaya con `gh workflow run empaquetado.yml --ref develop`: genera los instaladores sin crear la *Release* de la versión. El resumen de la ejecución muestra los instaladores, `SHA256SUMS.txt` y las notas tal como saldrán; el artefacto `publicacion-<versión>` los contiene. El usuario prueba los instaladores; si algo falla, se corrige en una rama, se integra en `develop` y se repite el ensayo.
+3. Con todo en `develop`, ensaya con `gh workflow run empaquetado.yml --ref develop`: genera los instaladores sin crear la *Release* de la versión. El resumen de la ejecución muestra los instaladores, `SHA256SUMS.txt` y las notas tal como saldrán; el artefacto `publicacion-<versión>` los contiene. El usuario prueba los instaladores; si algo falla, se corrige en una rama, se integra en `develop` y se repite el ensayo. **Son los mismos archivos que se publicarán** ([ADR 0034](adr/0034-publicar-los-instaladores-del-ensayo.md)): se guardan 30 días, y cualquier cambio posterior en `develop` o `main`, también en las notas, obliga a repetir el ensayo.
 4. Con el ensayo aprobado por el usuario, abre el PR de `develop` a `main` y fusiónalo. La etiqueta tiene que apuntar a un commit contenido en `main`; si no, el workflow falla sin construir.
 5. Crea y sube la etiqueta anotada sobre ese commit:
    ```sh
@@ -59,7 +59,7 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
    git tag -a v0.2.0-alpha.1 -m "Shinobi Karaoke 0.2.0-alpha.1"
    git push origin v0.2.0-alpha.1
    ```
-6. Sigue la ejecución (`gh run watch`). Si todo pasa, aparece la *Release* con los 2 instaladores, `SHA256SUMS.txt`, las notas y los archivos de código fuente. Si falla antes de `publicar`, no se ha publicado nada: corrige, sube la siguiente versión y etiqueta de nuevo (no muevas la etiqueta si ya hay *Release*).
+6. Sigue la ejecución (`gh run watch`). No construye nada: busca el ensayo de ese código, comprueba sus sumas y su certificado, y crea la *Release* con los 2 instaladores, `SHA256SUMS.txt`, las notas y los archivos de código fuente. Si falla antes de `publicar`, no se ha publicado nada. Sin ensayo válido, ensaya en `develop` y relanza la ejecución; si hay que cambiar código, corrige y etiqueta de nuevo (no muevas la etiqueta si ya hay *Release*).
 
 7. Justo después de publicar `vX.Y.Z-pre.N`, sube `develop` a la siguiente previa (`-pre.N+1`) con `npm run version:subir` y abre un PR propio hacia `develop` ([ADR 0020](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md), fase 10 §2). Así ningún ensayo lleva el número de una versión ya publicada.
 
