@@ -7,6 +7,7 @@
 - 0.2.0, fase 3 (2026-11-09): sección «Temas» con el tema predeterminado y la gestión del catálogo; «Volver» regresa a la vista de origen. Ver [Fase 3 · Temas y biblioteca](#fase-3-de-020--temas-y-biblioteca). Respondidas: [0052](../preguntas/0052-predeterminado-y-canciones-que-dependen-de-el.md) (A1, B1, C1) y [0055](../preguntas/0055-textos-de-predeterminado-anterior-y-ajustes-de-la-fase-3.md) (textos de «Tema predeterminado anterior», aviso de referencias que faltan).
 - 0.2.0, fase 4 (2026-11-11): sección «Reproductor» con la duración de la cuenta entre canciones de la cola ([0049](../preguntas/0049-politica-cola-de-reproduccion.md): configurable, 4 s por defecto). Ver [Fase 4 de 0.2.0 — ventana secundaria y cola](#fase-4-de-020--ventana-secundaria-y-cola).
 - 0.2.0, fase 10 (2026-11-21): **número de compilación** `<versión>-<N>` en «Acerca de» (con el canal y el commit, y [Copiar versión]) y **línea de versión** común a todos los «Copiar detalles» y a «Copiar información para soporte». Ver [Fase 10 de 0.2.0 — número de compilación](#fase-10-de-020--número-de-compilación). Pregunta abierta: [0142](../preguntas/0142-numero-de-compilacion-canal-de-desarrollo-y-notas.md) (origen de N, commit y canal; provisional tomado).
+- 2026-12-26: se retira el canal `desarrollo` ([ADR 0033](../adr/0033-windows-y-mac-sin-canal-de-desarrollo.md)). Quedan `publicada` y `local`; un ensayo del CI se ve como una versión publicada.
 
 ## Objetivo
 Una vista mínima para: (1) ver **con qué modelo se separa la voz** y, solo si se usa el modelo Rápido, **volver al modelo Calidad** (decisión del usuario, 0019: no se puede elegir modo; Rápido solo se ofrece tras un fallo de Calidad, specs 01 y 04); (2) consultar **Acerca de / Licencias** (obligatorio: GPL-3.0 y créditos de terceros) y releer el aviso de YouTube. Nada más en el MVP.
@@ -137,6 +138,7 @@ Una vista mínima para: (1) ver **con qué modelo se separa la voz** y, solo si 
 | `aj.acerca.titulo` | Acerca de Shinobi Karaoke |
 | `aj.acerca.version` | Versión {v} · Software libre con licencia GPL-3.0 o posterior. |
 | `aj.acerca.botones` | Ver licencia · Créditos y licencias de terceros · Web del proyecto · Aviso sobre YouTube · Abrir carpeta de datos · Copiar información para soporte |
+| `aj.acerca.autores` | Creado por Diego Jimenez (Gogo677) y Gilberto Monroy (GilSensei). |
 | `aj.acerca.creditos` | Letras: LRCLIB (lrclib.net). Separación: audio-separator y MelBand RoFormer (Kimberley Jensen); modelo Rápido: comunidad UVR. |
 
 ## Criterios de aceptación
@@ -352,7 +354,7 @@ Esta sección **amplía** el bloque «Acerca de» (también el diálogo Acerca d
 |---|---|
 | **Número de compilación** | `<versión>-<N>`: la versión de `app/package.json` del commit construido, un guion y N, el número de commits de su historial. Ejemplo: `0.2.0-alpha.2-1234`. Lo que se ve y se copia es siempre esta cadena; nunca se separa en dos datos. |
 | **Commit** | Hash corto del commit construido (7 caracteres, provisional 0142), p. ej. `3f9c2a1`. Va siempre junto al número allí donde se copia: dos ramas pueden dar el mismo N. |
-| **Canal** | De dónde sale la compilación. `publicada`: construida por la etiqueta de una versión (`v0.2.0-alpha.2`) y publicada en las *Releases* del repositorio principal. `desarrollo`: construida por el CI sin etiqueta (compilación nocturna de `develop` en `shinobi-karaoke-builds`, o ensayo del workflow). `local`: construida en el equipo de quien desarrolla (`npm run dev`, `npm run empaquetar`); **no lleva número**. |
+| **Canal** | De dónde sale la compilación. `publicada`: construida por la etiqueta de una versión (`v0.2.0-alpha.2`) o por el ensayo que la precede. `local`: construida en el equipo de quien desarrolla (`npm run dev`, `npm run empaquetar`); **no lleva número**. |
 | **Previa** | Una versión `publicada` con sufijo (`-alpha.N`, `-beta.N`, `-rc.N`). Se deduce del número; no es otro canal. |
 | **Identificador de compilación** | Cadena única que se copia en todos los sitios: `{número} ({canal}, commit {hash})`. Ver `aj.compilacion.id`. |
 
@@ -374,14 +376,6 @@ Bloque «Acerca de» de una **versión preliminar publicada**:
 │  Versión publicada · commit 8d41b07                 [ Copiar versión ]   │
 ```
 
-**Compilación de desarrollo** (canal `desarrollo`):
-```
-│  Versión 0.2.0-alpha.3-1260 · Software libre con licencia GPL-3.0 o      │
-│  posterior.                                                              │
-│  ⚠ Compilación de desarrollo: no es una versión publicada y puede        │  aviso (color `aviso`, icono ⚠)
-│    fallar. · commit 9e07c55                         [ Copiar versión ]   │
-```
-
 **Compilación local** (canal `local`, sin número):
 ```
 │  Versión 0.2.0-alpha.3 · Software libre con licencia GPL-3.0 o posterior.│
@@ -393,7 +387,7 @@ Bloque «Acerca de» de una **versión preliminar publicada**:
 | Elemento | Comportamiento |
 |---|---|
 | **Línea de versión** (`aj.acerca.version`) | `{v}` es el número de compilación; en `local`, solo la versión. El número va en `t-cuerpo` como el resto de la línea (no monoespaciado: se lee como una versión). El texto es **seleccionable** con el ratón (`user-select: text`) y se puede copiar con Ctrl/Cmd + C. |
-| **Línea de canal** | Justo debajo, en `t-pequeno`. `publicada` sin sufijo: `aj.acerca.canal.publicada` en `texto-2`. `publicada` con sufijo: `aj.acerca.canal.previa` en `texto-2`. `desarrollo`: `aj.acerca.canal.desarrollo` en color `aviso` con icono ⚠ (decorativo, `aria-hidden`; el texto ya lo dice). `local`: `aj.acerca.canal.local` en `texto-3`. El hash va en fuente monoespaciada. El commit **no es un enlace**: abrir GitHub no ayuda a quien usa la app, y quien lo necesita lo pega en una incidencia. |
+| **Línea de canal** | Justo debajo, en `t-pequeno`. `publicada` sin sufijo: `aj.acerca.canal.publicada` en `texto-2`. `publicada` con sufijo: `aj.acerca.canal.previa` en `texto-2`. `local`: `aj.acerca.canal.local` en `texto-3`. El hash va en fuente monoespaciada. El commit **no es un enlace**: abrir GitHub no ayuda a quien usa la app, y quien lo necesita lo pega en una incidencia. |
 | **Copiar versión** | Botón fantasma pequeño, al final de la línea de canal (en ventanas estrechas pasa a la línea siguiente, alineado a la izquierda). Copia `aj.acerca.copiado`: `Shinobi Karaoke {identificador}` (una sola línea, la misma que encabeza «Copiar información para soporte»). Toast `aj.acerca.toast.version`. Si el portapapeles falla, toast `error` `aj.acerca.toast.versionError`. El foco se queda en el botón. |
 | **Copiar información para soporte** | Sin cambios salvo la **primera línea**, que pasa de `Shinobi Karaoke {versión}` a `Shinobi Karaoke {identificador}`. El resto de líneas y su orden no cambian. |
 | **«Copiar detalles» (todas las specs)** | Ver [«Línea de versión en los detalles copiados»](#línea-de-versión-en-los-detalles-copiados). |
@@ -414,13 +408,13 @@ Versión: 0.2.0-alpha.2-1234 (publicada, commit 3f9c2a1)
 - Nunca incluye rutas, nombres de usuario ni el título de las canciones más allá de lo que ya copiaba cada spec.
 - La línea sale de una **sola función compartida** (la misma que da `{identificador}`), para que los 9 sitios no puedan divergir.
 
-Ejemplo, error de exportación (spec 10) en una compilación de desarrollo:
+Ejemplo, error de exportación (spec 10):
 ```text
 ERROR_INTERNO: El codificador terminó con un error.
 Perfil: 1920 × 1080 · 30 FPS · Solo instrumental
 Formato: MKV (AV1 + Opus)
 Posición: 1:23 de 3:45
-Versión: 0.2.0-alpha.3-1260 (desarrollo, commit 9e07c55)
+Versión: 0.2.0-alpha.3-1260 (publicada, commit 9e07c55)
 ```
 
 ### Estados
@@ -428,14 +422,13 @@ Versión: 0.2.0-alpha.3-1260 (desarrollo, commit 9e07c55)
 |---|---|
 | Publicada estable | Número + `aj.acerca.canal.publicada`. |
 | Publicada previa | Número + `aj.acerca.canal.previa`. |
-| Desarrollo | Número + `aj.acerca.canal.desarrollo` en `aviso`. |
 | Local | Solo la versión + `aj.acerca.canal.local` (con o sin commit). |
 | Cargando | Sin líneas de versión ni botón (como hoy). |
 | Error al copiar | Toast `aj.acerca.toast.versionError`; nada más cambia. |
 
 ### Accesibilidad
 - La línea de canal es texto normal, no un `role="status"`: no cambia mientras la vista está abierta.
-- El canal `desarrollo` no se comunica solo con color: el texto dice «Compilación de desarrollo». `aviso` sobre `fondo-1` da 10,1:1 y `texto-3` 6,1:1 (sistema visual).
+- `texto-3` sobre `fondo-1` da 6,1:1 (sistema visual).
 - [Copiar versión] tiene nombre accesible `aj.acerca.copiarVersion.aria`, que incluye el número para que se oiga qué se copia. El toast se anuncia con el gestor de toasts (`aria-live="polite"`).
 
 ### Microcopy (fase 10, Acerca de)
@@ -444,25 +437,24 @@ Versión: 0.2.0-alpha.3-1260 (desarrollo, commit 9e07c55)
 | `aj.acerca.version` | Versión {v} · Software libre con licencia GPL-3.0 o posterior. ({v}: número de compilación, o la versión sola en `local`. **Sustituye** al de la fase 0) |
 | `aj.acerca.canal.publicada` | Versión publicada · commit {hash} |
 | `aj.acerca.canal.previa` | Versión preliminar publicada · commit {hash} |
-| `aj.acerca.canal.desarrollo` | Compilación de desarrollo: no es una versión publicada y puede fallar. · commit {hash} |
 | `aj.acerca.canal.local` | Compilación local, sin número de compilación · commit {hash} · (sin commit) Compilación local, sin número de compilación |
 | `aj.acerca.copiarVersion` | Copiar versión |
 | `aj.acerca.copiarVersion.aria` | Copiar versión {v} |
 | `aj.acerca.copiado` | Shinobi Karaoke {identificador} |
 | `aj.acerca.toast.version` | Versión copiada. |
 | `aj.acerca.toast.versionError` | No se pudo copiar la versión. |
-| `aj.compilacion.id` | {número} ({canal}, commit {hash}) · (local con commit) {versión} (local, sin número, commit {hash}) · (local sin commit) {versión} (local, sin número, sin commit) · (sin commit en otro canal) {número} ({canal}, sin commit). `{canal}` es literalmente `publicada`, `desarrollo` o `local`: es texto para incidencias y no se traduce ni cambia con la previa. |
+| `aj.compilacion.id` | {número} ({canal}, commit {hash}) · (local con commit) {versión} (local, sin número, commit {hash}) · (local sin commit) {versión} (local, sin número, sin commit) · (sin commit en otro canal) {número} ({canal}, sin commit). `{canal}` es literalmente `publicada` o `local`: es texto para incidencias y no se traduce ni cambia con la previa. |
 | `aj.detalles.version` | Versión: {identificador} |
 
 ### Criterios de aceptación de la fase 10 (Acerca de)
 - AC1. En una compilación construida por la etiqueta `v0.2.0-alpha.2` con N = 1234 y commit `3f9c2a1…`, Acerca de (en Ajustes y en el diálogo del primer arranque) muestra «Versión 0.2.0-alpha.2-1234 · Software libre…» y debajo «Versión preliminar publicada · commit 3f9c2a1». En una estable (`v0.3.0`), «Versión publicada · commit …».
-- AC2. En una compilación del CI sin etiqueta, la línea de canal es `aj.acerca.canal.desarrollo`, en color `aviso` con ⚠, y el número sigue el formato `<versión>-<N>`.
+- AC2. Retirado con el canal `desarrollo` (ADR 0033).
 - AC3. En `npm run dev`, la versión no lleva `-<N>` y la línea dice «Compilación local, sin número de compilación» (con «· commit …» solo si se conoce). Nunca aparecen `undefined`, `null`, `NaN` ni un número vacío (`0.2.0-alpha.3-`).
 - AC4. [Copiar versión] copia exactamente una línea, `Shinobi Karaoke 0.2.0-alpha.2-1234 (publicada, commit 3f9c2a1)`, y muestra `aj.acerca.toast.versionError` si el portapapeles falla. Es alcanzable con Tab y su nombre accesible incluye el número.
 - AC5. «Copiar información para soporte» empieza por la misma línea que copia [Copiar versión]; el resto del bloque no cambia (criterio 9).
 - AC6. Cada [Copiar detalles] de las specs 01, 02, 03, 04, 06, 07, 08 y 10 termina con `Versión: {identificador}` como última línea, una sola vez. El error de exportación ya no termina con «Versión: 0.2.0-alpha.1» sin número ni commit. Un test unitario de la función compartida cubre los cuatro casos de `aj.compilacion.id`.
 - AC7. El número y el hash de AC1 corresponden al commit construido: `git rev-list --count <hash>` da N y `git rev-parse --short=7` da el hash (comprobación de la tarea, según la respuesta a 0142).
-- AC8. Captura `docs/ux/revisiones/fase-10/ajustes-1280x800-100-acerca-{previa|desarrollo|local}.png`.
+- AC8. Captura `docs/ux/revisiones/fase-10/ajustes-1280x800-100-acerca-{previa|local}.png`.
 
 ## 0.2.2 · Feature 2 — Subrayar siempre lo ya cantado
 
@@ -528,11 +520,10 @@ Qué **no** hace: no descarga el instalador dentro de la app, no instala, no rei
 |---|---|---|
 | Publicada **estable** (sin sufijo) | Sí | Solo estables. |
 | Publicada **preliminar** (`-alpha.N`, `-beta.N`, `-rc.N`) | Sí | Preliminares y estables. |
-| **Desarrollo** (nocturna o ensayo del CI) | **No**: nunca se conecta para esto | — |
 | **Local** | **No** | — |
 
 - No hay forma de «apuntarse» a las preliminares desde una estable (decisión provisional): quien quiera probarlas las instala desde la página de versiones y, a partir de ahí, recibe avisos de preliminares.
-- Los borradores y las compilaciones de desarrollo (`shinobi-karaoke-builds`) nunca cuentan.
+- Los borradores nunca cuentan.
 
 ### Cuándo se comprueba
 | Momento | Regla |
@@ -540,7 +531,7 @@ Qué **no** hace: no descarga el instalador dentro de la app, no instala, no rei
 | **Al arrancar** | Poco después de mostrarse la ventana, sin retrasar el arranque, si el aviso está activado y han pasado **24 h** desde la última comprobación con respuesta. También durante el primer arranque. |
 | **Con la app abierta** | Cada 24 h desde la última comprobación con respuesta. |
 | **A mano** | «Buscar actualizaciones», en cualquier momento, **también con el aviso desactivado**. |
-| **Nunca** | Con el aviso desactivado (salvo a mano) y en compilaciones de desarrollo y locales. |
+| **Nunca** | Con el aviso desactivado (salvo a mano) y en compilaciones locales. |
 
 - Como mucho **una consulta automática al día** por instalación. Una consulta que falla no muestra nada y se reintenta más adelante (ADR 0023 §3). Al volver el equipo del reposo se aplica la misma regla de las 24 h.
 - La comprobación no bloquea nada: mientras dura no hay ningún indicador, salvo en la búsqueda a mano.
@@ -631,11 +622,10 @@ Bloque «Actualizaciones», dentro de «Acerca de», justo debajo de la línea d
 │    por su cuenta. Puedes buscarlas a mano.                               │
 ```
 
-**Compilación de desarrollo o local** (sin botón ni casilla)
+**Compilación local** (sin botón ni casilla)
 ```
 │  Actualizaciones                                                         │
-│  Las compilaciones de desarrollo no buscan versiones nuevas. Las         │  aj.act.desarrollo
-│  versiones publicadas están en la web del proyecto.                      │
+│  Las compilaciones locales no buscan versiones nuevas.                   │  aj.act.local
 ```
 
 **Aviso al principio de Ajustes**
@@ -658,13 +648,13 @@ Bloque «Actualizaciones», dentro de «Acerca de», justo debajo de la línea d
 | **Línea de estado** | Una de: `aj.act.alDia`, `aj.act.nueva`, `aj.act.nunca` (aún sin ninguna comprobación con respuesta). Muestra siempre el **último resultado conocido**, también sin conexión y tras reiniciar. Si la versión instalada alcanza o supera la disponible (se actualizó), pasa sola a «al día». |
 | **Etiqueta de preliminar** | `aj.act.nueva` añade «(versión preliminar)» si la versión nueva lleva sufijo. Una estable no lleva etiqueta. |
 | **Ver novedades** | Abre en el navegador la página de esa versión (`…/releases/tag/v{versión}`), con sus notas y sus archivos. |
-| **Descargar** | Abre en el navegador la **descarga directa del instalador de este sistema** para esa versión: Windows, `Shinobi-Karaoke-Windows-x64.exe`; Mac, `Shinobi-Karaoke-Mac-chip-Apple.dmg`; Linux, el AppImage si la app se está ejecutando como AppImage y el `.deb` si no (ADR 0023 §5). Si esa versión no trae ese archivo, abre la **página de la versión**. Después muestra el aviso en línea `aj.act.descargando` con [Guía de instalación] (abre `INSTALAR.md`, sección «Actualizar a una versión nueva»). La app **no** descarga nada por sí misma ni se cierra. El foco se queda en el botón. |
+| **Descargar** | Abre en el navegador la **descarga directa del instalador de este sistema** para esa versión: Windows, `Shinobi-Karaoke-Windows-x64.exe`; Mac, `Shinobi-Karaoke-Mac-chip-Apple.dmg` (ADR 0023 §5). Si esa versión no trae ese archivo, abre la **página de la versión**. Después muestra el aviso en línea `aj.act.descargando` con [Guía de instalación] (abre `INSTALAR.md`, sección «Actualizar a una versión nueva»). La app **no** descarga nada por sí misma ni se cierra. El foco se queda en el botón. |
 | **Buscar actualizaciones** | Botón fantasma. Al pulsarlo pasa a «Buscando…» (cargando, ancho fijo, `aria-disabled`) hasta tener respuesta (máximo 10 s). Con respuesta: actualiza la línea de estado y la fecha, y lo anuncia (`role="status"`). Con fallo: muestra `aj.act.error` bajo el último resultado conocido; desaparece con la siguiente comprobación con respuesta o al salir de Ajustes. Funciona con el aviso desactivado. |
 | **Fecha** | `aj.act.comprobado`: «hoy a las {hh:mm}», «ayer» o la fecha corta local. Tras un fallo a mano, `aj.act.ultima`. |
 | **Avisarme cuando haya una versión nueva** | Casilla, **marcada por defecto** (decisión provisional). Se guarda al cambiarla y persiste. Desmarcada: no hay consultas automáticas, y el punto de ⚙ y el aviso del principio de Ajustes no se muestran; la línea de estado conserva el último resultado y bajo la casilla aparece `aj.act.desactivado` en lugar de `aj.act.privacidad`. Volver a marcarla lanza una comprobación si han pasado 24 h. Fallo al guardar: la casilla vuelve a su valor y sale `aj.rep.toast.error`. |
 | **Aviso del principio de Ajustes** | Aviso en línea `info` con `aj.act.banner` y [Ver]: desplaza hasta «Actualizaciones» y pone el foco en su `h3` (`tabindex="-1"`). No se puede cerrar: desaparece al actualizar o al desactivar el aviso. |
 | **Punto de ⚙** | Decorativo. El botón pasa a llamarse `aj.act.tooltip` (tooltip y nombre accesible). Se apaga al abrir Ajustes. |
-| **Compilación de desarrollo o local** | El bloque solo muestra `aj.act.desarrollo` o `aj.act.local`. Sin botón, sin casilla, sin punto ni aviso, y sin ninguna conexión. La casilla guardada por una versión publicada en la misma carpeta de datos no se toca. |
+| **Compilación local** | El bloque solo muestra `aj.act.local`. Sin botón, sin casilla, sin punto ni aviso, y sin ninguna conexión. La casilla guardada por una versión publicada en la misma carpeta de datos no se toca. |
 | **Diálogo Acerca de del primer arranque** | Mismo bloque y mismos estados. No hay punto (no hay barra superior). |
 | **Sesión en otra pantalla** | El punto y el aviso solo existen en la ventana principal. La ventana del público no muestra nada. |
 | **Relación con el número de compilación** | El aviso nombra la **versión** («0.2.2-alpha.3»), sin `-<N>`: la app no conoce el número de la versión publicada sin descargarla. Se ve en las notas de esa versión («Compilación», spec 09 §3) y, una vez instalada, en la línea de versión. |
@@ -681,7 +671,7 @@ Bloque «Actualizaciones», dentro de «Acerca de», justo debajo de la línea d
 | Sin red o error, **automático** | **Nada**: ni mensaje, ni punto, ni cambio en lo que se veía. Queda en el registro de la app. |
 | Sin red o error, **a mano** | `aj.act.error` bajo el último resultado. |
 | Aviso desactivado | Casilla desmarcada + `aj.act.desactivado`; sin punto ni aviso. |
-| Desarrollo / local | Solo `aj.act.desarrollo` / `aj.act.local`. |
+| Local | Solo `aj.act.local`. |
 | Versión instalada mayor que todas las publicadas | Al día. |
 | Respuesta sin ninguna versión válida para el canal | Al día. |
 | Cargando la información del sistema | El bloque no se muestra hasta tener `sistema.info()`, como la línea de versión. |
@@ -713,7 +703,6 @@ Bloque «Actualizaciones», dentro de «Acerca de», justo debajo de la línea d
 | `aj.act.avisar` | Avisarme cuando haya una versión nueva |
 | `aj.act.privacidad` | Como mucho una vez al día, Shinobi Karaoke pregunta a GitHub, donde se publican las versiones, cuál es la última. No envía datos tuyos ni de tus canciones: solo el nombre y la versión de la app y los datos técnicos de cualquier petición web. GitHub ve tu dirección IP y el idioma de tu equipo, como cualquier web que visitas. |
 | `aj.act.desactivado` | El aviso está desactivado: Shinobi Karaoke no busca versiones nuevas por su cuenta. Puedes buscarlas a mano. |
-| `aj.act.desarrollo` | Las compilaciones de desarrollo no buscan versiones nuevas. Las versiones publicadas están en la web del proyecto. |
 | `aj.act.local` | Las compilaciones locales no buscan versiones nuevas. |
 | `aj.act.banner` | Hay una versión nueva: {versión}. — [Ver] |
 | `aj.act.tooltip` | Ajustes · hay una versión nueva (el tooltip conserva el atajo: «Ajustes · hay una versión nueva (Ctrl+,)») |
@@ -729,7 +718,7 @@ Si la feature 9 (copia de seguridad) no estuviera en la misma versión, la frase
 **Comprobación y canales**
 - F3-A1. En una compilación `publicada` con el aviso activado y sin comprobación previa, al arrancar se hace **una** consulta (doble HTTP); un segundo arranque antes de 24 h no hace ninguna; con la última comprobación a más de 24 h, hace una. La ventana principal es interactiva antes de que la consulta termine.
 - F3-A2. Con la versión instalada `0.2.2-alpha.1` y publicadas `v0.2.2-alpha.2`, `v0.2.1` y un borrador `v0.2.2-alpha.3`, la versión nueva es `0.2.2-alpha.2` con «(versión preliminar)». Con la instalada `0.2.1` (estable) y publicadas `v0.2.2-alpha.2` y `v0.2.1`, está al día; al publicarse `v0.2.2`, la versión nueva es `0.2.2` sin etiqueta. Con la instalada `0.2.2-rc.1` y publicada `v0.2.2`, la versión nueva es `0.2.2` (test unitario de la comparación con estos casos y con `alpha.10` > `alpha.9`).
-- F3-A3. En una compilación `desarrollo` y en una `local` no se hace ninguna consulta (el doble HTTP no recibe peticiones en 5 min ni al arrancar), el bloque muestra solo `aj.act.desarrollo` / `aj.act.local` y no hay botón, casilla, punto ni aviso.
+- F3-A3. En una compilación `local` no se hace ninguna consulta (el doble HTTP no recibe peticiones en 5 min ni al arrancar), el bloque muestra solo `aj.act.local` y no hay botón, casilla, punto ni aviso.
 - F3-A4. Una etiqueta que no cumple el formato de versiones del ADR 0020 se ignora; una respuesta vacía, mal formada o sin versiones válidas deja el estado «al día» o el anterior, sin error visible.
 
 **Privacidad**

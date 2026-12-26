@@ -20,7 +20,7 @@ El MVP se publica con **instaladores sin firmar** (decisión del usuario en la [
 **El texto final, los estados (sin versión / con versión), las capturas y las fuentes están en [09-descarga-e-instalacion.md](09-descarga-e-instalacion.md).** Esta parte solo resume su estructura y conserva la numeración que citan otros documentos:
 
 1. **Descargas por SO**, en orden fijo, sin detectar el SO del visitante (Markdown no puede). La de macOS se llama **"Descargar para Mac con chip Apple"**, con el requisito y **"¿Qué Mac tengo?"** siempre visibles debajo (Safari dice "Intel" también en los Mac con chip Apple, así que tampoco se podría detectar). Spec 09 §1.
-2. **Requisitos en una línea**: "Windows 10/11 de 64 bits, Mac con chip Apple y macOS 14 o posterior, o Linux de 64 bits · 8 GB de RAM · entre 4 y 10 GB libres según tu equipo (más unos 100 MB por canción) · conexión a internet la primera vez". Debajo: "Los Mac con procesador Intel no son compatibles por ahora." Spec 09 §1 y §2.
+2. **Requisitos en una línea**: "Windows 10/11 de 64 bits, o Mac con chip Apple y macOS 14 o posterior · 8 GB de RAM · entre 4 y 10 GB libres según tu equipo (más unos 100 MB por canción) · conexión a internet la primera vez". Debajo: "Los Mac con procesador Intel no son compatibles por ahora." Spec 09 §1 y §2.
 3. **Bloque "¿Por qué mi equipo me avisa?"**. Spec 09 §2.
 4. **Pasos por SO** (SmartScreen, Gatekeeper en macOS 14 frente a macOS 15 o posterior, AppImage y `.deb`), con el texto de los botones del sistema y una captura por SO. Spec 09 §2 y §7.
 5. **"¿Sigue sin abrirse?"**, con las dos entradas de macOS ("no es compatible con este Mac", que distingue **Chip** de **Procesador** Intel, y «Necesitas actualizar macOS»). Spec 09 §2.
@@ -218,9 +218,9 @@ flowchart TD
 │                                                                          │
 │   ┌──────────────────────────────────────────────────────────────────┐   │
 │   │ ✕ Shinobi Karaoke necesita instalar un motor de audio que, por   │   │
-│   │   ahora, solo existe para Windows 10/11 y Linux con procesador de│   │
-│   │   64 bits (x64) y para Mac con chip Apple y macOS 14 o posterior.│   │
-│   │   Tu equipo: Linux · procesador ARM de 64 bits                    │   │
+│   │   ahora, solo existe para Windows 10/11 con procesador de 64 bits│   │
+│   │   (x64) y para Mac con chip Apple y macOS 14 o posterior.        │   │
+│   │   Tu equipo: Windows · procesador ARM de 64 bits                 │   │
 │   └──────────────────────────────────────────────────────────────────┘   │
 │                                                                          │
 │   Si quieres que lo soportemos, cuéntanoslo: copia los detalles y        │
@@ -367,7 +367,7 @@ B6b solo la ven los Mac con chip Apple en macOS 13 (todos pueden actualizar grat
 | `pa.comprobando.cuerpo` | Solo tardará unos segundos. |
 | `pa.comprobando.lento` | Está tardando un poco más de lo normal. No cierres la aplicación. |
 | `pa.nocompat.titulo` | Tu equipo no es compatible todavía |
-| `pa.nocompat.cuerpo` | Shinobi Karaoke necesita instalar un motor de audio que, por ahora, solo existe para Windows 10/11 y Linux con procesador de 64 bits (x64) y para Mac con chip Apple y macOS 14 o posterior. |
+| `pa.nocompat.cuerpo` | Shinobi Karaoke necesita instalar un motor de audio que, por ahora, solo existe para Windows 10/11 con procesador de 64 bits (x64) y para Mac con chip Apple y macOS 14 o posterior. |
 | `pa.nocompat.equipo` | Tu equipo: {so} · {procesador} |
 | `pa.nocompat.nota` | Si quieres que lo soportemos, cuéntanoslo: copia los detalles y ábrenos una incidencia en la web del proyecto. |
 | `pa.nocompat.soporte` | Pedir soporte para mi equipo |
@@ -424,7 +424,7 @@ Origen: [propuesta 026](../propuestas/026-aviso-de-version-nueva.md) («mención
 
 | Elemento | Comportamiento |
 |---|---|
-| `pa.actualizaciones` | Texto fijo, sin controles. Solo en B1 (no en B2–B6). En compilaciones de desarrollo y locales **no se muestra** (no comprueban nada). |
+| `pa.actualizaciones` | Texto fijo, sin controles. Solo en B1 (no en B2–B6). En compilaciones locales **no se muestra** (no comprueban nada). |
 | «Licencias» | Abre el diálogo Acerca de, que desde 0.2.2 incluye el bloque «Actualizaciones» con la casilla «Avisarme cuando haya una versión nueva» y su texto de privacidad (spec 08). Desmarcarla ahí vale desde ese momento. |
 | Quien actualiza desde una versión anterior | No pasa por B1: se entera por las notas de la versión (spec 09 · Feature 3) y por Ajustes → Acerca de. |
 
@@ -434,5 +434,5 @@ Origen: [propuesta 026](../propuestas/026-aviso-de-version-nueva.md) («mención
 | `pa.actualizaciones` | Shinobi Karaoke comprueba como mucho una vez al día si hay una versión nueva. Puedes desactivarlo en «Licencias» o, después, en Ajustes → Acerca de. |
 
 ### Criterios de aceptación de la feature 3 (primer arranque)
-- F3-P1. En una compilación publicada, B1 muestra `pa.actualizaciones` encima de la línea de licencia, sin scroll a 1280 × 800 ni a 1024 × 576; en una compilación de desarrollo o local no aparece.
+- F3-P1. En una compilación publicada, B1 muestra `pa.actualizaciones` encima de la línea de licencia, sin scroll a 1280 × 800 ni a 1024 × 576; en una compilación local no aparece.
 - F3-P2. Desde B1, «Licencias» abre el diálogo Acerca de con el bloque «Actualizaciones»; desmarcar la casilla ahí persiste y, tras completar la instalación, Ajustes → Acerca de la muestra desmarcada.
