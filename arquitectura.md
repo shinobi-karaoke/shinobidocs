@@ -206,7 +206,7 @@ shinobi-karaoke/
 ├── app/                          # aplicación Electron (TypeScript)
 │   ├── package.json              # scripts: dev, build, lint, typecheck, test, test:e2e, semilla (ADR 0007)
 │   ├── electron.vite.config.ts
-│   ├── electron-builder.yml      # (Fase 7) NSIS (Win), DMG arm64 (macOS), AppImage + deb (Linux), fuses; ADR 0012
+│   ├── electron-builder.yml      # (Fase 7) NSIS (Win), DMG arm64 (macOS), fuses; ADR 0012 y 0033
 │   ├── playwright.paquete.config.ts # (Fase 7) configuración de la prueba de humo de la app empaquetada
 │   ├── build/                    # (Fase 7) icono de la app (tarea 0140)
 │   ├── resources/
@@ -391,11 +391,11 @@ Detalle en los ADR [0012](adr/0012-empaquetado-con-electron-builder-fuses-uv-y-l
 | Fuentes y `OFL.txt` | `resources/fonts/` (las que usa el renderer van también en el asar) | Obligación de la licencia OFL |
 | No se incluyen | — | Python, PyTorch, modelos, `docs/spikes/`, tests, `.datos-dev` |
 
-- **Instaladores**: `Shinobi-Karaoke-Windows-x64.exe`, `Shinobi-Karaoke-Mac-chip-Apple.dmg`, `Shinobi-Karaoke-Linux-x64.AppImage` y `shinobi-karaoke-linux-x64.deb` (`preguntas/0040`).
+- **Instaladores**: `Shinobi-Karaoke-Windows-x64.exe` y `Shinobi-Karaoke-Mac-chip-Apple.dmg` (`preguntas/0040`, [ADR 0033](adr/0033-windows-y-mac-sin-canal-de-desarrollo.md)).
 - **Build**: `npm run build` → `npm run uv:descargar` → `npm run empaquetar` → `npm run paquete:verificar`.
-- **CI**: `empaquetado.yml` («Empaquetado y publicación»); construye en `windows-2025`, `macos-26` y `ubuntu-24.04`, prueba el paquete y el instalador y guarda artefactos 14 días. Con `workflow_dispatch` ensaya la publicación sin publicar; con una etiqueta `v*` que coincide con la versión crea la *Release* (*pre-release* si lleva sufijo) con los 4 instaladores, `SHA256SUMS.txt` y notas. Solo el trabajo `publicar` tiene `contents: write` ([ADR 0020](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md), tareas 0191–0195).
+- **CI**: `empaquetado.yml` («Empaquetado y publicación»); construye en `windows-2025` y `macos-latest`, prueba el paquete y el instalador y guarda artefactos 14 días. Con `workflow_dispatch` ensaya la publicación sin publicar; con una etiqueta `v*` que coincide con la versión crea la *Release* (*pre-release* si lleva sufijo) con los 2 instaladores, `SHA256SUMS.txt` y notas. Solo el trabajo `publicar` tiene `contents: write` ([ADR 0020](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md), tareas 0191–0195).
 - **Fase 10 de 0.2.0** ([ADR 0020, revisión de la fase 10](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md#revisión-para-020--fase-10-detalles-de-release), tareas 0248–0255):
-  - **Disparador nocturno.** Compila la cabeza de `develop` si aún no tiene compilación y la publica en el repositorio aparte `shinobi-karaoke-builds`: etiqueta `build-<sha>`, título `<versión>-<N>`. Usa el secreto `COMPILACIONES_TOKEN`, que solo ve `publicar-desarrollo`, un trabajo sin `checkout`. Sin el secreto o sin el repositorio, la nocturna se omite en verde.
+  - **Canal de desarrollo:** retirado ([ADR 0033](adr/0033-windows-y-mac-sin-canal-de-desarrollo.md)).
   - **Número de compilación.** `N` = `git rev-list --count`. El número, el commit y el canal (`publicada`, `desarrollo` o `local`) se inyectan al compilar como `__SHINOBI_COMPILACION__` y llegan al renderer en `sistema.info().compilacion`. Las cadenas visibles salen de `shared/compilacion.ts`.
   - **Notas.** Las notas de cada versión tienen dos partes: las escritas a mano y «Qué cambió», generada por GitHub en `publicar`.
 - **Versión**: un solo número SemVer para app y worker (PEP 440 en el worker), en 5 archivos; `npm run version:subir` y `version:comprobar` (`app/scripts/version.mjs`).
@@ -494,7 +494,7 @@ Implicaciones:
 - Sección **Acerca de / Licencias** con la licencia GPL-3.0 y créditos de terceros (UVR y autores de modelos, fuentes, FFmpeg, yt-dlp).
 
 ### 8. Requisitos del equipo (orientativos)
-- Windows 10/11 x64, **macOS 14+ en Apple Silicon** (torch, onnxruntime y av solo publican `macosx_14_0_arm64`; la app muestra B6b en macOS 13; con macOS 12 o anterior ni siquiera abre, porque Electron 45 declara `LSMinimumSystemVersion` 13.0), Linux x64 con glibc ≥ 2.28 (probado en Ubuntu 24.04). **Mac Intel: no compatible** en el MVP (sin PyTorch ≥ 2.3 para macOS x86_64; decisión del usuario en `preguntas/0016`; solo se publica el DMG arm64). Ver `preguntas/0015`. Cuenta la **arquitectura real** del equipo (`app.runningUnderARM64Translation`): Windows on ARM con el build x64 → B6; Mac Apple Silicon con el build x64 → runtime `darwin-arm64-mps` nativo (ADR 0009, Revisiones).
+- Windows 10/11 x64, **macOS 14+ en Apple Silicon** (torch, onnxruntime y av solo publican `macosx_14_0_arm64`; la app muestra B6b en macOS 13; con macOS 12 o anterior ni siquiera abre, porque Electron 45 declara `LSMinimumSystemVersion` 13.0), Linux x64 solo como perfil interno del CI (ADR 0033). **Mac Intel: no compatible** en el MVP (sin PyTorch ≥ 2.3 para macOS x86_64; decisión del usuario en `preguntas/0016`; solo se publica el DMG arm64). Ver `preguntas/0015`. Cuenta la **arquitectura real** del equipo (`app.runningUnderARM64Translation`): Windows on ARM con el build x64 → B6; Mac Apple Silicon con el build x64 → runtime `darwin-arm64-mps` nativo (ADR 0009, Revisiones).
 - 8 GB de RAM mínimo (16 GB recomendados, README); **4 GB de espacio libre** para instalar en CPU y Apple Silicon (10 GB con NVIDIA). Ocupado tras instalar con Calidad: ≈ 2,2 GB en Apple Silicon (medido), ≈ 2,2 GB en Windows CPU y ≈ 2,7 GB en Linux CPU (venv medido + Python + 913 MB del modelo) – ~6–8 GB (NVIDIA, estimado) de disco para el motor + ≈ 40–100 MB por canción de 4 min (medido 37–48 MB con una grabación antigua).
 - **Modelo**: Calidad en todos los equipos. Rápido solo si el usuario lo acepta tras un fallo de Calidad (no se elige en Ajustes, que solo informa del modelo en uso y permite volver a Calidad), avisando de que su licencia no está declarada (`preguntas/0012`, `0018`).
 - GPU opcional: NVIDIA con ≥ 4 GB de VRAM para acelerar Calidad. Apple Silicon usa Calidad **en CPU** (más rápido que MPS en el M1 medido, `preguntas/0010`); pico de RAM ≈ 3,2 GB.
