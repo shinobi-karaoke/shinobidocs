@@ -48,7 +48,7 @@ flowchart LR
 │   └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘        │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
-Columna central de 640 px. La zona de arrastre: borde discontinuo 2 px `borde-control`, alto 240 px; al arrastrar encima, borde `info` y fondo `info-tenue`, texto "Suelta para añadir".
+Columna central de 640 px. La zona de arrastre: borde discontinuo 2 px `borde-control`, alto 180 px; al arrastrar encima, borde `info` y fondo `info-tenue`, texto "Suelta para añadir".
 
 **B — YouTube, primera vez: aviso legal en línea** (sustituye el contenido de la pestaña)
 ```
@@ -663,3 +663,125 @@ En las filas con ✕ los campos son de solo lectura (texto en `texto-2`), no se 
 - F7-N16. Capturas en `docs/ux/revisiones/0.2.2-feature-7/`, nombre `anadir-1280x800-100-{estado}.png`: `origen-archivos`, `origen-enlaces`, `leyendo`, `tabla-lista`, `tabla-carpeta`, `tabla-duplicados`, `tabla-limite`, `tabla-sin-espacio`, `oferta-lista`, `descartar`, y `anadir-1024x640-100-tabla`.
 
 **Verificación manual** (guía de `docs/Test-manuales/0.2.2/`): añadir un álbum real desde su lista de YouTube y otro desde una carpeta de archivos propios; contar cuántas celdas hay que corregir antes de pulsar «Añadir»; comparar el tamaño y el tiempo estimados con los reales; volver cuando termine y comprobar cuántas canciones están «Lista para revisar» sin haber tocado nada (el flujo completo de las features 4 a 7).
+
+## Ya es instrumental
+
+Propuesta [046](../propuestas/046-cancion-que-ya-es-instrumental.md), aprobada el 2026-12-24. Implementada según el [ADR 0035](../adr/0035-canciones-instrumentales.md), salvo «Buscar en YouTube» y el tratamiento del video, que esperan a sus propuestas. Decisiones provisionales en [0404](../preguntas/0404-cancion-que-ya-es-instrumental.md).
+
+Tarea principal: «Ya tengo la pista sin voz; quiero ponerle letra y cantar».
+
+### Primera pantalla: tipo y fuente
+
+Decidido por el usuario el 2026-12-26: el tipo se pregunta antes que la fuente. Los datos de la canción pasan a una segunda pantalla.
+
+```
+│   Añadir canción                                                         │
+│   ¿Qué tipo de audio es?                                                 │
+│   [✓] Con voz                    [ ] Instrumental                        │
+│       Separaremos la voz…            Ya no tiene voz: pasas directo…     │
+│   ¿De dónde viene?                                                       │
+│   [ Archivos de tu equipo ] [ Enlaces de YouTube ] [ Buscar en YouTube ] │
+│   (zona de la fuente, o la fuente elegida con [Cambiar])                 │
+│   Falta elegir un archivo.                    [ Cancelar ] [ Siguiente ] │
+```
+
+| Elemento | Comportamiento |
+|---|---|
+| **Tipo** | Dos tarjetas con casilla, excluyentes (`radio` accesible). Ninguna marcada al entrar; no se recuerda. |
+| **Fuente** | Las tres opciones siempre a la vista. El control ocupa todo el ancho de la columna, con partes iguales, y la elegida va en `--acento` con texto blanco (usuario, 2026-12-26). «Buscar en YouTube» depende de la propuesta 050; hasta entonces hay dos. |
+| **Fuente elegida** | El orden se invierte (usuario, 2026-12-26): arriba «Fuente» (`add.tipo.fuenteElegida`), con nombre, duración y [Cambiar], que conserva el tipo y devuelve el orden inicial; debajo, el tipo de audio con la sugerencia por el nombre; y, solo si la fuente es un video, el tratamiento. El foco pasa a la tarjeta de tipo marcada, o a la primera si falta. |
+| **Tratamiento del video** | Solo con videos del equipo o de YouTube (usuario, 2026-12-26). De YouTube: reproducirlo sin descargar, descargar el video o descargar solo el audio. Del equipo: usar el video o solo el audio. Por defecto, solo el audio, como hoy. Las opciones con imagen dependen de 048 y 049. |
+| **Sin descargar** | Se guarda el enlace y se reproduce tal cual con el reproductor de YouTube: sin separación, letra, editor ni exportación. Con «Con voz» se avisa de que suena la voz original. |
+| **Con el video en el equipo** | «Instrumental» muestra la casilla «El video ya muestra la letra: reproducirlo tal cual», marcada si el nombre lo sugiere. Sin ella, y con «Con voz», el video va de fondo con la letra de la app encima. |
+| **Siguiente** | Apagado hasta tener tipo y fuente. A su lado se dice qué falta (`add.tipo.falta.*`). Lleva a «Revisa los datos», que tiene [Atrás] sin perder nada. |
+| **Sugerencia** | Si el nombre contiene «karaoke», «instrumental», «backing track» o «sin voz» y el tipo es «Con voz», aparece `add.tipo.sugerencia` con su botón. Nunca se cambia sola. |
+| **Aviso de duración** | Con «Instrumental» no se muestra el tiempo de separación de las canciones de más de 10 minutos. |
+
+### Segunda pantalla: datos de la canción
+
+Pedido por el usuario el 2026-12-26; en revisión con una maqueta. **Sin implementar.** Portada, invitados, año, género e idioma son datos nuevos de `cancion.json` y necesitan ADR: hoy solo hay título, artista y álbum.
+
+| Elemento | Comportamiento |
+|---|---|
+| **Portada** | Opcional. Miniatura del video o portada incrustada en el archivo, si existen (elegida por defecto); una imagen propia (PNG, JPG o WebP); o sin portada. La copia guardada vive en la carpeta de la canción. |
+| **Ajustar la portada** | Al elegir una imagen se abre un diálogo; después, con «Ajustar la imagen…». Vale también para la miniatura y la portada del archivo. Dos formatos (usuario, 2026-12-26): **cuadrada** en el centro, con un fondo a los lados, y **panorámica 16:9** a todo el ancho. Se propone según la forma de la imagen (cuadrada por debajo de 1,35:1). Se mueve arrastrando o con las flechas y se acerca de 100 % a 400 % con el control, la rueda o + y −; nunca deja huecos. Muestra cómo queda en la tarjeta 21:9, que recorta arriba y abajo la panorámica. Se guardan la imagen, el encuadre y el fondo, para poder cambiarlo. |
+| **Fondo de la cuadrada** | Solo en ese formato (usuario, 2026-12-26). «Difuminado», por defecto, o un color: cinco sugeridos a partir de la imagen (hasta tres presentes en ella y el resto, tonos que combinan con el más vivo), y «Otro color». Cada muestra tiene nombre accesible con su origen y su código; el texto de debajo dice cuál está elegido. |
+| **Título** | Obligatorio. Vacío: «Escribe un título.» y el botón primario apagado. |
+| **Artista principal** | Sugiere los artistas de la biblioteca con su número de canciones, sin distinguir mayúsculas ni tildes, y tres recientes a un clic. Dice si ya está en la biblioteca o es nuevo. |
+| **Artistas invitados** | Opcional, varios. Mismas sugerencias; Intro o coma añade, ✕ quita, Retroceso con el campo vacío quita el último. |
+| **«Nombre ft. Otro»** | «ft», «feat» y «featuring» en el artista o en el título del video reparten principal e invitados. «y» y «&» no separan: pueden ser parte del nombre de un dúo. |
+| **Álbum, año, género e idioma** | Opcionales. Álbum y género sugieren los de la biblioteca. Idioma: «Detectar solo» por defecto. |
+| **Así se verá en tu biblioteca** | Vista previa: «Artista ft. Invitado y Otro · Álbum · Año». |
+
+La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encuentra también a los invitados. La letra se busca con el artista principal y, si no aparece, con los invitados.
+
+### Qué pasa al continuar
+
+- El audio pasa a ser la pista instrumental, con la conversión de siempre según la fuente ([ADR 0032](../adr/0032-audio-segun-la-fuente-y-opus.md)). No entra en la cola de separación ni pide el motor de separación.
+- En el stepper, el paso 2 aparece hecho con `add.tipo.paso`. La vista siguiente es Letra.
+- La búsqueda de letra se hace igual. Sin voz no se puede comprobar: se eligen o se proponen letras como en una canción sin comprobar.
+- Se puede marcar como lista con las mismas condiciones de letra que cualquier otra.
+
+### Qué cambia en las demás vistas
+
+| Vista | Sin voz separada |
+|---|---|
+| **Editor** | «Voz» y «Original» no aparecen en la escucha; la línea de tiempo no lleva la onda de la voz. «Ajustar los silencios» y la comprobación de la letra quedan inactivos con `add.tipo.sinVoz`. |
+| **Reproductor y segunda pantalla** | El control de voz guía no aparece y su hueco se cierra; la tecla V no hace nada. |
+| **Exportar** | Solo «Solo instrumental»; sin la casilla de voz en los coros. |
+| **Biblioteca** | Menú ⋯: «Tiene voz: separarla…» en lugar de «Re-separar pistas». Separa el audio guardado y conserva letra y estilo. |
+| **Añadir varias** | Una columna no: una casilla para todas, `add.tipo.lote`, desmarcada. |
+
+### Estados
+
+| Estado | Presentación |
+|---|---|
+| Leyendo o descargando | Igual que hoy; el control se puede cambiar hasta pulsar el botón primario. |
+| Error al preparar la pista | Error de la fuente de siempre, con [Reintentar]. No se crea una canción a medias. |
+| Me equivoqué | «Tiene voz: separarla…» en el menú ⋯. Al revés, una canción ya separada no se convierte: no hace falta. |
+
+### Microcopy
+
+| Clave | Texto |
+|---|---|
+| `add.tipo.titulo` | ¿Qué tipo de audio es? |
+| `add.tipo.fuente` | ¿De dónde viene? |
+| `add.tipo.siguiente` | Siguiente |
+| `add.tipo.fuenteElegida` | Fuente |
+| `add.tipo.trato` | ¿Qué hacemos con el video? |
+| `add.trato.ver` | Solo reproducirlo desde YouTube |
+| `add.trato.ver.ayuda` | No ocupa espacio. Necesita internet cada vez, y YouTube puede mostrar anuncios. |
+| `add.trato.video` | Descargar el video |
+| `add.trato.video.ayuda` | Se guarda en tu equipo y se reproduce sin internet. Ocupa más espacio. |
+| `add.trato.audio` | Descargar solo el audio |
+| `add.trato.audio.ayuda` | Lo que ocupa menos. La letra se ve con el estilo que elijas. |
+| `add.trato.local.video` | Usar el video |
+| `add.trato.local.audio` | Usar solo el audio |
+| `add.trato.talCual` | El video ya muestra la letra: reproducirlo tal cual |
+| `add.tipo.falta.todo` | Elige el tipo de audio y de dónde viene. |
+| `add.tipo.falta.tipo` | Falta elegir el tipo de audio. |
+| `add.tipo.falta.archivo` | Falta elegir un archivo. |
+| `add.tipo.falta.video` | Falta elegir un video. |
+| `add.tipo.voz` | Con voz |
+| `add.tipo.musica` | Instrumental |
+| `add.tipo.voz.ayuda` | Separaremos la voz para que puedas cantar encima. |
+| `add.tipo.musica.ayuda` | Ya no tiene voz: pasas directo a la letra. No tendrá voz guía. |
+| `add.tipo.sugerencia` | Por el nombre, parece que ya no tiene voz. |
+| `add.tipo.sugerencia.usar` | Cambiar a «Instrumental» |
+| `add.tipo.paso` | No hace falta |
+| `add.tipo.sinVoz` | Esta canción no tiene la voz separada. |
+| `add.tipo.lote` | Todas son instrumentales, sin voz |
+| `bib.menu.tieneVoz` | Tiene voz: separarla… |
+
+### Criterios de aceptación
+
+- INS-1. Con «Con voz», añadir un archivo o un enlace funciona como antes.
+- INS-2. Con «Instrumental» no se inicia ninguna separación, y funciona sin el motor de separación instalado.
+- INS-3. Con letra sincronizada, la canción se marca como lista, se reproduce, entra en la cola y se exporta.
+- INS-4. Un archivo «Tema (Karaoke).mp3» muestra la sugerencia y deja marcado «Con voz» hasta que se pulsa.
+- INS-5. En editor, reproductor, segunda pantalla y exportación no queda ningún control de voz activo.
+- INS-6. «Tiene voz: separarla…» produce voz e instrumental, y conserva letra, tiempos y estilo.
+- INS-7. La copia de seguridad y el paquete de canción la guardan y la restauran sin pedir la separación.
+- INS-8. «Liberar espacio» la convierte igual que a las demás.
+- INS-10. «Siguiente» está apagado si falta el tipo o la fuente, y se dice qué falta.
+- INS-9. El control se usa solo con teclado y tiene nombre accesible.
