@@ -895,3 +895,12 @@ Origen: [plan 5, feature 2](../versiones/0.2.3/plan-5.md) y [factibilidad §2.2]
 - C2-V7. Capturas en `docs/ux/revisiones/0.2.3-feature-2/`, nombre `exportacion-1280x800-100-{estado}.png`: `coros-casilla`, `coros-cero`, `lote-coros`.
 
 **Verificación manual** (guía de 0.2.3): exportar una canción con coros con la casilla marcada y desmarcada y escucharla en un reproductor externo; sin chasquidos al entrar y salir de los coros.
+
+## MP4 con los códecs del equipo (2026-12-26)
+
+Amplía lo anterior; decisión en el [ADR 0041](../adr/0041-mp4-con-los-codecs-del-equipo.md).
+
+- **`exp.formato`:** tercera opción, «MP4 (H.264 + AAC)»; formato corto «MP4»; extensión `.mp4`. MKV sigue siendo el predeterminado.
+- **Pista:** «Para televisores, celulares, QuickTime y editores de video. Lo crea tu tarjeta gráfica o Windows.»
+- **Si el equipo no tiene el códec:** la opción se ve desactivada, con «Tu equipo no puede crear videos en este formato.».
+- **Ayuda (`exp.formato.ayuda`):** introducción «Los tres llevan la misma imagen y el mismo sonido; cambian el tamaño del archivo y los programas que lo abren. MKV y WebM son formatos libres.»; párrafo de MP4 «el que se abre en más sitios: televisores, celulares, QuickTime y casi cualquier programa. La app no trae ese códec: usa el de tu equipo, y solo se puede elegir si lo tiene. De momento, solo en Windows.»; cierre «MKV y WebM no se abren con QuickTime (Mac): usa VLC o IINA.»
