@@ -50,6 +50,6 @@ El panel de la cola pasa a ser el puesto de control de quien organiza.
 ## Quién canta y QR a la vista (2026-12-27)
 **Quién canta.** El menú ⋯ de una canción de la cola, y el de la que suena, tiene «Quién canta…». Abre «¿Quién canta «{título}»?», con un campo de 40 caracteres y hasta ocho nombres para elegir de un toque: los escritos hace poco, los invitados de la sala y los que ya están en la cola. «Quitar el nombre» lo borra. Funciona sin sala.
 
-En la otra pantalla sale entre canciones, como los pedidos desde el celular, y además arriba a la izquierda durante los primeros 8 segundos de la canción («Canta: Ana»). Los nombres recientes no se guardan al cerrar la app.
+En la otra pantalla sale entre canciones, como los pedidos desde el celular, y además arriba a la izquierda durante los primeros 12 segundos de la canción (al menos 10 se leen enteros) («Canta: Ana»). Los nombres recientes no se guardan al cerrar la app.
 
 **QR a la vista.** Con la sala abierta, aceptando peticiones y el reproductor en otra pantalla, el panel ofrece «Mostrar el QR en pantalla». Lo enseña arriba a la derecha durante 20 segundos, también sobre la canción, y se quita solo; «Quitar el QR» lo hace antes. Es la única excepción a «nunca sobre la letra» y siempre la pide quien organiza.

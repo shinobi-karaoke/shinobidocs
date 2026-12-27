@@ -73,3 +73,6 @@ A menos de 1100 px, la lista pasa arriba en una fila que se desplaza.
 - EST-4. «Dúo y coro» enseña el color de cada cantante, de «Todos» y del coro.
 - EST-5. Deshacer y rehacer recorren los cambios del borrador.
 - EST-6. Todo se usa con el teclado; a 1024 × 640 no hay scroll horizontal.
+
+## Temas a la vista (2026-12-27)
+La lista de temas enseña los cinco primeros y, además, el predeterminado y el que está abierto o borrándose. Con siete temas o más, debajo sale «Ver los N temas», que la despliega entera, y «Ver menos», que la recoge. Si el foco va a un tema escondido, se despliega sola.
