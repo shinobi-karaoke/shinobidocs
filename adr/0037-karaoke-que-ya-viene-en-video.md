@@ -26,4 +26,4 @@ Necesita su propia prueba técnica y otro ADR: carga contenido externo (ADR 0008
 
 ## Consecuencias
 - Una versión anterior ve la canción sin pistas, como las instrumentales (ADR 0035).
-- El audio y el video ocupan espacio por separado; el video, unos 75 MB cada 4 minutos como mucho.
+- El audio y el video ocupan espacio por separado; el video, unos 60 MB cada 4 minutos, y más si hay mucho movimiento. Medido con 25 s de un video real a 1080p: con 2,5 Mb/s y CRF 33 eran 85 MB (PSNR 40,2); con 1,5 Mb/s y CRF 38, 62 MB (PSNR 40,0) en el mismo tiempo. `maxrate` no limita en este modo.
