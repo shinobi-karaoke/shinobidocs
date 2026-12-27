@@ -24,7 +24,7 @@ La [prueba técnica](../spikes/0036-fondo-de-video/README.md) no dio ningún fot
 - **Un tipo nuevo en `estilo.fondo`:** las versiones anteriores rechazarían la canción entera.
 - **Copiar el archivo en cada canción:** un tema con video se repetiría decenas de veces.
 - **Componer el video en el worker:** duplica el encuadre y puede no coincidir con el reproductor.
-- **H.264:** no es un formato libre y las ruedas de PyAV del proyecto no lo codifican (ADR 0019).
+- **H.264:** no es un formato libre y en Mac las ruedas de PyAV no traen `libx264`; en Windows sí (ADR 0019).
 - **Guardar el video original:** admite códecs que la app no reproduce y archivos lentos de buscar.
 
 ## Consecuencias
