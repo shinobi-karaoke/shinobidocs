@@ -13,7 +13,7 @@ La [prueba técnica](../spikes/0036-fondo-de-video/README.md) no dio ningún fot
 ## Decisión
 1. **Datos.** `estilo.fondo` no cambia. Se añade `estilo.fondo_medio`, opcional y de lectura tolerante: `{ id, tipo: 'imagen' | 'video', ajuste: 'llenar' | 'ajustar', x, y, zoom, oscurecer }`. El color o degradado se ve en las franjas, si falta el archivo y en versiones anteriores, que ignoran el campo.
 2. **Archivos.** Se guardan una vez en `fondos/` de la carpeta de datos, con el hash del archivo original como `id`: elegirlo otra vez no lo convierte de nuevo. Los temas y las canciones comparten el archivo.
-3. **Importación en el worker.** La imagen pasa a JPEG de 3840 × 2160 como máximo, ya enderezada. El video se convierte siempre a WebM VP9: 1080p, 30 FPS y 10 minutos como máximo, 2,5 Mb/s como tope, sin audio, a ritmo constante y con un fotograma completo cada segundo. Así ocupa menos y se busca rápido.
+3. **Importación en el worker.** La imagen pasa a JPEG de 3840 × 2160 como máximo, ya enderezada. El video se convierte siempre a WebM VP9: 1080p, 30 FPS y 10 minutos como máximo, 1,5 Mb/s como objetivo, sin audio, a ritmo constante y con un fotograma completo cada segundo. Así ocupa menos y se busca rápido.
 4. **Acceso.** Main elige el archivo con su diálogo y lo sirve por `shinobi-media://fondos/<id>`, con lista blanca. El renderer no recibe rutas.
 5. **Tiempo.** El video sigue el reloj de la canción (`tiempo % duración`): pausa y búsquedas incluidas. Se repite si es más corto. Con movimiento reducido se ve su primer fotograma.
 6. **Exportación.** Antes de confirmar cada fotograma se busca el centro del que toca y se espera a `seeked`.
@@ -24,7 +24,7 @@ La [prueba técnica](../spikes/0036-fondo-de-video/README.md) no dio ningún fot
 - **Un tipo nuevo en `estilo.fondo`:** las versiones anteriores rechazarían la canción entera.
 - **Copiar el archivo en cada canción:** un tema con video se repetiría decenas de veces.
 - **Componer el video en el worker:** duplica el encuadre y puede no coincidir con el reproductor.
-- **H.264:** no es un formato libre y las ruedas de PyAV del proyecto no lo codifican (ADR 0019).
+- **H.264:** no es un formato libre y en Mac las ruedas de PyAV no traen `libx264`; en Windows sí (ADR 0019).
 - **Guardar el video original:** admite códecs que la app no reproduce y archivos lentos de buscar.
 
 ## Consecuencias

@@ -666,7 +666,7 @@ En las filas con ✕ los campos son de solo lectura (texto en `texto-2`), no se 
 
 ## Ya es instrumental
 
-Propuesta [046](../propuestas/046-cancion-que-ya-es-instrumental.md), aprobada el 2026-12-24. Implementada según el [ADR 0035](../adr/0035-canciones-instrumentales.md), salvo «Buscar en YouTube» y el tratamiento del video, que esperan a sus propuestas. Decisiones provisionales en [0404](../preguntas/0404-cancion-que-ya-es-instrumental.md).
+Propuesta [046](../propuestas/046-cancion-que-ya-es-instrumental.md), aprobada el 2026-12-24. Implementada según el [ADR 0035](../adr/0035-canciones-instrumentales.md), salvo «Buscar en YouTube», que espera a su propuesta. El tratamiento del video sigue el [ADR 0037](../adr/0037-karaoke-que-ya-viene-en-video.md). Decisiones provisionales en [0404](../preguntas/0404-cancion-que-ya-es-instrumental.md).
 
 Tarea principal: «Ya tengo la pista sin voz; quiero ponerle letra y cantar».
 
@@ -690,9 +690,9 @@ Decidido por el usuario el 2026-12-26: el tipo se pregunta antes que la fuente. 
 | **Tipo** | Dos tarjetas con casilla, excluyentes (`radio` accesible). Ninguna marcada al entrar; no se recuerda. |
 | **Fuente** | Las tres opciones siempre a la vista. El control ocupa todo el ancho de la columna, con partes iguales, y la elegida va en `--acento` con texto blanco (usuario, 2026-12-26). «Buscar en YouTube» depende de la propuesta 050; hasta entonces hay dos. |
 | **Fuente elegida** | El orden se invierte (usuario, 2026-12-26): arriba «Fuente» (`add.tipo.fuenteElegida`), con nombre, duración y [Cambiar], que conserva el tipo y devuelve el orden inicial; debajo, el tipo de audio con la sugerencia por el nombre; y, solo si la fuente es un video, el tratamiento. El foco pasa a la tarjeta de tipo marcada, o a la primera si falta. |
-| **Tratamiento del video** | Solo con videos del equipo o de YouTube (usuario, 2026-12-26). De YouTube: reproducirlo sin descargar, descargar el video o descargar solo el audio. Del equipo: usar el video o solo el audio. Por defecto, solo el audio, como hoy. Las opciones con imagen dependen de 048 y 049. |
+| **Tratamiento del video** | Solo con videos del equipo o de YouTube (usuario, 2026-12-26). Por defecto, solo el audio, como hoy; la otra opción guarda también la imagen. «Reproducirlo sin descargar» espera a su prueba técnica y aún no aparece. En un lote y al sustituir la fuente no se pregunta: solo el audio. |
 | **Sin descargar** | Se guarda el enlace y se reproduce tal cual con el reproductor de YouTube: sin separación, letra, editor ni exportación. Con «Con voz» se avisa de que suena la voz original. |
-| **Con el video en el equipo** | «Instrumental» muestra la casilla «El video ya muestra la letra: reproducirlo tal cual», marcada si el nombre lo sugiere. Sin ella, y con «Con voz», el video va de fondo con la letra de la app encima. |
+| **Con el video guardado** | «Instrumental» muestra la casilla «El video ya muestra la letra: reproducirlo tal cual», marcada si el nombre lo sugiere. Marcada, la canción queda lista y vuelve a la Biblioteca. Sin ella, y con «Con voz», el video va de fondo con la letra de la app encima. |
 | **Siguiente** | Apagado hasta tener tipo y fuente. A su lado se dice qué falta (`add.tipo.falta.*`). Lleva a «Revisa los datos», que tiene [Atrás] sin perder nada. |
 | **Sugerencia** | Si el nombre contiene «karaoke», «instrumental», «backing track» o «sin voz» y el tipo es «Con voz», aparece `add.tipo.sugerencia` con su botón. Nunca se cambia sola. |
 | **Aviso de duración** | Con «Instrumental» no se muestra el tiempo de separación de las canciones de más de 10 minutos. |
@@ -758,6 +758,10 @@ La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encu
 | `add.trato.local.video` | Usar el video |
 | `add.trato.local.audio` | Usar solo el audio |
 | `add.trato.talCual` | El video ya muestra la letra: reproducirlo tal cual |
+| `add.trato.talCual.si` | Quedará lista para cantar, sin buscar la letra. |
+| `add.trato.talCual.no` | El video irá de fondo, con la letra de la app encima. |
+| `bib.video.ponerLetra` | Ponerle mi letra… |
+| `bib.video.dialogo` | ¿Ponerle tu letra? — El video quedará de fondo y la letra de la app irá encima. |
 | `add.tipo.falta.todo` | Elige el tipo de audio y de dónde viene. |
 | `add.tipo.falta.tipo` | Falta elegir el tipo de audio. |
 | `add.tipo.falta.archivo` | Falta elegir un archivo. |
@@ -785,3 +789,13 @@ La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encu
 - INS-8. «Liberar espacio» la convierte igual que a las demás.
 - INS-10. «Siguiente» está apagado si falta el tipo o la fuente, y se dice qué falta.
 - INS-9. El control se usa solo con teclado y tiene nombre accesible.
+
+**Karaoke en video en la Biblioteca y al cantar** (ADR 0037)
+- El reproductor, la segunda pantalla y la exportación muestran solo el video, con franjas negras; los controles son los de siempre.
+- En el menú de la tarjeta, «Ponerle mi letra…» sustituye a «Editar» y a «Volver a borrador». No salen «Aplicar tema…» ni «Tiene voz: separarla…».
+
+**Criterios**
+- VID-1. Un enlace con «Karaoke» en el título, «Instrumental» y «Descargar el video» acaba en la Biblioteca como lista, sin letra ni búsqueda; al reproducirla no hay título, líneas ni indicadores.
+- VID-2. Al exportarla, cada fotograma es el del video en ese instante.
+- VID-3. «Ponerle mi letra…» la devuelve a borrador con el video de fondo.
+- VID-4. Un archivo con imagen y «Con voz» se separa como siempre y lleva su video de fondo, con la duración exacta de la canción.
