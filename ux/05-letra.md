@@ -207,7 +207,7 @@ Usuario/tarea principal: "Quiero la letra de esta canción, a ser posible ya sin
 
 **§5 Instrumental con candidatos.** Texto propio (`let.aviso.instrumentalConCandidatos`), porque `let.error.INSTRUMENTAL` ("es instrumental… pégala") contradice una lista con letras.
 
-**§6 Renglones de estructura.** Sin filtrado automático (riesgo de borrar versos reales); se conservan como líneas y la ayuda de B pide borrarlos.
+**§6 Renglones de estructura.** Sin filtrado automático (riesgo de borrar versos reales); al pegar, la app los señala y la persona decide ([Limpiar la letra pegada](#limpiar-la-letra-pegada)).
 
 **§7 Navegación.** Resultados anteriores durante 10 min (caché en memoria del ADR 0005); "Buscar" y "Buscar otra letra" consultan siempre. El texto de B vive en el estado de la vista Letra: se pierde al salir de ella o al usarlo.
 
@@ -564,3 +564,13 @@ Origen: [plan 5, feature 1](../versiones/0.2.3/plan-5.md). Conceptos: [06 · 0.2
 - C1-L1. Corregir una palabra de una línea de Luis la deja de Luis; una línea insertada tras una de Ana es de Ana; las líneas sin cambios conservan su parte, sus tiempos y sus palabras (test de `aplicarTextoEditado` con reparto).
 - C1-L2. Sustituir una letra con reparto muestra `let.dialogo.sustituir.reparto`; tras sustituir, todas las líneas son del Cantante 1 y los nombres y el nivel de coros siguen.
 - C1-L3. En una canción sin reparto, el diálogo y el resumen no cambian.
+
+## Limpiar la letra pegada
+
+Origen: [propuesta 029](../propuestas/029-letra-pegada-lista-para-alinear.md). Reglas: `app/src/shared/limpiezaLetra.ts`. Textos: `TEXTO_LIMPIEZA`.
+
+- **Dónde:** en «Pega la letra», bajo el contador. No aparece si el texto trae tiempos o no hay nada que señalar.
+- **Qué señala:** nombres de sección («[Estribillo]», «Coro:»), créditos y enlaces, y repeticiones («(x2)», «(bis)»), que se escriben las veces que toque: el verso, si van al final de él; la estrofa anterior, si van solas.
+- **Cómo:** «Hay {n} renglones que no parecen cantarse tal cual.» con «Revisar». La lista muestra cada renglón, lo que se hará y una casilla marcada. «Aplicar {n} cambios» cambia el texto del área.
+- **Nada cambia sin pulsar «Aplicar».** Después se ofrece «Deshacer» mientras no se edite el texto.
+- Fuera de esta entrega: importar un archivo, las letras de LRCLIB, el idioma y avisar de un estribillo que falta.
