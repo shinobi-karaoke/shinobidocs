@@ -542,3 +542,11 @@ La línea ya cantada **conserva el color del barrido**; ya no pasa a gris. Solo 
 
 ## Notificaciones que se apartan (2026-12-27)
 Las notificaciones salen abajo a la derecha. Si ahí taparían un botón principal o los que tiene al lado, van abajo a la izquierda; si tampoco caben, arriba a la derecha, bajo la barra. Con el ratón o el foco encima no se mueven.
+
+## Imagen de la app (2026-12-27)
+- **Rojo**: queda para la acción principal, lo elegido y el progreso. Casillas, opciones y deslizadores usan `control` `#D5D9E6`.
+- **Títulos**: `t-display` y `t-titulo` usan Montserrat 700 (`--fuente-titulos`), la del logo, con −0,02 y −0,01 em entre letras. El resto de la interfaz sigue en Atkinson Hyperlegible Next.
+- **Shuriken** (`componentes/Shuriken.tsx`): en rojo en la Biblioteca vacía y en «Estilos» sin temas; al 10 % y en el color de la letra, en la esquina de las tarjetas sin portada, miniatura, imagen ni video. Siempre decorativo.
+- **Carga**: el shuriken girando sustituye a la rueda. Con movimiento reducido, como antes.
+- **Logo al arrancar**: las letras se barren en 700 ms y los shurikens llegan girando en 900 ms, una vez, en el arranque y en la barra superior. Con movimiento reducido no se anima.
+- **Instalador de Mac**: fondo claro `app/build/background.png` (540 × 380, y a 2×) con el logo, una flecha y «Arrastra Shinobi Karaoke a Aplicaciones».
