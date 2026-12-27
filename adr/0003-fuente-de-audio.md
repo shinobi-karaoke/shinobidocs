@@ -105,3 +105,9 @@ Fecha: 2026-11-21. Detalle en el [ADR 0025](0025-preparacion-desatendida-y-datos
 - **Listas de YouTube**: dejan de rechazarse en el modo lote de Añadir canción. Se leen con `info-lista-youtube` (modo plano) y se descargan vídeo a vídeo (`noplaylist=True` sigue en `descargar-youtube`). Las mezclas automáticas (`RD…`) y los canales siguen rechazados (`URL_NO_SOPORTADA`); lista privada, vacía o inexistente: `LISTA_NO_DISPONIBLE`. Tope de 50, pausa de 3 a 8 s entre descargas y aviso legal propio para listas (`config.aviso_youtube_listas_aceptado`, provisional).
 - **Metadatos**: además de `title`, `artist` y `album`, se leen `album_artist`, `track` y `date` (archivo) y `track`, `artists`, `album`, `album_artist`, `track_number` y `release_year` (yt-dlp). Heurística del nombre de archivo en `shared/metadatosNombre.ts`, álbum vacío desde LRCLIB y origen visible por campo (`metadatos.origen`).
 - **Archivo local en lote**: `leer-etiquetas` lee cabeceras sin decodificar; la decodificación pasa a la cola (`importar-archivo-cola`) con `fuente.ruta_pendiente` hasta completarse. El flujo de un solo archivo no cambia.
+
+## Revisión del 2026-12-26: buscador de YouTube
+El usuario aprueba buscar en YouTube desde la app (propuesta [050](../propuestas/050-buscar-en-youtube.md)). **Sustituye a la mitigación 1**: ahora la app incluye un buscador, y eso aumenta la exposición legal.
+- `buscar-youtube` usa `ytsearch12:` de yt-dlp en modo plano. No hay catálogo, sugerencias ni resultados guardados, y solo consulta cuando la persona lo pide.
+- Exige el mismo aviso legal y desaparece con el módulo de YouTube desactivado (mitigaciones 3 y 5).
+- Las miniaturas las descarga el worker, solo de `ytimg.com`; el renderer sigue sin cargar contenido externo (ADR 0008).
