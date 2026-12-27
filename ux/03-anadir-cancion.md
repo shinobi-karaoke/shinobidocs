@@ -666,7 +666,7 @@ En las filas con ✕ los campos son de solo lectura (texto en `texto-2`), no se 
 
 ## Ya es instrumental
 
-Propuesta [046](../propuestas/046-cancion-que-ya-es-instrumental.md), aprobada el 2026-12-24. Implementada según el [ADR 0035](../adr/0035-canciones-instrumentales.md), salvo «Buscar en YouTube», que espera a su propuesta. El tratamiento del video sigue el [ADR 0037](../adr/0037-karaoke-que-ya-viene-en-video.md). Decisiones provisionales en [0404](../preguntas/0404-cancion-que-ya-es-instrumental.md).
+Propuesta [046](../propuestas/046-cancion-que-ya-es-instrumental.md), aprobada el 2026-12-24. Implementada según el [ADR 0035](../adr/0035-canciones-instrumentales.md). El tratamiento del video sigue el [ADR 0037](../adr/0037-karaoke-que-ya-viene-en-video.md). Decisiones provisionales en [0404](../preguntas/0404-cancion-que-ya-es-instrumental.md).
 
 Tarea principal: «Ya tengo la pista sin voz; quiero ponerle letra y cantar».
 
@@ -688,7 +688,7 @@ Decidido por el usuario el 2026-12-26: el tipo se pregunta antes que la fuente. 
 | Elemento | Comportamiento |
 |---|---|
 | **Tipo** | Dos tarjetas con casilla, excluyentes (`radio` accesible). Ninguna marcada al entrar; no se recuerda. |
-| **Fuente** | Las tres opciones siempre a la vista. El control ocupa todo el ancho de la columna, con partes iguales, y la elegida va en `--acento` con texto blanco (usuario, 2026-12-26). «Buscar en YouTube» depende de la propuesta 050; hasta entonces hay dos. |
+| **Fuente** | Las tres opciones siempre a la vista. El control ocupa todo el ancho de la columna, con partes iguales, y la elegida va en `--acento` con texto blanco (usuario, 2026-12-26). Al sustituir la fuente de una canción no sale «Buscar en YouTube». |
 | **Fuente elegida** | El orden se invierte (usuario, 2026-12-26): arriba «Fuente» (`add.tipo.fuenteElegida`), con nombre, duración y [Cambiar], que conserva el tipo y devuelve el orden inicial; debajo, el tipo de audio con la sugerencia por el nombre; y, solo si la fuente es un video, el tratamiento. El foco pasa a la tarjeta de tipo marcada, o a la primera si falta. |
 | **Tratamiento del video** | Solo con videos del equipo o de YouTube (usuario, 2026-12-26). Por defecto, solo el audio, como hoy; la otra opción guarda también la imagen. «Reproducirlo sin descargar» espera a su prueba técnica y aún no aparece. En un lote y al sustituir la fuente no se pregunta: solo el audio. |
 | **Sin descargar** | Se guarda el enlace y se reproduce tal cual con el reproductor de YouTube: sin separación, letra, editor ni exportación. Con «Con voz» se avisa de que suena la voz original. |
@@ -799,3 +799,23 @@ La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encu
 - VID-2. Al exportarla, cada fotograma es el del video en ese instante.
 - VID-3. «Ponerle mi letra…» la devuelve a borrador con el video de fondo.
 - VID-4. Un archivo con imagen y «Con voz» se separa como siempre y lleva su video de fondo, con la duración exacta de la canción.
+
+**Buscar en YouTube** (propuesta [050](../propuestas/050-buscar-en-youtube.md))
+- Campo «Título o artista», [Buscar] y la casilla «Buscar versión karaoke», que añade esa palabra si falta. Se marca sola con «Instrumental», hasta que se cambia a mano.
+- Pide antes el mismo aviso legal que los enlaces. No sugiere mientras se escribe: solo consulta al pulsar «Buscar» o Intro. Esc y [Cancelar] la detienen.
+- Hasta 12 resultados con miniatura, título, canal y duración. No salen directos, canales, listas ni videos privados.
+- Elegir uno sigue como un enlace pegado. [Cambiar] vuelve a los mismos resultados.
+
+| Clave | Texto |
+|---|---|
+| `add.buscar.origen` | Buscar en YouTube |
+| `add.buscar.etiqueta` | Título o artista |
+| `add.buscar.karaoke` | Buscar versión karaoke |
+| `add.buscar.ayuda` | Lo que escribas se envía a YouTube solo al pulsar «Buscar». |
+| `add.buscar.vacio` | Escribe qué buscar. |
+| `add.buscar.nada` | No hay resultados. Prueba con otras palabras o pega el enlace del video. |
+| `add.buscar.n` | {n} resultados · (n = 1) 1 resultado |
+
+- BUS-1. Con «Instrumental», buscar «luna de papel» envía «luna de papel karaoke»; con «Con voz», el texto tal cual.
+- BUS-2. Elegir un resultado enciende «Siguiente»; [Cambiar] muestra otra vez la lista y el texto.
+- BUS-3. Sin resultados aparece `add.buscar.nada`; un fallo de YouTube usa los mismos mensajes que un enlace.
