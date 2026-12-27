@@ -31,3 +31,6 @@ La [prueba técnica](../spikes/0036-fondo-de-video/README.md) no dio ningún fot
 - Importar un video tarda, porque se convierte: necesita progreso y cancelar.
 - Un fondo de internet queda para la propuesta 050; aquí solo entran archivos del equipo.
 - Falta medir macOS, 4K y equipos sin tarjeta gráfica.
+
+## Revisión 2026-12-27: oscurecer el color o degradado
+`estilo.oscurecer` (0 a 0,8, opcional) oscurece `estilo.fondo`; `fondo_medio` conserva el suyo. Ausente vale 0,4 con letra clara y 0 con letra oscura, también en canciones y temas de antes, por petición del usuario. Se aplica a los colores (`fondoVisible` en `shared/estilo.ts`), no con otra capa, así que el contraste, las muestras, el reproductor y la exportación usan lo mismo. Las versiones anteriores ignoran el campo. Ver la pregunta 0405.

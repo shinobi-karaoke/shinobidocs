@@ -1993,3 +1993,8 @@ Origen: [propuesta 061](../propuestas/061-portada-propia-genero-y-etiquetas.md).
 - **Filtrar por etiqueta:** el menú «Etiqueta» solo aparece si alguna canción tiene etiquetas. Se elige una; se suma al filtro y al buscador. No se recuerda al salir.
 - **«Editar datos» de una canción:** todos los campos opcionales. **De varias:** «Género» y «Añadir etiquetas», que suma a las que tenga cada una.
 - **Portada propia:** «Cambiar la portada…» en el menú de la tarjeta, bajo «Editar datos». Cada cambio se guarda al momento. La tarjeta la muestra sin velo ni título encima ([ADR 0040](../adr/0040-portada-propia.md)).
+
+## Muestra del fondo de imagen o video (2026-12-27)
+Sin portada propia ni miniatura de YouTube, la tarjeta y los resultados de letra enseñan la imagen de fondo o el principio del video, con su encuadre, en lugar del color que queda detrás. Un video solo se abre cuando su tarjeta se ve.
+
+**Resultado de la preparación:** una canción que no se separa (karaoke en video) termina como «Lista para cantar» y cuenta como terminada. Una instrumental sin búsqueda de letra termina como «sin letra».

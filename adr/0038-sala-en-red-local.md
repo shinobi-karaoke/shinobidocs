@@ -30,3 +30,10 @@ Los invitados deben poder pedir canciones desde su celular sin instalar nada. Ha
 ## Consecuencias
 - Windows y macOS pueden preguntar si la app acepta conexiones la primera vez. Hay redes que aíslan los equipos: ahí no funciona.
 - Falta la sala en línea, y pedir canciones que no están en la biblioteca.
+
+## Revisión 2026-12-27: karaokes de YouTube
+1. **Busca y descarga la app, nunca el celular.** El invitado envía un texto y recibe título, canal, duración y una miniatura; no recibe enlaces ni puede dar uno. Solo puede pedir un id que haya salido en una búsqueda de esa sala.
+2. **Entra como karaoke en video** (ADR 0037): instrumental, tal cual, y a la cola al quedar lista. `PuertoSala.youtube` lo aísla de las reglas; el servicio en línea podrá no ofrecerlo.
+3. **Condiciones:** quien organiza aceptó el aviso de YouTube y no lo ha apagado en la sala.
+4. **Topes:** videos de hasta 15 minutos, 10 descargas a la vez, una búsqueda por persona y tres en total. Cuentan en las 5 canciones por persona.
+5. Las búsquedas de la sala no cancelan la consulta que tenga abierta quien usa la app.

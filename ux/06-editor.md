@@ -4254,3 +4254,8 @@ Origen: [propuesta 033](../propuestas/033-legibilidad-y-resaltado-accesible.md).
 - **Contraste:** los avisos cuentan con el fondo de lectura.
 - Se guardan en el tema y se ven igual en la vista previa, al cantar y en el video.
 - Cada cambio es un paso de deshacer. Sin edición (D1 y D4), el resumen los menciona.
+
+## Oscurecer también los colores, y muestras con el fondo (2026-12-27)
+- **Oscurecer** (`edi.medio.oscurecer`), de 0 a 80 %, aparece también con color o degradado, bajo los colores. Viene al 40 % con letra clara y al 0 % con letra oscura, que se leería peor. Con imagen o video manda el suyo.
+- Los selectores de color enseñan el color elegido, sin oscurecer. La vista previa, las muestras de tema, las tarjetas, el reproductor y la exportación, el resultado.
+- Las muestras «Aa» de los temas y la del resumen enseñan la imagen o el principio del video.

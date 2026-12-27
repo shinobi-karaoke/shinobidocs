@@ -574,3 +574,6 @@ Origen: [propuesta 029](../propuestas/029-letra-pegada-lista-para-alinear.md). R
 - **Cómo:** «Hay {n} renglones que no parecen cantarse tal cual.» con «Revisar». La lista muestra cada renglón, lo que se hará y una casilla marcada. «Aplicar {n} cambios» cambia el texto del área.
 - **Nada cambia sin pulsar «Aplicar».** Después se ofrece «Deshacer» mientras no se edite el texto.
 - Fuera de esta entrega: importar un archivo, las letras de LRCLIB, el idioma y avisar de un estribillo que falta.
+
+## Tamaño del campo al pegar la letra (2026-12-27)
+El campo ocupa al menos el 60 % del alto de la ventana (20 rem como mínimo), con letra de 1,25 rem y renglones de 2 rem. Se puede estirar.
