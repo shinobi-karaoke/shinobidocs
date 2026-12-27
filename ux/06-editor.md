@@ -4190,3 +4190,56 @@ La descripción `edi.previa.aria` no cambia.
 **Verificación manual** (guía de 0.2.3): repetir el gesto del video de I-3 (canción sonando, doble clic en la primera palabra de una línea de «Todos») y comprobar que se oye desde la palabra sin volver; pausar en varios puntos de un dúo y comprobar que la vista previa coincide con lo que se vería en el reproductor en ese instante.
 
 **Verificación manual** (guía de 0.2.3): con 3 canciones con coros, escuchar con «Instrumental» al 0, 50 y 100 % y anotar si se oyen chasquidos al entrar y salir de los coros, y si la voz principal se cuela (límite esperado).
+
+## Imagen o video de fondo (propuesta 048)
+
+Datos, archivos y exportación: [ADR 0036](../adr/0036-imagen-o-video-de-fondo.md). Vale para el tema personalizado de una canción y para los temas, aquí y en [Estilos](11-estilos.md).
+
+Al final de «Fondo», tras el color o degradado:
+```
+│ Imagen o video                                    │  h4
+│ (sin medio)   [Añadir imagen o video…]            │
+│               Mejor en 16:9. …                    │  `edi.medio.ayuda`
+│ (convirtiendo) Preparando… 42 %  ▓▓▓░░ [Cancelar] │
+│ (con medio)   [ Llenar | Ajustar ]                │
+│               Horizontal ───●───                  │
+│               Vertical   ───●───                  │
+│               Acercar    ●──────                  │
+│               Oscurecer  ───●───  40 %            │
+│               [Cambiar…]  [Quitar]                │
+```
+
+| Elemento | Comportamiento |
+|---|---|
+| **Añadir / Cambiar…** | Diálogo del sistema. La imagen o el video se prepara y aparece en la vista previa. Es un paso de deshacer. |
+| **Llenar / Ajustar** | Llenar cubre la pantalla y recorta lo que sobra; Ajustar enseña el medio entero, con el color o degradado en los lados. |
+| **Horizontal, Vertical, Acercar** | Mueven y acercan el encuadre. Acercar va de 1 a 4 veces. |
+| **Oscurecer** | De 0 a 80 %. Empieza en 40 % para que la letra se lea. |
+| **Quitar** | Vuelve al color o degradado. El archivo se conserva mientras algo lo use. |
+
+- El video no tiene sonido, sigue a la canción (pausa y búsquedas) y se repite si es más corto. Con movimiento reducido se ve quieto.
+- Los avisos de contraste entre la letra y el fondo no se muestran con un medio: solo conocen colores.
+- El resumen de solo lectura añade «con imagen» o «con video».
+
+| Clave | Texto |
+|---|---|
+| `edi.medio.titulo` | Imagen o video |
+| `edi.medio.anadir` | Añadir imagen o video… |
+| `edi.medio.ayuda` | Mejor en 16:9. Se guarda una copia en tu equipo; el video, sin sonido y hasta 10 minutos. |
+| `edi.medio.preparando` | Preparando… |
+| `edi.medio.cancelar` | Cancelar |
+| `edi.medio.ajuste` | Encuadre |
+| `edi.medio.llenar` / `edi.medio.ajustar` | Llenar / Ajustar |
+| `edi.medio.x` / `edi.medio.y` / `edi.medio.zoom` / `edi.medio.oscurecer` | Horizontal / Vertical / Acercar / Oscurecer |
+| `edi.medio.cambiar` / `edi.medio.quitar` | Cambiar… / Quitar |
+| `edi.medio.error.formato` | No podemos leer este archivo. Prueba con otra imagen o video. |
+| `edi.medio.error.espacio` | No queda espacio en el disco para guardar el fondo. |
+| `edi.medio.error.otro` | No se pudo añadir el fondo. Inténtalo otra vez. |
+| `edi.medio.resumen` | con imagen / con video |
+
+Criterios:
+- MED-1. Se añade una imagen y un video, y se ven en la vista previa, el reproductor y la exportación.
+- MED-2. Pausar y buscar mueven el video con la canción; en la exportación, cada fotograma es el que toca.
+- MED-3. Cancelar o un archivo que no se puede leer dejan el estilo como estaba.
+- MED-4. Si falta el archivo se ve el color o degradado, sin error.
+- MED-5. Todos los controles funcionan con el teclado y se deshacen.
