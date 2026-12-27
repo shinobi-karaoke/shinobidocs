@@ -663,3 +663,6 @@ Hoy el editor **guarda solo** (spec 06, «Guardado, borrador y lista»): cada ca
 - ERR-8. Un fallo dentro del reproductor a pantalla completa muestra la variante R; Esc o «Salir del reproductor» vuelve al editor con su historial de deshacer intacto. El audio se detiene. En la ventana secundaria, la variante P muestra solo `err.publico`.
 - ERR-9. Al aparecer, el foco está en el título, el bloque tiene `role="alert"` y todo se recorre con Tab en orden visual; Esc en V va a la Biblioteca. Sin ninguna transición con o sin movimiento reducido (con él, sin spinner animado).
 - ERR-10. Tras un fallo en el editor no se oye audio.
+
+## Abrir la carpeta de registros (2026-12-27)
+El botón «Abrir la carpeta de registros» ya existe en «Detalles para informar del fallo», en las variantes V y G. Si falla, «No se pudo abrir la carpeta.» se lee debajo, sin notificación flotante.

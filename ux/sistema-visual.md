@@ -539,3 +539,6 @@ Las duraciones, la curva y las opciones «Desplazamiento», «Fundido» y «Sin 
 
 ## Color de lo ya cantado (2026-12-27)
 La línea ya cantada **conserva el color del barrido**; ya no pasa a gris. Solo baja de brillo, así que la que suena sigue siendo la única iluminada. El gris queda para Letra lista, que no tiene barrido. Sustituye a lo dicho antes sobre el gris de las ya cantadas.
+
+## Notificaciones que se apartan (2026-12-27)
+Las notificaciones salen abajo a la derecha. Si ahí taparían un botón principal o los que tiene al lado, van abajo a la izquierda; si tampoco caben, arriba a la derecha, bajo la barra. Con el ratón o el foco encima no se mueven.

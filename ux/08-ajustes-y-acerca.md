@@ -1107,3 +1107,8 @@ El avance y el resultado están en una región `role="status"`; la barra lleva l
 - ALM-2. Cancelar el diálogo no cambia nada.
 - ALM-3. Al terminar, las canciones suenan igual, conservan la letra y la carpeta ya no tiene FLAC.
 - ALM-4. Detener o cerrar la app a mitad no daña ninguna canción; se puede continuar.
+
+## Estado del motor y cachés (2026-12-27)
+- **Separación de voz**: tras la primera separación se añade «La última separación usó la tarjeta gráfica NVIDIA y tardó 28 segundos.» («el chip Apple», «el procesador»). Es lo que se usó de verdad, no lo previsto; se guarda en `separacion.ultima`.
+- **Almacenamiento**: bajo lo de las canciones, «La app ocupa además: motor {x}, modelos {x}, fondos {x} y cachés {x}.» Se mide al abrir Ajustes; mientras tanto, «Midiendo lo que ocupa la app…».
+- **«Vaciar las cachés»** borra lo que se vuelve a crear solo: descargas de componentes y la caché de la ventana. No pide confirmación porque no se pierde nada. No toca canciones, modelos ni el motor, y espera si se están actualizando los componentes de YouTube. Al terminar: «Cachés vaciadas. Se vuelven a crear solas cuando hacen falta.»
