@@ -1179,3 +1179,7 @@ Origen: [plan 5, feature 2](../versiones/0.2.3/plan-5.md) y [factibilidad §2](.
 - C2-R6. En la ventana secundaria, dos canciones seguidas con niveles 20 % y 70 % suenan cada una con el suyo.
 
 **Verificación manual** (guía de 0.2.3): con 3 canciones con coros, sin voz guía y con voz guía al 30 %: ¿se oyen chasquidos al entrar o salir de un coro?; ¿se cuela la voz principal donde canta a la vez (límite esperado)?; ¿el 50 % por defecto se oye bien en las tres?
+
+## Cambio de línea (2026-12-27)
+
+Las duraciones, la curva y las opciones «Desplazamiento», «Fundido» y «Sin animación» de 0.2.2 se sustituyen por «Deslizar suave» (650 ms), «Estrofa quieta» (650 ms entre páginas), «Cascada» (800 ms) y «Corriente» (continua). El cambio se adelanta hasta 450 ms al inicio de la línea. Reglas completas en el [ADR 0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md), revisión 2026-12-27.

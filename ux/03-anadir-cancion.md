@@ -819,3 +819,6 @@ La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encu
 - BUS-1. Con «Instrumental», buscar «luna de papel» envía «luna de papel karaoke»; con «Con voz», el texto tal cual.
 - BUS-2. Elegir un resultado enciende «Siguiente»; [Cambiar] muestra otra vez la lista y el texto.
 - BUS-3. Sin resultados aparece `add.buscar.nada`; un fallo de YouTube usa los mismos mensajes que un enlace.
+
+## Datos al instante al elegir un resultado (2026-12-27)
+Al elegir un resultado de «Buscar en YouTube» se enseñan ya su miniatura, título, canal y duración, y se puede elegir el tipo y seguir. Debajo dice «Completando título, artista y álbum. Puedes seguir eligiendo.» El formulario de datos aparece al llegar la consulta completa. «Cambiar» la cancela. Si falla, se vuelve a los resultados con el error.

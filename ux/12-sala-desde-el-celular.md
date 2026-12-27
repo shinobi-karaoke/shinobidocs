@@ -21,4 +21,14 @@ Decisión técnica: [ADR 0038](../adr/0038-sala-en-red-local.md). Textos: `app/s
 - «A continuación» añade «Canta: {nombre}».
 
 ## Fuera de esta entrega
-Sala en línea, pedir canciones que no están en la biblioteca, votos y juegos.
+Sala en línea, votos y juegos.
+
+## Karaokes de YouTube (2026-12-27)
+- **Quien organiza:** casilla «Dejar pedir karaokes de YouTube», marcada, con lo que implica: se descargan en este equipo, ocupan espacio y se quedan en la biblioteca. Si falta aceptar el aviso de YouTube, en su lugar se dice cómo. «Descargando de YouTube» lista lo que está en marcha y quién lo pidió.
+- **Celular:** pestaña «YouTube» entre «Canciones» y «Cola», solo si está permitido. Se busca al pulsar «Buscar»; la app añade «karaoke» al texto. Cada resultado lleva miniatura, título, canal, duración y «Pedir».
+- **Tras pedir:** aparece en «Cola» como «Descargando» y pasa sola a la cola al terminar, con «Canta: {nombre}». Se puede retirar. Si falla, lo dice en la misma fila.
+- Con «Aprobar cada canción», no se descarga nada hasta aceptarla.
+- El video se reproduce tal cual, sin letra encima. Si ya estaba en la biblioteca, no se descarga otra vez.
+
+## Prueba con un celular real (2026-12-27)
+En Android, el navegador pidió permiso para conectarse a dispositivos cercanos; al aceptarlo, todo funcionó. El diálogo de quien organiza lo avisa junto a «¿No abre en el celular?».
