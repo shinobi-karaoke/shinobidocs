@@ -2003,3 +2003,22 @@ Sin portada propia ni miniatura de YouTube, la tarjeta y los resultados de letra
 La tarjeta de una canción que solo se reproduce de YouTube (ADR [0042](../adr/0042-karaokes-de-youtube-sin-descargar.md)) dice «Sin descargar». Su menú ofrece «Descargar» en lugar de editar. No se exporta.
 
 El panel de la cola se describe en la spec [12](12-sala-desde-el-celular.md) («Panel de control»).
+
+## Mis listas (2026-12-27)
+Decisión técnica: [ADR 0043](../adr/0043-listas-de-reproduccion.md). Se llaman «Mis listas» para no confundirlas con el filtro «Listas» (canciones terminadas).
+
+**Favoritos.** Es una lista más: siempre existe, va la primera y no se renombra ni se elimina. Cada tarjeta tiene un corazón en la esquina de la portada: se ve siempre en las favoritas y, en las demás, al pasar el ratón o con el foco. El menú ⋯ ofrece lo mismo con «Añadir a Favoritos» y «Quitar de Favoritos».
+
+**Elegir una lista.** El menú «Mis listas» de la barra ofrece «Todas las canciones», cada lista con su recuento y «Nueva lista…». Con una lista abierta:
+
+- La rejilla enseña solo sus canciones, en su orden. La búsqueda y los filtros siguen valiendo; «Agrupar» se oculta.
+- Encima salen el nombre, el recuento, «A la cola» (las que están listas, en orden), «Ver todas las canciones» y un menú ⋯ con «Renombrar…» y «Eliminar la lista…». Eliminarla no toca las canciones.
+- El menú ⋯ de cada tarjeta añade «Subir en la lista», «Bajar en la lista» y «Quitar de «{lista}»».
+
+**Añadir.** «Añadir a una lista…», en el menú ⋯ de una canción y en el de la selección, abre un diálogo con las listas para elegir de un toque y un campo para crear otra. Un nombre vacío o repetido se avisa bajo el campo.
+
+**Desde la cola.** «Guardar como lista…» crea una con las canciones pendientes, en su orden y sin repetir.
+
+**Vacías.** Favoritos: «Aún no tienes favoritos. Pulsa el corazón de una canción para añadirla.» Otra: «Esta lista está vacía. Añade canciones desde su menú ⋯.»
+
+La lista abierta dura la sesión de la app; al reiniciar se ven todas.
