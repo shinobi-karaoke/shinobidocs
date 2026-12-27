@@ -8,7 +8,7 @@
 - **Un acento rojo** ("rojo hanko", el del sello japonés) reservado a la acción principal de cada pantalla. Nunca hay dos botones primarios rojos visibles a la vez (con un diálogo modal abierto, el primario de la vista queda tras el `velo` y no cuenta: el del diálogo es el único activo).
 - **Oro** solo para el **foco del teclado** y el resaltado de la parte cantada en el estilo predeterminado: lo que "se ilumina".
 - **La letra es la protagonista**: en editor y reproductor la interfaz se retira (paneles en grises, controles que se ocultan).
-- Logotipo provisional: wordmark "Shinobi Karaoke" en la fuente de interfaz, peso 700, con la "i" final de *Shinobi* sustituida por un pequeño shuriken/rombo rojo (detalle gráfico opcional; sin dependencia funcional).
+- Logo: «3B · Aro», ver §1.2.
 
 ### 1.1 Icono de la app
 Icono **definitivo**, elegido por el usuario el 2026-11-21 entre las propuestas de `docs/propuestas/diseno/` (`icono-kunais-sk.html` e `icono-sello-sk.html`): **«H · Emblema»** para 32 px o más y **«Mini 1 · Shuriken»** para 16, 20 y 24 px ([tarea 0140](../tareas/0140-icono-de-la-app-en-los-instaladores.md), «Icono definitivo»). Sustituye al rombo provisional sobre placa oscura. Es de creación propia, con la licencia del proyecto. Las fuentes vectoriales son la referencia; esta tabla las describe.
@@ -34,11 +34,26 @@ Icono **definitivo**, elegido por el usuario el 2026-11-21 entre las propuestas 
 **Generación y uso**
 - `node scripts/icono.mjs` (desde `app/`) regenera `build/icon.png` (1024 × 1024, desde el emblema) y `build/icon.ico` con 9 tamaños: 16, 20 y 24 desde el shuriken; 32, 40, 48, 64, 128 y 256 desde el emblema. El `.icns` y los PNG de Linux los genera electron-builder desde `icon.png`.
 - El mismo icono va en el instalador, los accesos directos, la barra de tareas, las ventanas (principal y secundaria), el Dock, el DMG y el menú de aplicaciones de Linux.
-- El wordmark del logotipo (§1) no cambia; el `◆` de los textos de interfaz («◆ Shinobi Karaoke» en la pantalla en espera de la fase 4) tampoco.
 
 **Contraste**: el negro `#121214` sobre el rojo va de ≈ 5,0:1 (zona clara del degradado) a ≈ 2,7:1 (borde más oscuro). En los tamaños pequeños, donde un trazo fino se perdería, se usa el shuriken, de formas grandes. Sobre fondos claros separa el aro negro; sobre fondos oscuros, el disco rojo (`#F0434E` frente a una barra de tareas `#202020` ≈ 4,4:1).
 
 Criterios: `app/build/icon.png` mide 1024 × 1024 con canal alfa y (0, 0) transparente; `app/build/icon.ico` contiene los 9 tamaños y sus imágenes de 16, 20 y 24 px son el shuriken (sin «SK»); reducido a 16, 24, 32, 48 y 256 px sobre fondo claro (`#FFFFFF`) y oscuro (`#202020`), se distingue la silueta (disco con shuriken en los pequeños; disco con «SK» y puntas desde 32 px). La comprobación a ojo en la barra de tareas de Windows, el DMG de macOS y el menú de Linux va a la guía manual.
+
+### 1.2 Logo
+Elegido por el usuario el 2026-12-24: **«3B · Aro»**. Sustituye al micrófono con el nombre en texto. El emblema «SK» (§1.1) sigue siendo el icono de la app.
+
+- **Completo** (`componentes/Logo.tsx`): «SHINOBI KARAOKE» en mayúsculas, como contornos (no depende de la fuente). Las dos «O» son un aro del color de las letras con un shuriken rojo `#F0434E` (`--logo-rojo`) dentro. Las letras usan el color del texto.
+- **Mínimo** (`LogoMinimo`): el aro con el shuriken, en un solo color. Es la marca de agua de los videos (spec 10).
+
+| Lugar | Alto | Notas |
+|---|---|---|
+| Barra superior | 16 px | Es el botón que lleva a la Biblioteca; nombre accesible «Shinobi Karaoke» |
+| Bienvenida y preparación | 24 px | |
+| Acerca de | 24 px | Decorativo: el título ya dice el nombre |
+| Pantalla en espera | `máx(28 px, 6 % del alto)`, ancho máx. 80 % | Decorativo |
+| Error a ventana completa | `t-pequeno` | |
+
+No se deforma, no se gira y no se separan sus partes. Rojo sobre `fondo-1`: 4,8:1.
 
 ## 2. Paleta (tema oscuro, único en el MVP)
 
@@ -295,7 +310,7 @@ Contraste (fase 5): textos nuevos en `texto-1/2/3` sobre `fondo-1/2` (≥ 4,7:1,
 |---|---|
 | **Diálogo de exportación** | Variante del diálogo modal de §6 de **720 px** (máx. 90 vw) para el formulario; alto máx. 90 vh con cabecera (título + línea de la canción en `t-pequeno` `texto-2`) y fila de acciones fijas, y scroll solo en el cuerpo. Cuerpo en dos columnas: formulario (flexible, mín. 360 px) y muestra (256 px), separadas 24 px; con el diálogo < 760 px de ancho, la muestra pasa arriba (100 % de ancho, máx. 160 px de alto). Progreso, éxito y fallo usan el diálogo ancho de 560 px (fase 3). Etiquetas de campo `t-pequeno` `texto-2`, 16 px entre campos. |
 | **Muestra de exportación** | Lienzo en la proporción elegida (16:9: 256 × 144; 4:3: 192 × 144, centrado), borde 1 px `borde`, radio `r-s`. Pinta un fotograma fijo con el render compartido (§10 escalado al alto de la muestra) y la marca de agua con sus valores reales escalados. Debajo, «{ancho} × {alto} · {fps} FPS · {MKV / WebM}» en `t-tiempo` `texto-2` y la nota de la marca en `t-pequeno` `texto-3`. Cambio de proporción: sin animación. Decorativa (`aria-hidden`). |
-| **Marca de agua** (en el video) | Texto `Shinobi Karaoke`, Atkinson Hyperlegible Next 700, cuerpo `máx(14 px, 2,2 % del alto)`, `#FFFFFF`, sobre píldora `rgba(0,0,0,0.5)` de radio completo con relleno 0,35 em × 0,7 em; grupo al 85 % de opacidad. Esquina inferior derecha con margen derecho e inferior del 3 % del alto. Peor contraste (fondo blanco): 3,1:1. No se anima. Detalle en [spec 10](10-exportacion.md#marca-de-agua). |
+| **Marca de agua** (en el video) | Logo mínimo (§1.2) en `#FFFFFF` sobre un círculo `rgba(0,0,0,0.5)` de `máx(24 px, 4,4 % del alto)`; grupo al 85 % de opacidad. Esquina inferior derecha con margen derecho e inferior del 3 % del alto. Peor contraste (fondo blanco): 3,1:1. No se anima. Detalle en [spec 10](10-exportacion.md#marca-de-agua). |
 | **Opción de perfil no soportado** | En listas y controles segmentados: nombre en `texto-desactivado` y sufijo «— no disponible en este equipo» en `t-pequeno` `texto-3`, **sin** candado ni color de estado (es permanente, no un aviso). Enfocable, no seleccionable; tooltip con el motivo. En un control segmentado: opción con borde discontinuo 1 px `borde-control`. |
 | **Selector de formato** | Control segmentado de §6 con dos opciones de igual ancho, «MKV (AV1 + Opus)» y «WebM (VP9 + Opus)», en `t-cuerpo`. Botón ⓘ (icono `info` 16 px, área de 32 × 32 px) a la derecha de la etiqueta «Formato», que abre un popover de §6 de máx. 360 px con `exp.formato.ayuda` (nombres de formato en negrita). Debajo del control, la pista de la opción elegida en `t-pequeno` `texto-2`, hasta 3 líneas, sin animación al cambiar. |
 | **Sesión en otra pantalla** | Sin tratamiento propio: exportar y la sesión conviven (ADR 0019 §9), así que **no** hay candado de exportación; solo la nota `info` del bloque de avisos del diálogo. El candado de la fase 4 nunca se usa en los puntos de entrada de la exportación. |

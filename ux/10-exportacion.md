@@ -31,17 +31,17 @@ Qué **no** hace (0.2.0): no exporta varias canciones a la vez en una sola acci�
 - **Desplazamiento** (`letra.offset_ms`) aplicado. Líneas sin inicio omitidas. Pausas no dibujadas.
 - **Movimiento reducido del equipo no se aplica al video**: el video es el contenido, no la interfaz. Los degradados con movimiento se mueven y la siguiente línea sube en 200 ms, como en un equipo sin esa preferencia.
 - **Audio**: «Solo instrumental» o «Instrumental y voz» (la voz al **100 %**, es decir, la canción reconstruida; opción provisional, [0130](../preguntas/0130-decisiones-de-producto-de-la-exportacion.md) §2). Se aplica la ganancia de la canción (`fuente.ganancia_db`); **no** se aplican el volumen general ni el nivel de voz guía del reproductor (son de la sala, no de la canción). Si la mezcla saturaría, se baja entera lo justo (sin recortes). Opus estéreo a 48 kHz en los dos formatos.
-- **Marca de agua** «Shinobi Karaoke» durante todo el video (§"Marca de agua").
+- **Marca de agua** (el logo mínimo) durante todo el video (§"Marca de agua").
 
 ### Marca de agua
 | Aspecto | Valor |
 |---|---|
-| Texto | `Shinobi Karaoke` (literal, sin traducir, sin rombo). No configurable ni desactivable. |
+| Dibujo | Logo mínimo ([sistema visual §1.2](sistema-visual.md)): el aro con el shuriken, en blanco, sin texto (usuario, 2026-12-24; antes, «Shinobi Karaoke»). No configurable ni desactivable. |
 | Posición | Esquina **inferior derecha**. Margen derecho e inferior = **3 % del alto** del video (el mismo en 4:3 y 16:9). Queda siempre por debajo del 90 % del alto: nunca toca la franja de la letra. |
-| Tamaño | Cuerpo `máx(14 px, 2,2 % del alto)`: 16 px en 720p, 24 px en 1080p, 32 px en 1440p, 48 px en 2160p, 14 px en 480p. Atkinson Hyperlegible Next 700. |
-| Forma | Píldora `rgba(0,0,0,0.5)`, radio completo, relleno 0,35 em × 0,7 em; texto `#FFFFFF`. |
-| Opacidad | Todo el grupo (píldora + texto) al **85 %**. |
-| Contraste | Peor caso (fondo blanco puro): texto `#FFFFFF` contra la píldora resultante `≈ #939393` = **3,1:1** (≥ 3:1, texto grande en negrita). Sobre fondos oscuros, > 10:1. No depende del estilo. |
+| Tamaño | Círculo de `máx(24 px, 4,4 % del alto)`: 32 px en 720p, 48 px en 1080p, 63 px en 1440p, 95 px en 2160p. Relleno interior `máx(4 px, 0,7 % del alto)`. |
+| Forma | Círculo `rgba(0,0,0,0.5)`; dibujo `#FFFFFF`. |
+| Opacidad | Todo el grupo (círculo + dibujo) al **85 %**. |
+| Contraste | Peor caso (fondo blanco puro): blanco contra el círculo resultante `≈ #939393` = **3,1:1** (≥ 3:1). Sobre fondos oscuros, > 10:1. No depende del estilo. |
 | Determinismo | Misma posición y tamaño en todos los fotogramas; no parpadea ni se anima. |
 | Licencia | Es una atribución del programa; **no** concede derechos sobre el audio ni la letra (plan, riesgo de la feature 7). No se dice nada de esto en el video. |
 
@@ -80,11 +80,11 @@ Diálogo de exportación (sistema-visual, fase 6): 720 px de ancho (máx. 90 vw)
 │ [16:9 · Panorámica|4:3 · Clásica]        │ │    ▔▔▔▔▔▔▔▔▔                  │ │
 │                                          │ │     Is this just fantasy?     │ │
 │ Resolución                               │ │                               │ │
-│ [1920 × 1080 · Full HD             ▾]    │ │             (Shinobi Karaoke) │ │
+│ [1920 × 1080 · Full HD             ▾]    │ │                          (◎)  │ │
 │                                          │ └───────────────────────────────┘ │
 │ Fotogramas por segundo                   │ 1920 × 1080 · 30 FPS · MKV        │
-│ [24|30|60]                               │ El video lleva la marca           │
-│                                          │ «Shinobi Karaoke» en esta esquina.│
+│ [24|30|60]                               │ El video lleva el logo de Shinobi │
+│                                          │ Karaoke en esta esquina.          │
 │ Formato                              ⓘ   │                                   │
 │ [MKV (AV1 + Opus)|WebM (VP9 + Opus)]     │                                   │
 │ Recomendado. Ocupa menos y es el formato │                                   │
@@ -364,8 +364,8 @@ En D, si existía un archivo con el nombre de destino, siempre se añade `exp.er
 | `exp.nombre` | {título} — {artista} (karaoke).{mkv\|webm} · (sin artista) {título} (karaoke).{mkv\|webm} |
 | `exp.estimacion` | Ocupará unos {tamaño} · tardará unos {n} minutos · (≥ 60 min) tardará unos {h} h {m} min · (< 1 min) tardará menos de 1 minuto |
 | `exp.muestra` | Muestra |
-| `exp.muestra.marca` | El video lleva la marca «Shinobi Karaoke» en esta esquina. |
-| `exp.muestra.aria` | Muestra del video: la letra con el estilo de la canción y la marca «Shinobi Karaoke» abajo a la derecha. |
+| `exp.muestra.marca` | El video lleva el logo de Shinobi Karaoke en esta esquina. |
+| `exp.muestra.aria` | Muestra del video: la letra con el estilo de la canción y el logo de Shinobi Karaoke abajo a la derecha. |
 | `exp.aviso.existe` | Ya hay un archivo con este nombre. Se sustituirá solo cuando el video nuevo esté terminado; si cancelas o falla, se conserva. |
 | `exp.aviso.espacio` | Puede que no haya espacio: el video ocuparía unos {tamaño} y quedan {libre} libres en ese disco. |
 | `exp.nota.sesion` | El reproductor está abierto en otra pantalla. Exportar a la vez usa más recursos del equipo: si notas cortes en la canción, cancela la exportación. |
@@ -454,7 +454,7 @@ Retiradas en la revisión del 2026-11-20 (no se implementan): `exp.bloqueo.titul
 - V16. El archivo tiene la resolución, los FPS (constantes), el formato elegido (`.mkv` con AV1 + Opus o `.webm` con VP9 + Opus) y la duración (± 1 fotograma), y audio estéreo con el instrumental (o instrumental + voz al 100 %) con la ganancia de la canción (comprobado con un analizador de medios en el test de integración, en los dos formatos).
 - V17. Con letra y audio generados con tiempos conocidos, el modelo de fotograma que pinta el render de exportación para el fotograma `n` es **idéntico** al que produce el render compartido para el tiempo `n / FPS` (línea actual, siguiente, barrido, `●●●`, título y desplazamiento aplicados); sobre el video decodificado, las sondas de color en zonas planas difieren ≤ 16 niveles por canal (ADR 0019 §2).
 - V18. Una canción «Letra lista» se exporta con la línea activa en color de letra uniforme, sin barrido ni color de resaltado, con los mismos tiempos; un borrador se exporta siempre con barrido.
-- V19. La marca de agua aparece en todos los fotogramas, abajo a la derecha con margen del 3 % del alto, cuerpo `máx(14 px, 2,2 % del alto)`, píldora `rgba(0,0,0,0.5)` y opacidad 85 %, en 4:3 y en 16:9, y nunca se superpone a la letra.
+- V19. La marca de agua aparece en todos los fotogramas, abajo a la derecha con margen del 3 % del alto, círculo de `máx(24 px, 4,4 % del alto)`, `rgba(0,0,0,0.5)` y opacidad 85 %, en 4:3 y en 16:9, y nunca se superpone a la letra.
 
 **Fallos**
 - V20. Cada código de la tabla «Errores» (`SIN_ESPACIO`, `DESTINO_NO_DISPONIBLE`, `DESTINO_OCUPADO`, `CANCION_NO_DISPONIBLE`, `PERFIL_NO_SOPORTADO`, `MEMORIA_INSUFICIENTE`, `RUNTIME_NO_DISPONIBLE`, `SIN_CODIFICADOR`, `LIMPIEZA_FALLIDA`, `ERROR_INTERNO`) muestra su título, explicación y acciones (doble de prueba por código); en los de ejecución, D muestra `exp.error.posicion`, el temporal se borra y un archivo previo se conserva, con `exp.error.conservado`. «Reintentar» toma una instantánea nueva; «Cambiar opciones» vuelve a A con las opciones anteriores; «Copiar detalles» copia el código y termina con `Versión: {identificador}` (número de compilación, canal y commit; 08 · Fase 10, AC6).
@@ -672,7 +672,7 @@ Mismo diálogo de 720 px y mismas reglas que A; cambian la cabecera, el destino 
 │ Audio                                    │ Muestra                           │
 │ [Solo instrumental|Instrumental y voz]   │ ┌───────────────────────────────┐ │
 │ Proporción                               │ │   (primera canción del lote)  │ │
-│ [16:9 · Panorámica|4:3 · Clásica]        │ │             (Shinobi Karaoke) │ │
+│ [16:9 · Panorámica|4:3 · Clásica]        │ │                          (◎)  │ │
 │ Resolución                               │ └───────────────────────────────┘ │
 │ [1920 × 1080 · Full HD             ▾]    │ 1920 × 1080 · 30 FPS · MKV        │
 │ Fotogramas por segundo  [24|30|60]       │ Cada video usa el estilo de su    │
