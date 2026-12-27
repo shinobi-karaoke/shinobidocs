@@ -1992,3 +1992,4 @@ Origen: [propuesta 061](../propuestas/061-portada-propia-genero-y-etiquetas.md).
 - **Agrupar por «Género»:** por nombre; las que no tienen van al final, en «Sin género». Estos grupos no llevan tema.
 - **Filtrar por etiqueta:** el menú «Etiqueta» solo aparece si alguna canción tiene etiquetas. Se elige una; se suma al filtro y al buscador. No se recuerda al salir.
 - **«Editar datos» de una canción:** todos los campos opcionales. **De varias:** «Género» y «Añadir etiquetas», que suma a las que tenga cada una.
+- **Portada propia:** «Cambiar la portada…» en el menú de la tarjeta, bajo «Editar datos». Cada cambio se guarda al momento. La tarjeta la muestra sin velo ni título encima ([ADR 0040](../adr/0040-portada-propia.md)).
