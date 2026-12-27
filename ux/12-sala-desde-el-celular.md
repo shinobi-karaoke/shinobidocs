@@ -32,3 +32,17 @@ Sala en línea, votos y juegos.
 
 ## Prueba con un celular real (2026-12-27)
 En Android, el navegador pidió permiso para conectarse a dispositivos cercanos; al aceptarlo, todo funcionó. El diálogo de quien organiza lo avisa junto a «¿No abre en el celular?».
+
+## Qué se puede pedir y cómo se reproduce (2026-12-27)
+Se elige **antes de abrir la sala** y se puede cambiar con ella abierta. Se recuerda para la próxima.
+- **«Qué pueden pedir»:** «Solo mis canciones listas» o «También karaokes de YouTube». Sustituye a la casilla de YouTube. En los dos casos, de la biblioteca solo salen las canciones listas.
+- **«Los karaokes de YouTube»:** «Solo reproducirlos» (por defecto: no ocupan espacio y necesitan internet) o «Descargarlos» (ocupan espacio y se pueden ver sin conexión).
+- Los que solo se reproducen quedan en la biblioteca con la etiqueta «Sin descargar», para saber qué pide el público. Su menú ofrece «Descargar».
+- Con «Solo reproducirlos», el celular dice «Preparando» en lugar de «Descargando».
+
+## Panel de control (2026-12-27)
+El panel de la cola pasa a ser el puesto de control de quien organiza.
+- **Ocupa todo el alto** de la ventana, bajo la cabecera.
+- **Se estira** arrastrando su borde izquierdo o con las flechas, hasta la mitad del ancho de la ventana. Doble clic vuelve al ancho inicial. Se recuerda.
+- **Mover la canción:** la barra de progreso se puede arrastrar o usar con el teclado, y hay botones de 10 s atrás y adelante.
+- **Sonido de la otra pantalla:** volumen y silencio; voz guía con su silencio, solo si la canción la tiene.

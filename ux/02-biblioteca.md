@@ -1998,3 +1998,8 @@ Origen: [propuesta 061](../propuestas/061-portada-propia-genero-y-etiquetas.md).
 Sin portada propia ni miniatura de YouTube, la tarjeta y los resultados de letra enseñan la imagen de fondo o el principio del video, con su encuadre, en lugar del color que queda detrás. Un video solo se abre cuando su tarjeta se ve.
 
 **Resultado de la preparación:** una canción que no se separa (karaoke en video) termina como «Lista para cantar» y cuenta como terminada. Una instrumental sin búsqueda de letra termina como «sin letra».
+
+## Karaokes sin descargar (2026-12-27)
+La tarjeta de una canción que solo se reproduce de YouTube (ADR [0042](../adr/0042-karaokes-de-youtube-sin-descargar.md)) dice «Sin descargar». Su menú ofrece «Descargar» en lugar de editar. No se exporta.
+
+El panel de la cola se describe en la spec [12](12-sala-desde-el-celular.md) («Panel de control»).
