@@ -2022,3 +2022,12 @@ Decisión técnica: [ADR 0043](../adr/0043-listas-de-reproduccion.md). Se llaman
 **Vacías.** Favoritos: «Aún no tienes favoritos. Pulsa el corazón de una canción para añadirla.» Otra: «Esta lista está vacía. Añade canciones desde su menú ⋯.»
 
 La lista abierta dura la sesión de la app; al reiniciar se ven todas.
+
+## Cantadas hace poco (2026-12-27)
+Decisión técnica: [ADR 0044](../adr/0044-historial-de-lo-cantado.md). Es una opción más de «Mis listas», después de «Todas las canciones». Una tarjeta por canción, primero la más reciente, con una línea que dice cuándo, quién y cuántas veces: «Cantada ayer · Ana · 3 veces». Tiene «A la cola», «Ver todas las canciones» y «Borrar el historial…», que pide confirmación. No se reordena ni se quitan canciones sueltas. Vacía: «Aquí saldrán las canciones que vayas cantando.»
+
+## Música entre canciones (2026-12-27)
+Decisión técnica: [ADR 0045](../adr/0045-musica-entre-canciones.md). El panel de la cola tiene «Música entre canciones…». Abre un diálogo con «Sin música», las listas (las vacías, inactivas) y una búsqueda para elegir una sola canción; la elegida queda marcada. Con algo elegido, el botón dice «Entre canciones: {nombre}» y debajo sale su volumen. Se puede elegir antes de abrir la otra pantalla. Por defecto no suena nada.
+
+## Recuperar la cola (2026-12-27)
+Decisión técnica: [ADR 0046](../adr/0046-la-cola-sobrevive-al-cierre.md). Si la app se cerró con canciones pendientes, la Biblioteca enseña al abrir «La última vez dejaste 8 canciones en la cola.», con «Recuperar la cola» y «Descartar». Recuperar abre el panel; si alguna ya no se puede cantar, un aviso dice cuántas volvieron. El aviso desaparece al decidir o al empezar otra cola.
