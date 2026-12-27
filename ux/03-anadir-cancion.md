@@ -699,7 +699,7 @@ Decidido por el usuario el 2026-12-26: el tipo se pregunta antes que la fuente. 
 
 ### Segunda pantalla: datos de la canción
 
-Pedido por el usuario el 2026-12-26; en revisión con una maqueta. **Sin implementar.** Portada, invitados, año, género e idioma son datos nuevos de `cancion.json` y necesitan ADR: hoy solo hay título, artista y álbum.
+Pedido por el usuario el 2026-12-26. Invitados, año, género y etiquetas están hechos ([ADR 0039](../adr/0039-datos-opcionales-de-la-cancion.md)), también en «Editar datos» y en el resumen de la fuente. **Falta la portada.**
 
 | Elemento | Comportamiento |
 |---|---|
@@ -709,11 +709,11 @@ Pedido por el usuario el 2026-12-26; en revisión con una maqueta. **Sin impleme
 | **Título** | Obligatorio. Vacío: «Escribe un título.» y el botón primario apagado. |
 | **Artista principal** | Sugiere los artistas de la biblioteca con su número de canciones, sin distinguir mayúsculas ni tildes, y tres recientes a un clic. Dice si ya está en la biblioteca o es nuevo. |
 | **Artistas invitados** | Opcional, varios. Mismas sugerencias; Intro o coma añade, ✕ quita, Retroceso con el campo vacío quita el último. |
-| **«Nombre ft. Otro»** | «ft», «feat» y «featuring» en el artista o en el título del video reparten principal e invitados. «y» y «&» no separan: pueden ser parte del nombre de un dúo. |
-| **Álbum, año, género e idioma** | Opcionales. Álbum y género sugieren los de la biblioteca. Idioma: «Detectar solo» por defecto. |
-| **Así se verá en tu biblioteca** | Vista previa: «Artista ft. Invitado y Otro · Álbum · Año». |
+| **«Nombre ft. Otro»** | Con «ft», «feat» o «featuring» en el artista se ofrece «Separar invitados»; nunca se cambia solo. «y» no separa: puede ser parte del nombre de un dúo. |
+| **Álbum, año, género y etiquetas** | Opcionales. Álbum, género y etiquetas sugieren los de la biblioteca. Un año a medias no se guarda. Las etiquetas se añaden con Intro o coma. |
+| **Así se verá** | Bajo los invitados: «Se verá como «Artista ft. Invitado y Otro».» |
 
-La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encuentra también a los invitados. La letra se busca con el artista principal y, si no aparece, con los invitados.
+La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encuentra también a los invitados. La letra se busca con el artista principal.
 
 ### Qué pasa al continuar
 
