@@ -249,3 +249,4 @@ Sustituye las duraciones, la curva y las filas «Fundido» y «Sin animación» 
 - **`mitades`**, «Estrofa por mitades»: dos grupos quietos de `N / 2` líneas; al elegirlo, `N` pasa a 6. Mientras se canta un grupo, el otro ya enseña lo que sigue. Al empezar el segundo, el primero se funde con el tercero, en el mismo sitio. Cada mitad crece desde el centro: renovar una no mueve la otra.
 - Los grupos no cruzan un hueco largo. Una frase que cabe en un grupo se ve como una página. En el último grupo, lo cantado se queda.
 - En zonas por cantante se ve como «Deslizar suave». Una versión anterior lo lee como «Deslizar suave».
+- En «Estrofa por mitades», lo que falta por cantar se ve sin atenuar (opacidad 1); la que suena se distingue por el barrido y el tamaño. En «Estrofa quieta» sigue al 75 %.
