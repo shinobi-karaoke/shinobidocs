@@ -1982,3 +1982,14 @@ En la letra · 2 canciones
 - BUS-3. Si se escribe otra cosa antes de que llegue la respuesta, la respuesta vieja se descarta.
 - BUS-4. A 1280 × 720 se ven dos filas de tarjetas Lista enteras; a 1024 × 576 no hay desplazamiento horizontal.
 - BUS-5. Con 1.000 canciones, cada tecla se ve en el campo en menos de 100 ms.
+
+## Género, etiquetas e invitados
+
+Origen: [propuesta 061](../propuestas/061-portada-propia-genero-y-etiquetas.md). Datos: [ADR 0039](../adr/0039-datos-opcionales-de-la-cancion.md).
+
+- **Tarjeta:** el artista se muestra como «Artista ft. Invitado y Otro».
+- **Buscador:** encuentra también invitados, género, año y etiquetas.
+- **Agrupar por «Género»:** por nombre; las que no tienen van al final, en «Sin género». Estos grupos no llevan tema.
+- **Filtrar por etiqueta:** el menú «Etiqueta» solo aparece si alguna canción tiene etiquetas. Se elige una; se suma al filtro y al buscador. No se recuerda al salir.
+- **«Editar datos» de una canción:** todos los campos opcionales. **De varias:** «Género» y «Añadir etiquetas», que suma a las que tenga cada una.
+- **Portada propia:** «Cambiar la portada…» en el menú de la tarjeta, bajo «Editar datos». Cada cambio se guarda al momento. La tarjeta la muestra sin velo ni título encima ([ADR 0040](../adr/0040-portada-propia.md)).

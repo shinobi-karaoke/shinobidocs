@@ -699,21 +699,21 @@ Decidido por el usuario el 2026-12-26: el tipo se pregunta antes que la fuente. 
 
 ### Segunda pantalla: datos de la canción
 
-Pedido por el usuario el 2026-12-26; en revisión con una maqueta. **Sin implementar.** Portada, invitados, año, género e idioma son datos nuevos de `cancion.json` y necesitan ADR: hoy solo hay título, artista y álbum.
+Pedido por el usuario el 2026-12-26. Invitados, año, género y etiquetas están hechos ([ADR 0039](../adr/0039-datos-opcionales-de-la-cancion.md)), también en «Editar datos» y en el resumen de la fuente. La portada también ([ADR 0040](../adr/0040-portada-propia.md)): al añadir una canción y, desde su tarjeta, con «Cambiar la portada…».
 
 | Elemento | Comportamiento |
 |---|---|
-| **Portada** | Opcional. Miniatura del video o portada incrustada en el archivo, si existen (elegida por defecto); una imagen propia (PNG, JPG o WebP); o sin portada. La copia guardada vive en la carpeta de la canción. |
+| **Portada** | Opcional. «Elegir una imagen…» (PNG, JPG o WebP), «Usar la miniatura del video» si la hay, «Ajustar la imagen…» y «Quitar la portada». Sin ella se ve el fondo del tema con el título. La portada incrustada en un archivo de audio no se propone todavía. |
 | **Ajustar la portada** | Al elegir una imagen se abre un diálogo; después, con «Ajustar la imagen…». Vale también para la miniatura y la portada del archivo. Dos formatos (usuario, 2026-12-26): **cuadrada** en el centro, con un fondo a los lados, y **panorámica 16:9** a todo el ancho. Se propone según la forma de la imagen (cuadrada por debajo de 1,35:1). Se mueve arrastrando o con las flechas y se acerca de 100 % a 400 % con el control, la rueda o + y −; nunca deja huecos. Muestra cómo queda en la tarjeta 21:9, que recorta arriba y abajo la panorámica. Se guardan la imagen, el encuadre y el fondo, para poder cambiarlo. |
 | **Fondo de la cuadrada** | Solo en ese formato (usuario, 2026-12-26). «Difuminado», por defecto, o un color: cinco sugeridos a partir de la imagen (hasta tres presentes en ella y el resto, tonos que combinan con el más vivo), y «Otro color». Cada muestra tiene nombre accesible con su origen y su código; el texto de debajo dice cuál está elegido. |
 | **Título** | Obligatorio. Vacío: «Escribe un título.» y el botón primario apagado. |
 | **Artista principal** | Sugiere los artistas de la biblioteca con su número de canciones, sin distinguir mayúsculas ni tildes, y tres recientes a un clic. Dice si ya está en la biblioteca o es nuevo. |
 | **Artistas invitados** | Opcional, varios. Mismas sugerencias; Intro o coma añade, ✕ quita, Retroceso con el campo vacío quita el último. |
-| **«Nombre ft. Otro»** | «ft», «feat» y «featuring» en el artista o en el título del video reparten principal e invitados. «y» y «&» no separan: pueden ser parte del nombre de un dúo. |
-| **Álbum, año, género e idioma** | Opcionales. Álbum y género sugieren los de la biblioteca. Idioma: «Detectar solo» por defecto. |
-| **Así se verá en tu biblioteca** | Vista previa: «Artista ft. Invitado y Otro · Álbum · Año». |
+| **«Nombre ft. Otro»** | Con «ft», «feat» o «featuring» en el artista se ofrece «Separar invitados»; nunca se cambia solo. «y» no separa: puede ser parte del nombre de un dúo. |
+| **Álbum, año, género y etiquetas** | Opcionales. Álbum, género y etiquetas sugieren los de la biblioteca. Un año a medias no se guarda. Las etiquetas se añaden con Intro o coma. |
+| **Así se verá** | Bajo los invitados: «Se verá como «Artista ft. Invitado y Otro».» |
 
-La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encuentra también a los invitados. La letra se busca con el artista principal y, si no aparece, con los invitados.
+La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encuentra también a los invitados. La letra se busca con el artista principal.
 
 ### Qué pasa al continuar
 
