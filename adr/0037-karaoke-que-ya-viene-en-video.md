@@ -17,8 +17,8 @@ Un karaoke en video trae la letra dibujada. Hay que reproducirlo tal cual en la 
 6. **«Usar como fondo».** Quitar `tal_cual` deja una canción instrumental normal con el video detrás: se le puede poner letra.
 7. **Límite** de 20 minutos por video.
 
-## Pendiente: reproducir YouTube sin descargar
-Necesita su propia prueba técnica y otro ADR: carga contenido externo (ADR 0008), exige conexión y hay videos que no se dejan incrustar. No bloquea lo anterior.
+## Reproducir YouTube sin descargar
+Resuelto en el ADR [0042](0042-karaokes-de-youtube-sin-descargar.md).
 
 ## Alternativas descartadas
 - **Un tipo de canción nuevo con su reproductor:** duplica la cola, la segunda pantalla, la exportación y las copias.

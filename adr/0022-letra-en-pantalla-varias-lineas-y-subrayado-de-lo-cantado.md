@@ -243,3 +243,9 @@ Roles (ADR 0017 §11): sin canales nuevos.
 - El fotograma sigue siendo una función pura del tiempo, así que el video exportado coincide con el reproductor. Desaparecen las dos copias por línea de «Fundido».
 
 Sustituye las duraciones, la curva y las filas «Fundido» y «Sin animación» de §2 y §3.
+
+## Revisión 2026-12-27 (2): color de lo cantado y «Estrofa por mitades»
+- La línea ya cantada **conserva el color del barrido**; ya no pasa a gris. Solo baja de brillo, así que la que suena sigue siendo la única iluminada. El gris queda para Letra lista, que no tiene barrido. Sustituye a lo dicho antes sobre el gris de las ya cantadas.
+- **`mitades`**, «Estrofa por mitades»: dos grupos quietos de `N / 2` líneas; al elegirlo, `N` pasa a 6. Mientras se canta un grupo, el otro ya enseña lo que sigue. Al empezar el segundo, el primero se funde con el tercero, en el mismo sitio. Cada mitad crece desde el centro: renovar una no mueve la otra.
+- Los grupos no cruzan un hueco largo. Una frase que cabe en un grupo se ve como una página. En el último grupo, lo cantado se queda.
+- En zonas por cantante se ve como «Deslizar suave». Una versión anterior lo lee como «Deslizar suave».

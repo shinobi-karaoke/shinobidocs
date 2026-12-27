@@ -4274,3 +4274,9 @@ Sustituye las opciones de «Cambio de línea» de la Feature 1 de 0.2.2 ([ADR 00
 - Con «Estrofa quieta», bajo «Líneas ya cantadas» se lee: «Con «Estrofa quieta» se ve la página entera: «Líneas ya cantadas» no se aplica.» El resumen dice «Se ven páginas de hasta {n} líneas.»
 - Aviso con movimiento reducido: «Tu sistema pide reducir el movimiento: en este equipo las líneas cambiarán sin moverse.»
 - Lo guardado con «Fundido» se muestra como «Deslizar suave», y con «Sin animación», como «Estrofa quieta».
+
+## Cambios de la segunda ronda de pruebas (2026-12-27)
+- **Cambio de línea:** se añade «Estrofa por mitades: Las líneas no se mueven: mientras cantas una mitad, la otra ya enseña lo que sigue.» Al elegirla, «Líneas a la vez» pasa a 6.
+- **Lo ya cantado** conserva el color del barrido, también en la vista previa.
+- **Video de fondo en pausa:** se detiene en el instante del cabezal.
+- **Guardar en un tema que ya tienes:** con «Tema personalizado», una lista con los temas. Al elegir uno se abre la confirmación de impacto de «Guardar en el tema…». Al confirmar, el tema toma el aspecto de la canción y la canción pasa a usarlo. Al cancelar, todo queda como estaba.

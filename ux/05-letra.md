@@ -577,3 +577,6 @@ Origen: [propuesta 029](../propuestas/029-letra-pegada-lista-para-alinear.md). R
 
 ## Tamaño del campo al pegar la letra (2026-12-27)
 El campo ocupa al menos el 60 % del alto de la ventana (20 rem como mínimo), con letra de 1,25 rem y renglones de 2 rem. Se puede estirar.
+
+## Alto del cuadro de letra (2026-12-27)
+El cuadro de «Pega la letra» y el de la letra elegida usan el alto libre de la ventana, con un mínimo de 20 rem, y se pueden estirar.

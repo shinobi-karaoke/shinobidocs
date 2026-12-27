@@ -1183,3 +1183,6 @@ Origen: [plan 5, feature 2](../versiones/0.2.3/plan-5.md) y [factibilidad §2](.
 ## Cambio de línea (2026-12-27)
 
 Las duraciones, la curva y las opciones «Desplazamiento», «Fundido» y «Sin animación» de 0.2.2 se sustituyen por «Deslizar suave» (650 ms), «Estrofa quieta» (650 ms entre páginas), «Cascada» (800 ms) y «Corriente» (continua). El cambio se adelanta hasta 450 ms al inicio de la línea. Reglas completas en el [ADR 0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md), revisión 2026-12-27.
+
+## Color de lo ya cantado y «Estrofa por mitades» (2026-12-27)
+La línea ya cantada **conserva el color del barrido**; ya no pasa a gris. Solo baja de brillo, así que la que suena sigue siendo la única iluminada. El gris queda para Letra lista, que no tiene barrido. Sustituye a lo dicho antes sobre el gris de las ya cantadas. «Estrofa por mitades» se describe en el ADR [0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md).
