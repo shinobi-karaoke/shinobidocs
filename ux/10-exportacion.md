@@ -904,3 +904,7 @@ Amplía lo anterior; decisión en el [ADR 0041](../adr/0041-mp4-con-los-codecs-d
 - **Pista:** «Para televisores, celulares, QuickTime y editores de video. Lo crea tu tarjeta gráfica o Windows.»
 - **Si el equipo no tiene el códec:** la opción se ve desactivada, con «Tu equipo no puede crear videos en este formato.».
 - **Ayuda (`exp.formato.ayuda`):** introducción «Los tres llevan la misma imagen y el mismo sonido; cambian el tamaño del archivo y los programas que lo abren. MKV y WebM son formatos libres.»; párrafo de MP4 «el que se abre en más sitios: televisores, celulares, QuickTime y casi cualquier programa. La app no trae ese códec: usa el de tu equipo, y solo se puede elegir si lo tiene. De momento, solo en Windows.»; cierre «MKV y WebM no se abren con QuickTime (Mac): usa VLC o IINA.»
+
+## Cambio de línea (2026-12-27)
+
+Las duraciones, la curva y las opciones «Desplazamiento», «Fundido» y «Sin animación» de 0.2.2 se sustituyen por «Deslizar suave» (650 ms), «Estrofa quieta» (650 ms entre páginas), «Cascada» (800 ms) y «Corriente» (continua). El cambio se adelanta hasta 450 ms al inicio de la línea. Reglas completas en el [ADR 0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md), revisión 2026-12-27.

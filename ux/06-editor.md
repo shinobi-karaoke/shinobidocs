@@ -4259,3 +4259,18 @@ Origen: [propuesta 033](../propuestas/033-legibilidad-y-resaltado-accesible.md).
 - **Oscurecer** (`edi.medio.oscurecer`), de 0 a 80 %, aparece también con color o degradado, bajo los colores. Viene al 40 % con letra clara y al 0 % con letra oscura, que se leería peor. Con imagen o video manda el suyo.
 - Los selectores de color enseñan el color elegido, sin oscurecer. La vista previa, las muestras de tema, las tarjetas, el reproductor y la exportación, el resultado.
 - Las muestras «Aa» de los temas y la del resumen enseñan la imagen o el principio del video.
+
+## Cambio de línea: cuatro opciones nuevas (2026-12-27)
+
+Sustituye las opciones de «Cambio de línea» de la Feature 1 de 0.2.2 ([ADR 0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md), revisión 2026-12-27).
+
+| Opción | Ayuda |
+|---|---|
+| Deslizar suave (predeterminada) | Las líneas suben despacio, un poco antes de que toque cantar. |
+| Estrofa quieta | Las líneas no se mueven: avanza el color y, al acabar, cambia la página. |
+| Cascada | Como «Deslizar suave», pero cada línea sigue a la de arriba. |
+| Corriente | La letra sube todo el tiempo y la luz pasa de una línea a otra. |
+
+- Con «Estrofa quieta», bajo «Líneas ya cantadas» se lee: «Con «Estrofa quieta» se ve la página entera: «Líneas ya cantadas» no se aplica.» El resumen dice «Se ven páginas de hasta {n} líneas.»
+- Aviso con movimiento reducido: «Tu sistema pide reducir el movimiento: en este equipo las líneas cambiarán sin moverse.»
+- Lo guardado con «Fundido» se muestra como «Deslizar suave», y con «Sin animación», como «Estrofa quieta».

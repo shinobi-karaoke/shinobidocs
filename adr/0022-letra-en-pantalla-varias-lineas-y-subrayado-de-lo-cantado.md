@@ -220,3 +220,26 @@ Roles (ADR 0017 §11): sin canales nuevos.
 ## Revisión 2026-12-26 · Contorno y fondo de lectura
 
 `estilo.letra` admite `contorno` (`fino` | `grueso`) y `lectura` (opacidad, 0,1 a 0,9). Los dos son opcionales y tolerantes: ausentes, la letra se ve como antes, y una versión anterior los ignora. El contorno usa `-webkit-text-stroke` con `paint-order: stroke fill`, y la caja de lectura no cambia la medida de la línea, así que la reducción por longitud y el barrido no varían.
+
+## Revisión 2026-12-27 · Cuatro cambios de línea nuevos
+
+«Fundido» y «Sin animación» resultaban bruscos en la prueba manual. Se eligieron cuatro sobre una maqueta en movimiento:
+
+| Valor | Nombre | Qué hace |
+|---|---|---|
+| `desplazamiento` | Deslizar suave | Todo el bloque sube un puesto en 650 ms |
+| `estrofa` | Estrofa quieta | Páginas de hasta N líneas que no se mueven; al acabar, se funden con la siguiente en 650 ms |
+| `cascada` | Cascada | Como la primera, con cada línea detrás de la de arriba; 800 ms en total |
+| `corriente` | Corriente | Sube a ritmo constante mientras se canta y la luz pasa de una línea a otra en 500 ms |
+
+- **Curva**: aceleración y frenado cúbicos, en lugar de solo frenado.
+- **Anticipo**: el cambio empieza hasta 450 ms antes del inicio de la línea y puede pisar los últimos 120 ms de la anterior. Si hay indicadores de espera antes de esa línea no hay anticipo: la cuenta ocupa su sitio.
+- **Líneas cortas**: la duración no pasa del anticipo más el 60 % de la línea; por debajo de 120 ms el cambio es instantáneo.
+- **`luz`** (0 a 1): en «Estrofa quieta» y «Corriente», el tamaño y el brillo de la línea dependen de ella y no del puesto.
+- **Páginas**: una página no cruza un hueco de más de 2 s ni una espera con indicadores. Si no cabe, se reduce entera; nunca se corta una línea. «Líneas ya cantadas» no se aplica.
+- **Zonas por parte**: solo caben la línea en curso y la siguiente, así que «Estrofa quieta» y «Corriente» se ven como «Deslizar suave».
+- **Movimiento reducido**: duraciones 0, como hasta ahora.
+- **Datos anteriores**: `fundido` se lee como `desplazamiento` y `ninguna` como `estrofa`. No se reescribe nada al abrir. Una versión anterior lee los valores nuevos como `desplazamiento`.
+- El fotograma sigue siendo una función pura del tiempo, así que el video exportado coincide con el reproductor. Desaparecen las dos copias por línea de «Fundido».
+
+Sustituye las duraciones, la curva y las filas «Fundido» y «Sin animación» de §2 y §3.
