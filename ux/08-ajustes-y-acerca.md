@@ -154,7 +154,7 @@ Una vista mínima para: (1) ver **con qué modelo se separa la voz** y, solo si 
 
 ## Fase 3 de 0.2.0 · Temas y biblioteca
 
-Origen: [plan, fase 3, feature 5](../versiones/0.2.0/plan-2.md#5-temas-guardables--l) y [0047](../preguntas/0047-temas-asignados-edicion-y-borrado.md) («El tema predeterminado se tiene que habilitar en ajustes; si se borra, asignar un tema aleatorio a cada nueva canción»). Conceptos, diálogos de nombre, impacto y eliminación: [Editor · Fase 3](06-editor.md#fase-3-de-020--temas-y-biblioteca). Esta sección **amplía** el objetivo de la vista: además de separación y Acerca de, Ajustes es **el lugar donde se administra el catálogo de temas**. Se edita el **aspecto** de un tema solo desde el editor, porque necesita una canción para la vista previa; aquí se gestiona todo lo demás.
+Origen: [plan, fase 3, feature 5](../versiones/0.2.0/plan-2.md#5-temas-guardables--l) y [0047](../preguntas/0047-temas-asignados-edicion-y-borrado.md) («El tema predeterminado se tiene que habilitar en ajustes; si se borra, asignar un tema aleatorio a cada nueva canción»). Conceptos, diálogos de nombre, impacto y eliminación: [Editor · Fase 3](06-editor.md#fase-3-de-020--temas-y-biblioteca). Esta sección **amplía** el objetivo de la vista: además de separación y Acerca de, Ajustes es **el lugar donde se administra el catálogo de temas**. El **aspecto** de un tema se edita en [Estilos](11-estilos.md) o desde el editor; aquí se gestiona todo lo demás.
 
 **Sustituye**: «Esc vuelve a la Biblioteca» (fila «Teclado» y criterio 8): ahora «Volver» y Esc regresan a la **vista de origen** (Biblioteca o el editor de la canción desde la que se abrió, por ⚙, Ctrl/Cmd + , o «Administrar temas…»). El botón dice `aj.volver.biblioteca` o `aj.volver.editor`.
 
@@ -181,8 +181,8 @@ No hay un diálogo aparte de gestión: así no se duplica la lista ni sus estado
 │  │ [▣] Papel           Sin usar                                  [⋯]  │  │
 │  │ [▣] Sol             3 canciones                               [⋯]  │  │
 │  └────────────────────────────────────────────────────────────────────┘  │
-│  Para cambiar el aspecto de un tema, abre una canción que lo use:        │
-│  Editor › Estilo › Editar tema.                                          │
+│  El aspecto de tus temas se cambia en Estilos, con una letra de ejemplo, │
+│  o desde el editor de una canción.   [Abrir Estilos]                     │
 │ ──────────────────────────────────────────────────────────────────────── │
 │  Separación de voz …  /  Acerca de …                                     │
 ```
@@ -201,8 +201,8 @@ Orden de secciones: Separación de voz · **Temas** · Acerca de.
 │  Las canciones nuevas usan el estilo incluido de Shinobi Karaoke hasta   │
 │  que crees un tema.                                                      │  (sin selector)
 │  Tus temas (0)                                                           │
-│  Aún no tienes temas. Crea uno desde el editor de una canción: Estilo ›  │
-│  Tema personalizado › Guardar como tema nuevo…                           │
+│  Aún no tienes temas. Crea el primero en Estilos o desde el editor de    │
+│  una canción.   [Abrir Estilos]                                          │
 ```
 
 ### Componentes e interacciones
@@ -265,9 +265,11 @@ Orden de secciones: Separación de voz · **Temas** · Acerca de.
 | `aj.temas.grupos` | artista {artista} · {x} artistas · 1 álbum · {y} álbumes |
 | `aj.temas.etiqueta.predet` | Predeterminado |
 | `aj.temas.menu` | Usar como predeterminado · Renombrar… · Duplicar… · Eliminar… |
-| `aj.temas.editarNota` | Para cambiar el aspecto de un tema, abre una canción que lo use: Editor › Estilo › Editar tema. |
+| `aj.temas.editarNota` | El aspecto de tus temas se cambia en Estilos, con una letra de ejemplo, o desde el editor de una canción. |
+| `aj.temas.abrirEstilos` | Abrir Estilos |
+| `aj.temas.menu.aspecto` | Editar aspecto |
 | `aj.temas.vacio.predet` | Las canciones nuevas usan el estilo incluido de Shinobi Karaoke hasta que crees un tema. |
-| `aj.temas.vacio.lista` | Aún no tienes temas. Crea uno desde el editor de una canción: Estilo › Tema personalizado › Guardar como tema nuevo… |
+| `aj.temas.vacio.lista` | Aún no tienes temas. Crea el primero en Estilos o desde el editor de una canción. |
 | `aj.temas.apartado` | No se pudieron leer tus temas y se empezó una lista nueva. El archivo dañado se guardó como «temas.json.danado» en la carpeta de datos. Las canciones que los usaban se ven con el aspecto guardado en cada una. — [Abrir carpeta de datos] |
 | `aj.temas.soloLectura` | Tus temas se guardaron con una versión más nueva de Shinobi Karaoke. Aquí no se pueden usar ni cambiar; las canciones se ven con el aspecto guardado en cada una. Actualiza la app para usarlos. |
 | `aj.temas.apartado.cerrar` | Cerrar aviso |
