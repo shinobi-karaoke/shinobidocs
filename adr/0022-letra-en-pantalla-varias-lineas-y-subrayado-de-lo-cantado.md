@@ -217,3 +217,6 @@ Roles (ADR 0017 §11): sin canales nuevos.
 
 `suelosDeOpacidad(estiloResuelto, pantalla, colorLetra = estiloResuelto.letra.color)`: el color del texto atenuado es un parámetro con `letra.color` por defecto (y su gris para las ya cantadas, como en §4). En 0.2.2 nadie pasa otro; 0.2.3 pasa el color de la parte en Letra lista con reparto (ADR 0029 §4). Nunca `color_resaltado`, que solo pinta lo barrido de la línea activa, al 100 %.
 
+## Revisión 2026-12-26 · Contorno y fondo de lectura
+
+`estilo.letra` admite `contorno` (`fino` | `grueso`) y `lectura` (opacidad, 0,1 a 0,9). Los dos son opcionales y tolerantes: ausentes, la letra se ve como antes, y una versión anterior los ignora. El contorno usa `-webkit-text-stroke` con `paint-order: stroke fill`, y la caja de lectura no cambia la medida de la línea, así que la reducción por longitud y el barrido no varían.

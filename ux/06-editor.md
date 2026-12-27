@@ -4243,3 +4243,14 @@ Criterios:
 - MED-3. Cancelar o un archivo que no se puede leer dejan el estilo como estaba.
 - MED-4. Si falta el archivo se ve el color o degradado, sin error.
 - MED-5. Todos los controles funcionan con el teclado y se deshacen.
+
+## Legibilidad: contorno y fondo de lectura
+
+Origen: [propuesta 033](../propuestas/033-legibilidad-y-resaltado-accesible.md). Decisión: [ADR 0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md), revisión del 2026-12-26. Textos: `textosLegibilidad.ts`.
+
+- **Dónde:** en «Letra», bajo «Subrayar lo ya cantado», en el editor y en «Estilos».
+- **«Contorno de la letra»:** Sin (predeterminado), Fino (0,08 em) o Grueso (0,16 em). Oscuro con letra clara y claro con letra oscura. Se pinta por detrás: no adelgaza la letra.
+- **«Fondo de lectura»:** Sin (predeterminado), Medio (40 %) o Fuerte (70 %). Una caja oscura por línea que aparece y se va con ella.
+- **Contraste:** los avisos cuentan con el fondo de lectura.
+- Se guardan en el tema y se ven igual en la vista previa, al cantar y en el video.
+- Cada cambio es un paso de deshacer. Sin edición (D1 y D4), el resumen los menciona.
