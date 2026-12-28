@@ -32,3 +32,4 @@ Decidido por el usuario el 2026-12-23 y 24, para después de la 0.2.3.
 
 ## Hecho desde el último corte
 - Flujo de trabajo por features.
+- **Arreglo: el reproductor de la biblioteca mostraba el tema anterior** tras editarlo. Ahora usa siempre el tema vigente, se cambie desde el editor, el álbum, el artista o el menú de la canción.
