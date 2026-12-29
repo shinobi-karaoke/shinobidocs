@@ -21,3 +21,6 @@ Añadir un formato opcional «MP4 (H.264 + AAC)», marcado como no libre, para l
 
 ## Decisión
 (la rellena el usuario o la sesión principal con su respuesta)
+
+## Nota del 2026-12-26
+El usuario pregunta por MP4 con `libx264`. Comprobado en Windows con PyAV 19.0.2: codifica H.264 en MP4, y la rueda trae codificador AAC. Su GPL-2.0-or-later es compatible con la licencia de la app. Quedan dos dudas: en Mac la rueda no trae `libx264` (ADR 0019) y las patentes de H.264 van aparte de la licencia.

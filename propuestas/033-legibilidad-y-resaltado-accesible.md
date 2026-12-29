@@ -1,6 +1,6 @@
 # 033 — Legibilidad y resaltado que no dependa solo del color
 
-- Estado: Idea
+- Estado: En la lista, orden 8 (usuario, 2026-12-26)
 - Origen: exploración 0.2.2 del diseñador UX ([mejoras de experiencia](../versiones/0.2.2/exploracion/mejoras-de-experiencia.md) §3.8 y §3.15)
 - Fecha: 2026-11-21
 - Relacionadas: [sistema visual](../ux/sistema-visual.md) §9 y §10; specs [06](../ux/06-editor.md) (Estilo) y [07](../ux/07-reproductor.md) («Legibilidad a distancia»); propuesta 018 (letra en pantalla, otro diseñador)
