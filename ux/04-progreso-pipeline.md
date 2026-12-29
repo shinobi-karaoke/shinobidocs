@@ -713,3 +713,8 @@ No hay vista previa, así que aplica la versión **más prudente** de la funció
 - F10-P4. Con el modelo sin instalar, el bloque R1 muestra `prog.prep.r1.alin.sinModelo` y su enlace abre Ajustes en «Sincronía automática».
 - F10-P5. La tarjeta y el panel de actividad muestran «Ajustando los fines…» durante el paso; el resumen de la tanda no cuenta ningún error por un respaldo.
 - F10-P6. Captura `docs/ux/revisiones/0.2.2-feature-10/progreso-1280x800-100-{sincronizando|respaldo-sin-modelo}.png`.
+
+## Escribir y sincronizar con la voz (2026-12-29)
+Sustituye a la feature 10 de la 0.2.2 en esta vista ([ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)). Las filas son las mismas:
+- **Buscar la letra** dice «Escribiendo la letra desde la voz…» mientras se escribe.
+- **Ajustar los fines de línea** dice «Sincronizando cada palabra con la voz…» y, al terminar, «{n} líneas sincronizadas con la voz». Si no se pudo, se ajustan los fines como siempre.

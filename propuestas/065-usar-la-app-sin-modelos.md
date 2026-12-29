@@ -24,3 +24,5 @@ En orden recomendado; el 1 forma parte de la 063.
 
 ## Decisión
 Usuario, 2026-12-29: aprobadas las siete. La 7 empieza con una prueba de sonido y solo entra si convence al escucharla.
+
+Estado de cada una: 1 a 4 y 6, construidas. 5, ya existía con «Exportar» e «Importar un paquete». 7, descartada por el usuario (2026-12-29): en la prueba, la voz solo bajaba mucho en 2 de 7 canciones.

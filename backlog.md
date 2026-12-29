@@ -8,10 +8,11 @@ Lista única de features desde el 2026-12-24. Una feature, una rama y un PR a `d
 
 ## Orden pedido por el usuario (2026-12-29)
 1. [063](propuestas/063-elegir-funciones-y-modelos.md) Elegir funciones y modelos al instalar y en Ajustes, con la [064](propuestas/064-pantalla-de-novedades.md) pantalla de novedades. En curso.
-2. [019](propuestas/019-sincronia-automatica-por-alineacion-forzada.md) Sincronizar con la voz: finales y palabras, solo en español al principio.
-3. [053](propuestas/053-transcribir-la-letra.md) Transcribir la letra desde la voz.
+2. [019](propuestas/019-sincronia-automatica-por-alineacion-forzada.md) Sincronizar con la voz, en español, inglés y portugués. En curso.
+3. [053](propuestas/053-transcribir-la-letra.md) Transcribir la letra desde la voz. En curso.
+4. [065](propuestas/065-usar-la-app-sin-modelos.md) Usar la app sin modelos. En curso.
 
-Dentro de la misma rama: [065](propuestas/065-usar-la-app-sin-modelos.md) usar la app sin modelos.
+Todo en la misma rama. Construido y pendiente de que lo revise el usuario. «Atenuar la voz sin modelo», descartada.
 
 ## Orden pedido por el usuario (2026-12-27)
 Todo hecho: arreglos y publicación, imagen de la app, quién canta, QR temporal, listas de reproducción, favoritos e historial, y música entre canciones ([ADR 0043](adr/0043-listas-de-reproduccion.md) a [0046](adr/0046-la-cola-sobrevive-al-cierre.md)). Publicado en la 0.3.0.

@@ -22,6 +22,10 @@ La primera vez se instala todo, varios GB, también para quien solo canta karaok
    - Sincronizar: `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (Apache-2.0, 1,26 GB), uno para los tres idiomas. Compara sonidos; la letra se convierte con **eSpeak NG** (GPL-3.0-or-later).
    - Escribir la letra: Whisper large-v3-turbo (MIT, 1,62 GB) con **faster-whisper** (MIT) y CTranslate2 (MIT).
 
+   La alineación es código propio sobre PyTorch, sin `transformers`: repite las cifras de la prueba (mediana de 37 ms por palabra).
+
+   Sus paquetes van en una lista aparte (`<plataforma>-voz.txt`, 21 a 51 MB), que se instala encima de los componentes de IA. Meterlos en la lista completa cambiaría su huella y obligaría a reparar. Una marca dentro del entorno avisa si una reparación los borró, y entonces se reponen solos.
+
    Medidas en la [prueba técnica](../spikes/0047-voz-en-tres-idiomas/README.md).
 
 ## Alternativas
@@ -33,4 +37,5 @@ La primera vez se instala todo, varios GB, también para quien solo canta karaok
 - Sin funciones, la descarga baja de varios GB a unos 150 MB en Windows.
 - Quitar una función borra su modelo. Los componentes de IA siguen instalados; recuperar ese espacio queda por resolver.
 - El portugués no tiene tiempos de referencia: hay que revisarlo de oído antes de anunciarlo sin reservas.
-- eSpeak NG, faster-whisper y CTranslate2 entran en los avisos de terceros cuando se añadan.
+- eSpeak NG, faster-whisper y CTranslate2 están en los avisos de terceros.
+- Una canción añadida mientras se descarga «Separar la voz» espera y se prepara sola al terminar.

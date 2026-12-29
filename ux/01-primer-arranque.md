@@ -1,5 +1,6 @@
 # 01 — Primer arranque (e instalación)
 
+- **Las pantallas de bienvenida e instalación cambian con la [spec 13](13-funciones-opcionales.md)** (2026-12-29): funciones opcionales y entrar mientras se descarga.
 - Paso del pipeline: 0
 - ADRs: [0001](../adr/0001-plataforma-y-stack.md), [0004](../adr/0004-separacion-voz-instrumental.md), [0006](../adr/0006-persistencia-y-modelo-de-datos.md)
 - Restricciones: [arquitectura.md §6 Primer arranque y "Restricciones e implicaciones para UX" §1, §8](../arquitectura.md)

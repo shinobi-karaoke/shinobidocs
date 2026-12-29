@@ -2031,3 +2031,14 @@ Decisión técnica: [ADR 0045](../adr/0045-musica-entre-canciones.md). El panel 
 
 ## Recuperar la cola (2026-12-27)
 Decisión técnica: [ADR 0046](../adr/0046-la-cola-sobrevive-al-cierre.md). Si la app se cerró con canciones pendientes, la Biblioteca enseña al abrir «La última vez dejaste 8 canciones en la cola.», con «Recuperar la cola» y «Descartar». Recuperar abre el panel; si alguna ya no se puede cantar, un aviso dice cuántas volvieron. El aviso desaparece al decidir o al empezar otra cola.
+
+## Biblioteca vacía: tres caminos (2026-12-29)
+Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md). Sustituye al párrafo y al botón único de «Tu biblioteca está vacía». Debajo del título dice «Elige cómo empezar.» y salen tres tarjetas; «Restaurar una copia o importar un paquete…» y los formatos siguen igual.
+
+| Título | Texto | Botón |
+|---|---|---|
+| Buscar un karaoke en YouTube | Con la letra ya en el video. Lo cantas al momento. | Buscar karaoke: abre «Añadir canción» en la búsqueda, con «Instrumental» y el video tal cual |
+| Añadir un instrumental | Un archivo tuyo sin voz. Buscamos la letra. | Elegir instrumental: abre «Archivo» con «Instrumental» |
+| Convertir una canción en karaoke | Desde un archivo, una carpeta o YouTube. Separamos la voz por ti. · Sin la función: Necesita la función «Separar la voz del instrumental». Puedes descargarla al añadirla. | Añadir canción |
+
+**Avance en la tarjeta de la canción:** «Escribiendo la letra desde la voz…» y «Sincronizando con la voz…».

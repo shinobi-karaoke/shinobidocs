@@ -2994,6 +2994,8 @@ Origen: [propuesta 025](../propuestas/025-copia-de-seguridad-y-paquete-de-cancio
 
 ## 0.2.2 · Feature 10 — Sincronizar con la voz (etapa 1)
 
+> Sin construir y sustituida por [«Sincronizar con la voz y canciones sin voz»](#sincronizar-con-la-voz-y-canciones-sin-voz-2026-12-29).
+
 Origen: [plan 0.2.2, feature 10](../versiones/0.2.2/plan-4.md) y [propuesta 019](../propuestas/019-sincronia-automatica-por-alineacion-forzada.md) (prueba técnica y etapa 1). Modelos por idioma: [08 · 0.2.2 · Feature 10](08-ajustes-y-acerca.md#022--feature-10--sincronía-automática-modelos-por-idioma). En la preparación desatendida: [04 · 0.2.2 · Feature 10](04-progreso-pipeline.md#022--feature-10--sincronizar-con-la-voz-en-la-preparación). Revisión de lo que deja dudoso: [Feature 11](#022--feature-11--revisión-guiada-de-líneas-dudosas). Contratos pendientes: [0157](../preguntas/0157-contratos-de-las-features-8-a-11-para-las-specs.md). Decisiones provisionales: [0158](../preguntas/0158-decisiones-provisionales-de-ux-de-las-features-8-a-11.md). Respeta la [subfase 2.1](#subfase-21--layout-adaptable-y-paneles): nada añade scroll de página.
 
 ### Condición: la prueba técnica
@@ -4280,3 +4282,19 @@ Sustituye las opciones de «Cambio de línea» de la Feature 1 de 0.2.2 ([ADR 00
 - **Lo ya cantado** conserva el color del barrido, también en la vista previa.
 - **Video de fondo en pausa:** se detiene en el instante del cabezal.
 - **Guardar en un tema que ya tienes:** con «Tema personalizado», una lista con los temas. Al elegir uno se abre la confirmación de impacto de «Guardar en el tema…». Al confirmar, el tema toma el aspecto de la canción y la canción pasa a usarlo. Al cancelar, todo queda como estaba.
+
+## Sincronizar con la voz y canciones sin voz (2026-12-29)
+Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md). **Sustituye a la feature 10 de la 0.2.2**: un solo modelo para los tres idiomas, también pone los inicios y se aplica sin vista previa, porque se deshace en un paso.
+
+**Funciones → «Sincronizar con la voz».** «Escucha la canción y marca cuándo se canta cada palabra. Respeta las palabras y los fines que pusiste a mano, y puedes deshacerlo.» Mientras trabaja se puede seguir editando; una línea cuyo texto cambie entretanto no recibe tiempos. Salir del editor lo cancela.
+
+| Línea | Qué pasa |
+|---|---|
+| Con palabras puestas a mano | No cambia |
+| Con el fin puesto a mano | Cambia el inicio y las palabras; el fin se queda |
+| Confianza baja | Conserva su inicio y queda dudosa, para «Revisar» |
+| Las demás | Inicio, fin y palabras nuevos |
+
+Al terminar: «Se sincronizaron {n} líneas. Hay {m} dudosas: escúchalas con «Revisar».», con «Deshacer». Sin la función, su sitio lo ocupa la descarga. Sin letra o sin voz separada, el botón está apagado y dice por qué.
+
+**Canción sin voz** (instrumental). «Comprobar la letra con la voz», «Ajustar los silencios» y «Sincronizar con la voz» no salen. En su lugar, «Esta canción no tiene pista de voz» con **«Marcar el inicio»**: se pulsa cuando empieza la primera línea y mueve la letra entera, con «Deshacer». Si queda a más de 30 segundos, avisa y no la mueve.

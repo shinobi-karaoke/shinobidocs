@@ -580,3 +580,10 @@ El campo ocupa al menos el 60 % del alto de la ventana (20 rem como mínimo), co
 
 ## Alto del cuadro de letra (2026-12-27)
 El cuadro de «Pega la letra» y el de la letra elegida ocupan el alto que deja libre el resto de la vista, medido, para que los avisos y los botones de debajo queden a la vista sin desplazarse. Mínimo, 12 rem.
+
+## Escribir la letra desde la voz (2026-12-29)
+Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md). Bajo la búsqueda, si la voz ya está separada y la canción no es de «Otro idioma».
+- **Con la función:** «La app escucha la voz y escribe un borrador. Lo corriges antes de usarlo.» y «Escribirla desde la voz». Muestra el avance y «Cancelar».
+- **Al terminar** abre «Pega la letra» con el borrador y sus tiempos delante de cada línea. No se guarda nada hasta «Usar esta letra».
+- **Sin la función:** «¿La letra no está en internet? La app puede escribir un borrador desde la voz.», con su descarga.
+- **Errores:** «No se entendió ninguna frase en la voz.» y «No se pudo escribir la letra desde la voz.»
