@@ -118,3 +118,6 @@ Exportación de video. Fecha: 2026-11-20. Detalle en el [ADR 0019](0019-exportac
 - **Rutas**: el renderer nunca envía una ruta. El destino se elige con `dialog.showSaveDialog` en main y se referencia con un `destinoId` de un solo uso. Main rechaza destinos dentro del directorio de datos. «Mostrar en la carpeta» usa `shell.showItemInFolder` con la ruta que guarda main.
 - **Permisos**: no cambian. **Medios**: la ventana de exportación comparte origen pero no pide `shinobi-media://` (el audio lo lee el worker).
 - **Dobles**: `SHINOBI_EXPORTACION_PERFIL_PRUEBA` solo sin empaquetar.
+
+## Revisión 2026-12-31 — permiso `speaker-selection`
+Se suma a los permisos concedidos al origen propio, para elegir la salida de audio ([ADR 0048](0048-salida-de-audio-y-editar-durante-la-sesion.md)). `media` (micrófono y cámara) sigue denegado.

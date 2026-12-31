@@ -320,6 +320,8 @@ La secundaria ignora los comandos de otra sesión y los de transporte de otra en
 
 ### 9. Bloqueo de edición y autoguardado al iniciar
 
+> Cambiado por el [ADR 0048](0048-salida-de-audio-y-editar-durante-la-sesion.md): con otra salida para el editor, solo se bloquea la canción que suena.
+
 - **Autoridad en main**: `ServicioSesion.edicionBloqueada()` es verdadero desde que se acepta `sesion.abrir` hasta que la sesión termina por cualquier causa: cierre, caída o salida. Cubre las fases `abriendo`, `cargando`, `pausada`, `transicion`, `espera`, `error` y `fin_de_cola`.
 - **Canales que responden `EDICION_BLOQUEADA` mientras dura**:
   - `letras.abrirEdicion` (no se abren visitas nuevas);
