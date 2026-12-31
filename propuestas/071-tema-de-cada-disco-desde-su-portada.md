@@ -1,6 +1,6 @@
 # 071 — Crear el tema de cada disco desde su portada
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: Prueba del proceso automático con 68 canciones (2026-12-30), encargada por el usuario
 - Fecha: 2026-12-30
 - Relacionadas: 061
@@ -17,4 +17,4 @@ Dar un aspecto propio a cada disco exige crear el tema a mano: recortar la porta
 - Dudas abiertas: evitar que el texto de la portada quede detrás de la letra: en la prueba hubo que ajustar el recorte a mano en 2 de 6.
 
 ## Decisión
-Sin decidir.
+Aprobada por el usuario (2026-12-31). Hecha: spec 11, «Crear tema con la portada».

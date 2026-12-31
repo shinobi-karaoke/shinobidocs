@@ -1,6 +1,6 @@
 # 066 — Coros de apoyo con un solo cantante
 
-- Estado: Aprobada
+- Estado: Hecha
 - Origen: Usuario (2026-12-30)
 - Fecha: 2026-12-30
 - Relacionadas: 053, 054; [ADR 0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md), [ADR 0030](../adr/0030-voz-original-en-las-lineas-de-coro.md), [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)

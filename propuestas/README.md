@@ -63,7 +63,7 @@ Las funciones valoradas se reúnen en [funciones-exploradas.md](funciones-explor
 | [049](049-karaoke-en-video.md) | Reproducir un karaoke que ya viene en video | Usuario (2026-12-24) | En discusión |
 | [050](050-buscar-en-youtube.md) | Buscar en YouTube al añadir una canción | Usuario (2026-12-24) | En discusión |
 | [051](051-juegos-de-fiesta.md) | Juegos de fiesta: completa la letra y adivina la canción | Exploración de funciones (2026-12-24) | Idea |
-| [052](052-estructura-de-la-cancion.md) | Marcar estrofas y estribillos | Exploración de funciones (2026-12-24) | Idea |
+| [052](052-estructura-de-la-cancion.md) | Marcar estrofas y estribillos | Exploración de funciones (2026-12-24) | Hecha |
 | [053](053-transcribir-la-letra.md) | Transcribir la letra desde la voz | Exploración de funciones (2026-12-24) | Idea |
 | [054](054-separar-voz-principal-y-coros.md) | Separar la voz principal de los coros | Exploración de funciones (2026-12-24) | Idea |
 | [055](055-salas-en-linea-y-en-red-local.md) | Salas en línea y en red local para conectar los celulares | Usuario (2026-12-24) | En discusión |
@@ -77,11 +77,11 @@ Las funciones valoradas se reúnen en [funciones-exploradas.md](funciones-explor
 | [063](063-elegir-funciones-y-modelos.md) | Elegir funciones y modelos al instalar y en Ajustes | Usuario (2026-12-29) | En discusión |
 | [064](064-pantalla-de-novedades.md) | Pantalla de novedades de cada versión | Usuario (2026-12-29) | En discusión |
 | [065](065-usar-la-app-sin-modelos.md) | Usar la app sin modelos | Usuario (2026-12-29) | Idea |
-| [066](066-coros-de-apoyo-con-un-solo-cantante.md) | Coros de apoyo con un solo cantante | Usuario (2026-12-30) | Idea |
+| [066](066-coros-de-apoyo-con-un-solo-cantante.md) | Coros de apoyo con un solo cantante | Usuario (2026-12-30) | Hecha |
 | [067](067-recortar-partes-de-la-cancion.md) | Recortar partes de la canción, también del video | Usuario (2026-12-30) | Idea |
-| [068](068-completar-la-letra-con-lo-que-se-oye.md) | Completar la letra con lo que se oye | Usuario (2026-12-30) | Idea |
+| [068](068-completar-la-letra-con-lo-que-se-oye.md) | Completar la letra con lo que se oye | Usuario (2026-12-30) | Hecha |
 | [069](069-elegir-la-letra-por-lo-que-se-oye.md) | Elegir la letra por lo que se oye | Prueba con 68 canciones (2026-12-30) | Idea |
 | [070](070-letras-junto-al-archivo-de-audio.md) | Usar la letra `.lrc` que está junto al audio | Prueba con 68 canciones (2026-12-30) | Idea |
 | [071](071-tema-de-cada-disco-desde-su-portada.md) | Crear el tema de cada disco desde su portada | Prueba con 68 canciones (2026-12-30) | Idea |
-| [072](072-nota-de-calidad-del-karaoke.md) | Nota de calidad de cada karaoke | Prueba con 68 canciones (2026-12-30) | Idea |
+| [072](072-nota-de-calidad-del-karaoke.md) | Nota de calidad de cada karaoke | Prueba con 68 canciones (2026-12-30) | Hecha |
 | [073](073-mejoras-de-la-preparacion-por-lotes.md) | Mejoras de la preparación por lotes | Prueba con 68 canciones (2026-12-30) | Idea |

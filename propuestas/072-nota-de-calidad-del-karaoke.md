@@ -1,6 +1,6 @@
 # 072 — Nota de calidad de cada karaoke
 
-- Estado: Aprobada
+- Estado: Hecha
 - Origen: Prueba del proceso automático con 68 canciones (2026-12-30), encargada por el usuario
 - Fecha: 2026-12-30
 - Relacionadas: 069

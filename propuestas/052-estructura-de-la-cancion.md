@@ -1,6 +1,6 @@
 # 052 — Marcar estrofas y estribillos
 
-- Estado: Aprobada
+- Estado: Hecha
 - Origen: Exploración de funciones (2026-12-24)
 - Fecha: 2026-12-24
 - Relacionadas: 029 y 032

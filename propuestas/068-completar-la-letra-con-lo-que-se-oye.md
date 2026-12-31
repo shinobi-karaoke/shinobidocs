@@ -1,6 +1,6 @@
 # 068 — Completar la letra con lo que se oye
 
-- Estado: Aprobada
+- Estado: Hecha
 - Origen: Usuario (2026-12-30), al probar «Sincronizar con la voz»
 - Fecha: 2026-12-30
 - Relacionadas: 053, 066; [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)
