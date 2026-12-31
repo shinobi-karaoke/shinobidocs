@@ -67,6 +67,7 @@ Decidido por el usuario el 2026-12-23 y 24, para después de la 0.2.3.
 - Salida de audio de la sala, del reproductor y del editor ([spec 15](ux/15-salida-de-audio.md)).
 - Video con la tarjeta gráfica y captura comprobada ([ADR 0050](adr/0050-video-con-la-tarjeta-grafica.md)).
 - Letra y calidad: coros de apoyo, completar la letra, nota de calidad y partes ([ADR 0049](adr/0049-coros-de-apoyo-voz-sin-letra-y-nota-de-calidad.md)); preparación automática por lo que se oye y tema con la portada ([ADR 0051](adr/0051-preparar-la-letra-por-lo-que-se-oye.md)).
+- **Arreglo: el reproductor de la biblioteca mostraba el tema anterior** tras editarlo. Ahora usa siempre el tema vigente, se cambie desde el editor, el álbum, el artista o el menú de la canción.
 
 
 Último corte: 0.3.0 (2026-12-27).
