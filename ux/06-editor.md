@@ -4401,6 +4401,11 @@ En **Funciones → «Nota de calidad»**: compara los tiempos con lo que se oye 
 - {t}: «menos de 1 minuto», «1 minuto» o «{n} minutos».
 - Debajo, hasta 5 tramos como botones con su minuto; llevan ahí y suenan. Con más, «y {n} más». Si la línea parece empezar antes de cantarse, el botón añade «Parece empezar antes de tiempo».
 - Aparte, hasta 5 palabras que la segunda escucha oyó de otra forma, con su minuto: **«{escrita}»: se oyó «{oída}»**. Encima: «Comprueba estas palabras. Puede que solo se oyeran mal.» No son errores, apenas cuentan para la nota y no suman minutos.
+- Cada palabra se resuelve ahí mismo ([074](../propuestas/074-cambiar-una-palabra-por-la-que-se-oyo.md)):
+  - **«Usar «{oída}»»** la cambia en su línea, con la puntuación y la mayúscula de lo escrito. No mueve la línea; si el número de palabras cambia, se reparten el mismo tramo. Solo esa vez, no en los versos repetidos. Un paso de deshacer, también desde el aviso.
+  - **«Está bien»** la deja como está y la quita de la lista.
+  - Con más de 5, al resolver una entra la siguiente. Los botones se desactivan con la canción en otra pantalla.
+  - La nota **no caduca** por esto: los tiempos son los mismos. Deshacer recupera la palabra en la lista.
 - Una falla suelta no quita la buena nota: se enseña su minuto igualmente.
 - Con la función «Escribir la letra desde la voz» se compara con una segunda escucha. Sin ella: «Calculada solo con la confianza de la sincronía. Con «Escribir la letra desde la voz» sería más fiable.»
 - «Calcular la nota» o, si ya hay una, «Calcular de nuevo». En la preparación se calcula sola al sincronizar; con segunda escucha solo si hay tarjeta gráfica.
@@ -4419,6 +4424,9 @@ En **Funciones → «Nota de calidad»**: compara los tiempos con lo que se oye 
 | `edi.nota.antes` | Parece empezar antes de tiempo |
 | `edi.nota.comprobar` | Comprueba estas palabras. Puede que solo se oyeran mal. |
 | `edi.nota.palabra` / `.irPalabra` | «{escrita}»: se oyó «{oída}» / Escuchar «{escrita}» en {t} |
+| `edi.nota.usar` / `.estaBien` | Usar «{oída}» / Está bien |
+| `edi.nota.usada` / `.conservada` | «{escrita}» cambiada por «{oída}». / «{escrita}» se queda como está. |
+| `edi.nota.yaNoEsta` | Esa palabra ya no está en la letra. |
 
 ### Partes de la canción
 Intro, estrofa, estribillo, puente y final. Una parte empieza en una línea y dura hasta la siguiente marca.

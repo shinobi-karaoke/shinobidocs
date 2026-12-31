@@ -85,3 +85,4 @@ Las funciones valoradas se reúnen en [funciones-exploradas.md](funciones-explor
 | [071](071-tema-de-cada-disco-desde-su-portada.md) | Crear el tema de cada disco desde su portada | Prueba con 68 canciones (2026-12-30) | Idea |
 | [072](072-nota-de-calidad-del-karaoke.md) | Nota de calidad de cada karaoke | Prueba con 68 canciones (2026-12-30) | Hecha |
 | [073](073-mejoras-de-la-preparacion-por-lotes.md) | Mejoras de la preparación por lotes | Prueba con 68 canciones (2026-12-30) | Idea |
+| [074](074-cambiar-una-palabra-por-la-que-se-oyo.md) | Cambiar una palabra por la que se oyó | Usuario (2026-12-31) | Hecha |
