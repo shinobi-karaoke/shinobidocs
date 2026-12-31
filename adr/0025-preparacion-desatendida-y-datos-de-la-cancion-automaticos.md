@@ -1,6 +1,7 @@
 # 0025 — Preparación desatendida hasta «Lista para revisar» y datos de la canción automáticos
 
 - Estado: Aceptado (provisionales en [0159](../preguntas/0159-decisiones-provisionales-del-arquitecto-de-0-2-2.md))
+- Cambiado por: [0051](0051-preparar-la-letra-por-lo-que-se-oye.md) (elección de la letra y orden de la cola)
 - Fecha: 2026-11-21
 - Paso del pipeline: 1 (fuente: metadatos), 3 (letra) y transversal (orquestación)
 - Versión: 0.2.2, features 5 ([propuesta 020](../propuestas/020-preparacion-desatendida.md)) y 6 ([propuesta 024](../propuestas/024-datos-de-la-cancion-automaticos.md)). Specs: [02](../ux/02-biblioteca.md), [03](../ux/03-anadir-cancion.md), [04](../ux/04-progreso-pipeline.md), [05](../ux/05-letra.md) y [08](../ux/08-ajustes-y-acerca.md) (secciones «0.2.2 · Feature 5» y «Feature 6»). Responde a [0153](../preguntas/0153-contratos-de-las-features-4-a-7-para-las-specs.md) en lo que toca a estas features. **Revisa** la regla de privacidad de ADR 0005 (cuándo se consulta LRCLIB) y la heurística de metadatos de ADR 0003.

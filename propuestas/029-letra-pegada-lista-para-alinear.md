@@ -1,6 +1,6 @@
 # 029 — Letra pegada lista para alinear: limpieza asistida, idioma y estribillos
 
-- Estado: Idea
+- Estado: En la lista, orden 9 (usuario, 2026-12-26)
 - Origen: exploración 0.2.2 del diseñador UX ([mejoras de experiencia](../versiones/0.2.2/exploracion/mejoras-de-experiencia.md) §3.5)
 - Fecha: 2026-11-21
 - Relacionadas: spec [05](../ux/05-letra.md) (vista B y §6 «Renglones de estructura»); [ADR 0005](../adr/0005-letras-y-formato-de-sincronia.md); propuesta 019 (etapa 2)

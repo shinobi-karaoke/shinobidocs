@@ -533,7 +533,7 @@ Desde «Abrir en otra pantalla…» de la cabecera de la vista o del panel (P5, 
 | Una sola pantalla | Se añade la nota `ses.unaPantalla` (`info`). «Pantalla completa» empieza desmarcada. |
 | Pantalla completa | Casilla, marcada por defecto salvo si la elegida es la principal. Se recuerda junto con la pantalla (`config.reproductor.secundaria`, ADR 0017 §2). Elegir la pantalla de la ventana principal muestra la nota `ses.completa.misma` (`info`), marcada o no la casilla; no se impide (sirve con un solo monitor y para probar). |
 | Linux con Wayland (`colocacion: 'sistema'`, [0061](../preguntas/0061-reproductor-en-otra-pantalla-con-wayland.md)) | El sistema decide dónde aparece la ventana: en lugar del grupo de radio se muestra `ses.wayland` (`info`) y la casilla «Pantalla completa» no aparece. «Abrir reproductor» abre la ventana en modo ventana. En el panel, el estado de la pantalla es `cola.pantalla.desconocida` y «Cambiar de pantalla…», «Mover a…» y «Llevar el reproductor allí» se sustituyen por `ses.wayland` como texto informativo. |
-| Audio | Nota fija `ses.audio`. No hay selector de dispositivo (mejora futura de prioridad baja, 0048). |
+| Audio | Nota fija `ses.audio`. Desde el 2026-12-31 es un selector: spec [15](15-salida-de-audio.md). |
 | Empezará con | `ses.empieza.*` según la cola: vacía, con pendientes, con una última reproducida interrumpida o terminada (07 §"Reabrir con la cola conservada"). |
 | Abrir reproductor | Primario. Pasa a «Abriendo…» (cargando). Éxito: el diálogo se cierra, el foco va al panel de la cola (encabezado «En reproducción» o la acción principal del estado), el panel se abre y el indicador de sesión aparece. Fallo: el diálogo sigue abierto con la selección intacta y un banner `error` en línea: `ses.error.abrir` con [Reintentar] (también con `PANTALLA_NO_DISPONIBLE`, que además actualiza la lista), `ses.error.guardando` con `GUARDADO_PENDIENTE` y `ses.error.noDisponible` si la canción elegida ya no se puede reproducir (`CANCION_NO_DISPONIBLE`). Con `SESION_EN_CURSO` (otra apertura ganó la carrera) el diálogo se cierra y el panel muestra la sesión. |
 | Teclado | Foco inicial en la opción seleccionada; ↑/↓ cambian de pantalla; Esc = Cancelar. |
@@ -2031,3 +2031,25 @@ Decisión técnica: [ADR 0045](../adr/0045-musica-entre-canciones.md). El panel 
 
 ## Recuperar la cola (2026-12-27)
 Decisión técnica: [ADR 0046](../adr/0046-la-cola-sobrevive-al-cierre.md). Si la app se cerró con canciones pendientes, la Biblioteca enseña al abrir «La última vez dejaste 8 canciones en la cola.», con «Recuperar la cola» y «Descartar». Recuperar abre el panel; si alguna ya no se puede cantar, un aviso dice cuántas volvieron. El aviso desaparece al decidir o al empezar otra cola.
+
+## Biblioteca vacía: tres caminos (2026-12-29)
+Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md). Sustituye al párrafo y al botón único de «Tu biblioteca está vacía». Debajo del título dice «Elige cómo empezar.» y salen tres tarjetas; «Restaurar una copia o importar un paquete…» y los formatos siguen igual.
+
+| Título | Texto | Botón |
+|---|---|---|
+| Buscar un karaoke en YouTube | Con la letra ya en el video. Lo cantas al momento. | Buscar karaoke: abre «Añadir canción» en la búsqueda, con «Instrumental» y el video tal cual |
+| Añadir un instrumental | Un archivo tuyo sin voz. Buscamos la letra. | Elegir instrumental: abre «Archivo» con «Instrumental» |
+| Convertir una canción en karaoke | Desde un archivo, una carpeta o YouTube. Separamos la voz por ti. · Sin la función: Necesita la función «Separar la voz del instrumental». Puedes descargarla al añadirla. | Añadir canción |
+
+**Avance en la tarjeta de la canción:** «Escribiendo la letra desde la voz…» y «Sincronizando con la voz…».
+
+## Nota de calidad (2026-12-31)
+Propuesta [072](../propuestas/072-nota-de-calidad-del-karaoke.md); qué significa, en [06 · Nota de calidad](06-editor.md#nota-de-calidad).
+
+- **Tarjeta**: una línea con icono y texto: «✓ Calidad buena», «⚑ Para repasar · {t}» o «⚠ Para revisar · {t}». Sin nota o con la nota caducada no sale nada.
+- **Filtro** junto a «Etiqueta», solo si alguna canción tiene nota: «Calidad», con Todas, Buena, Para repasar, Para revisar y Sin nota. Elegido, el botón dice «Calidad: {nota}».
+- **Orden**: en el mismo menú, «Primero las que hay que revisar». Pone delante las de peor nota y, a igual nota, las que tienen más por escuchar; las que no tienen nota, al final. Con una lista abierta o en el historial no se ofrece.
+- Sin resultados: «Aquí no hay canciones con esa nota.»
+
+## Salida de audio (2026-12-31)
+«Salida del karaoke» se elige en el panel de la cola (bajo «Música entre canciones…»), al abrir la otra pantalla y en «Pedir canciones desde el celular». Spec [15](15-salida-de-audio.md).

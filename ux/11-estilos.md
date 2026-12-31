@@ -76,3 +76,65 @@ A menos de 1100 px, la lista pasa arriba en una fila que se desplaza.
 
 ## Temas a la vista (2026-12-27)
 «Tus temas» enseña todos los temas en su columna, que ocupa todo el alto de la vista; si no caben, se desplaza. El recorte a cinco es solo de Ajustes.
+
+## Crear tema con la portada (2026-12-31)
+Origen: propuesta [071](../propuestas/071-tema-de-cada-disco-desde-su-portada.md), aprobada por el usuario. Decisión técnica: [ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md) §6.
+
+**Entrada**: menú ⋯ de una canción en la Biblioteca, bajo «Cambiar la portada…».
+
+**Imagen de partida**: la portada propia de la canción (sin recortar) o la miniatura del video. Sin ninguna, o para usar otra, «Elegir una imagen…».
+
+```
+┌ Crear tema con la portada ─────────────────────────────────────┐
+│ ┌ 16:9 ──────────────────────────────────────────────────────┐ │
+│ │        (portada teñida)   Aquí empieza tu canción          │ │
+│ │                           y la noche se ilumina            │ │
+│ └────────────────────────────────────────────────────────────┘ │
+│ Arrastra para que el texto de la portada no quede detrás…      │
+│ Acercar ──●──────  [Restablecer]   [Elegir otra imagen…]       │
+│ Combinación   (■■) (■■) (■■) (■■)                              │
+│ Sombras [#…]   Luces [#…]   Color del barrido [#…]             │
+│ Oscurecer ────●───  45 %     ✓ Se lee bien: contraste 7,2 a 1  │
+│ Nombre [ … ]                                                   │
+│ Usarlo en  (•) Todo el disco «…»  ( ) Solo esta canción        │
+│            ( ) Ninguna, solo guardar el tema                   │
+│                                      [Cancelar] [Crear tema]   │
+└────────────────────────────────────────────────────────────────┘
+```
+
+- **Vista previa**: es la imagen que se guarda, con la letra de ejemplo encima en su sitio real.
+- **Encuadre**: se propone el trozo con menos detalle donde va la letra. Se mueve con el ratón, la rueda o las flechas, + y −, como en «Portada».
+- **Combinación**: hasta cuatro parejas de sombra y luz sacadas de la portada. Los dos colores se pueden cambiar.
+- **Oscurecer**: de 0 a 80 %. Se propone lo justo para que la letra blanca se lea (7 a 1). Si se mueve a mano, manda lo elegido.
+- **Color del barrido**: se propone uno de la portada con 4,5 a 1 (AA) o más que se distinga de la letra. Se vuelve a proponer al cambiar los colores, salvo que se elija a mano.
+- **Contraste**: se mide con la zona más clara de la imagen. Por debajo de 4,5 a 1 avisa y deja guardar.
+- **Todo el disco**: el tema queda asignado al álbum, también para las canciones que se añadan. Las que tienen un aspecto elegido a mano lo conservan. Sin álbum o artista no se ofrece.
+- El tema conserva la fuente y la pantalla de la canción.
+- Con el catálogo en solo lectura, el diálogo lo dice y no deja crear.
+
+| Clave | Texto |
+|---|---|
+| `tpor.menu` | Crear tema con la portada… |
+| `tpor.titulo` | Crear tema con la portada |
+| `tpor.sinImagen` | Esta canción no tiene portada. Elige una imagen para empezar. |
+| `tpor.elegir` / `tpor.otra` | Elegir una imagen… / Elegir otra imagen… |
+| `tpor.ayuda` | Arrastra la imagen para que su texto no quede detrás de la letra. |
+| `tpor.mesa` | Encuadre del fondo. Muévelo con las flechas y acércalo con más y menos. |
+| `tpor.combinacion` / `tpor.pareja` | Combinación de colores / Combinación {n}: sombras {a}, luces {b} |
+| `tpor.sombras` / `tpor.luces` / `tpor.barrido` | Sombras / Luces / Color del barrido |
+| `tpor.oscurecer` | Oscurecer |
+| `tpor.bien` | Se lee bien: contraste {r} a 1. |
+| `tpor.mal` | Cuesta leerla: contraste {r} a 1. Oscurece más el fondo o cambia el color del barrido. |
+| `tpor.nombre` | Nombre del tema |
+| `tpor.usar` | Usarlo en |
+| `tpor.disco` / `tpor.cancion` / `tpor.nada` | Todo el disco «{álbum}» / Solo esta canción / Ninguna, solo guardar el tema |
+| `tpor.disco.ayuda` | Las canciones con un aspecto elegido a mano lo conservan. |
+| `tpor.crear` / `tpor.creando` | Crear tema / Creando el tema… |
+| `tpor.hecho` | Tema «{tema}» creado. · Tema «{tema}» creado y puesto en {n} canciones. |
+| `tpor.errorCrear` | No se pudo crear el tema. |
+| `tpor.errorAplicar` | El tema «{tema}» está creado, pero no se pudo poner. Aplícalo desde la Biblioteca. |
+
+- TPO-1. Con portada, el diálogo enseña el fondo teñido con la letra encima antes de guardar nada.
+- TPO-2. «Todo el disco» asigna el tema al álbum y sus canciones pasan a verlo.
+- TPO-3. El barrido propuesto cumple 4,5 a 1 con el fondo más claro, sea cual sea la portada.
+- TPO-4. Todo se maneja con el teclado; a 1024 × 640 el diálogo se desplaza por dentro.

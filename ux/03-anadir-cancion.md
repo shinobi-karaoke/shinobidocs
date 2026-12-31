@@ -209,7 +209,7 @@ En YouTube el botón primario dice **"Descargar y continuar"**.
 | `add.error.URL_NO_VALIDA` | **Este enlace no es de un vídeo de YouTube.** Cópialo desde la barra de direcciones del vídeo o desde «Compartir». |
 | `add.error.URL_NO_SOPORTADA` | **Las listas y los directos no se pueden usar.** Abre el vídeo concreto y copia su enlace. |
 | `add.error.VIDEO_NO_DISPONIBLE` | **Este vídeo no está disponible.** Puede ser privado, haberse eliminado o tener restricción de edad o de país. Prueba con otro vídeo o usa un archivo. |
-| `add.error.YOUTUBE_BLOQUEADO` | **YouTube no permite la descarga ahora mismo.** Ya hemos probado a actualizar el descargador. Inténtalo más tarde o usa un archivo de tu equipo. |
+| `add.error.YOUTUBE_BLOQUEADO` | **YouTube no permite la descarga ahora mismo.** YouTube a veces limita tu conexión después de varias descargas seguidas, y suele quitarlo al cabo de un rato. El descargador ya está al día. Inténtalo más tarde o usa un archivo de tu equipo. |
 | `add.error.SIN_CONEXION` | **Sin conexión a internet.** YouTube necesita conexión. Puedes usar un archivo de tu equipo. |
 | `add.error.SIN_ESPACIO` | **No queda espacio en el disco.** Cada canción ocupa unos 100 MB. Libera espacio y vuelve a intentarlo. |
 | `add.error.generico` | **Algo salió mal.** Vuelve a intentarlo. [Copiar detalles] |
@@ -822,3 +822,29 @@ La Biblioteca agrupa y hereda el tema por el artista principal; el buscador encu
 
 ## Datos al instante al elegir un resultado (2026-12-27)
 Al elegir un resultado de «Buscar en YouTube» se enseñan ya su miniatura, título, canal y duración, y se puede elegir el tipo y seguir. Debajo dice «Completando título, artista y álbum. Puedes seguir eligiendo.» El formulario de datos aparece al llegar la consulta completa. «Cambiar» la cancela. Si falla, se vuelve a los resultados con el error.
+
+## Cómo se prepara: funciones opcionales (2026-12-29)
+Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md). El mismo bloque sirve para archivos y YouTube, al final de «Revisa los datos». No sale al sustituir el audio ni con un video que se canta tal cual. Un lote se prepara como antes.
+
+**Sin «Separar la voz del instrumental».** «Con voz» se puede elegir, pero dice «Necesita la función «Separar la voz del instrumental».» y ofrece descargarla ahí mismo. «Siguiente» se enciende cuando está instalada o descargándose: la canción se añade y espera a que termine. Mientras falta: «Descarga la función para separar la voz, o elige «Instrumental».»
+
+**Bloque «Cómo se prepara»:**
+1. **Idioma principal de la canción (opcional)**: Detectar automáticamente, Español, Inglés, Portugués u Otro idioma. Con «Otro idioma» se ocultan escribir y sincronizar y se explica por qué. **Mezcla varios idiomas**: se reconoce el idioma de cada línea. Un instrumental no lo muestra.
+2. **Letra**: Buscarla en internet · Pegarla yo · Escribirla desde la voz (apagada sin su función). Con la primera, la casilla «Si no aparece, escribirla desde la voz». Con la preparación automática apagada en Ajustes, viene elegida «Pegarla yo».
+3. **Sincronizar cada palabra con la voz**: casilla, marcada si la función está.
+4. **Esto es lo que haremos**: los pasos en orden, según lo elegido y lo instalado.
+
+Si falta una función, su aviso dice para qué sirve, su tamaño y si el equipo la soporta, con «Descargar» y el avance. Lo elegido aquí manda sobre «Buscar la letra automáticamente».
+
+Los textos viven en `vistas/anadir/textos.ts` (`PREPARA`).
+
+## Coros de apoyo (2026-12-31)
+En «Cómo se prepara», con voz y con la función de sincronizar disponible, bajo «Sincronizar cada palabra con la voz»: casilla **«Tiene coros de apoyo»**, sin marcar. Marcada: «Lo que venga entre paréntesis en la letra se tratará como coro al sincronizar, para que no mueva la voz principal. En el editor decides si se marca.» No cambia la letra ([ADR 0049](../adr/0049-coros-de-apoyo-voz-sin-letra-y-nota-de-calidad.md)).
+
+## Letra junto al archivo (2026-12-31)
+Si en la carpeta del audio hay un `.lrc` con su mismo nombre, la app lo toma como letra candidata ([ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md)). Vale para archivos sueltos, varios y carpetas, y funciona sin conexión.
+
+En «Revisa los datos», bajo «Audio leído», se dice con `add.letraLocal`: «Letra encontrada junto al archivo: {nombre}». En un lote no se muestra. Un archivo que no se pueda leer, demasiado grande o sin tiempos se ignora sin avisar.
+
+- L-LOCAL-1. Con «tema.wav» y «tema.lrc» en la misma carpeta, se ve el aviso y la letra compite con las demás.
+- L-LOCAL-2. Un enlace simbólico, un archivo de más de 512 KB o uno que no es LRC no se usa.

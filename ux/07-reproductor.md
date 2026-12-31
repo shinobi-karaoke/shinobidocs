@@ -1186,3 +1186,6 @@ Las duraciones, la curva y las opciones «Desplazamiento», «Fundido» y «Sin 
 
 ## Color de lo ya cantado y «Estrofa por mitades» (2026-12-27)
 La línea ya cantada **conserva el color del barrido**; ya no pasa a gris. Solo baja de brillo, así que la que suena sigue siendo la única iluminada. El gris queda para Letra lista, que no tiene barrido. Sustituye a lo dicho antes sobre el gris de las ya cantadas. «Estrofa por mitades» se describe en el ADR [0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md).
+
+## Palabras de coro dentro de una línea (2026-12-31)
+Las palabras de coro de una línea ([06 · Palabras de coro](06-editor.md#palabras-de-coro)) se ven en cursiva y entre paréntesis, si el texto no los trae, y se llenan con el color del Coro. En una Letra lista llevan ese color desde el principio. No crean la zona del Coro ni cambian el tamaño de la letra. La voz original suena en ellas como en una línea de coro. Igual en la ventana secundaria y en el video.

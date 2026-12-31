@@ -244,3 +244,9 @@ El único material con voz separada disponible ahora en el equipo de trabajo es 
   - Si da «todo» o «solo fines», la etapa 1 de 0.2.3 empieza por la acción explícita del editor (propuesta [038](../propuestas/038-sincronizar-con-la-voz-solo-a-peticion.md)).
   - Si da «nada», se aplica §4 (plan B, propuesta 027) en 0.2.3.
   - 0.2.2 se cierra sin alpha.4.
+
+## Revisión 2026-12-29 · Fase 2 y cambio de modelo
+
+- **Resultado: «todo»** (finales y palabras), con una reserva. Los finales a mano son 62 líneas de dos canciones, y §2.2 preveía unas 67 de tres. Error mediano de 50 y 68 ms, y ningún corte de más de 150 ms.
+- **Palabras**: 167 hechas a mano, 40 ms de mediana y 92 % a ≤ 200 ms. Cumple §2.4.
+- El modelo pasa a ser uno para tres idiomas, y la instalación y los idiomas cambian: manda el [ADR 0047](0047-funciones-opcionales-e-instalacion-por-piezas.md). Queda sin efecto lo dicho en §3.2 sobre un modelo por idioma.

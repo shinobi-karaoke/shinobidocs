@@ -33,7 +33,7 @@ Detalles para decidir:
 - Riesgos o dudas abiertas:
   - El reproductor ya tiene muchos atajos; cuatro más hay que justificarlos uno a uno.
   - `S` se retiró del editor en 0.2.1 por confundir; reutilizarla en el reproductor con otro significado puede confundir otra vez.
-  - No pude confirmar cómo lo resuelven UltraStar Deluxe o KaraFun.
+  - No pude confirmar cómo lo resuelven otras aplicaciones.
 
 ## Decisión
 (la rellena el usuario o la sesión principal con su respuesta)

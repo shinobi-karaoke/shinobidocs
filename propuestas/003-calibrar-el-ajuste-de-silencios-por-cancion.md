@@ -1,6 +1,6 @@
 # 003 — Sensibilidad ajustable en «Ajustar los silencios»
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: sesión del 2026-11-20 (feature 13 del plan 0.2.0)
 - Fecha: 2026-11-20
 - Relacionadas: plan 0.2.0 feature 13, ADR 0015
@@ -17,3 +17,4 @@ En el aviso de «Ajustar los silencios», un control de sensibilidad (baja, norm
 - Dudas: esperar a los datos de las canciones de referencia antes de decidir.
 
 ## Decisión
+Aprobada por el usuario (2026-12-31). Hecha: spec 06, «Editor más rápido».
