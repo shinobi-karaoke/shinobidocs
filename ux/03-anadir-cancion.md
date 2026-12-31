@@ -837,3 +837,11 @@ Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-po
 Si falta una función, su aviso dice para qué sirve, su tamaño y si el equipo la soporta, con «Descargar» y el avance. Lo elegido aquí manda sobre «Buscar la letra automáticamente».
 
 Los textos viven en `vistas/anadir/textos.ts` (`PREPARA`).
+
+## Letra junto al archivo (2026-12-31)
+Si en la carpeta del audio hay un `.lrc` con su mismo nombre, la app lo toma como letra candidata ([ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md)). Vale para archivos sueltos, varios y carpetas, y funciona sin conexión.
+
+En «Revisa los datos», bajo «Audio leído», se dice con `add.letraLocal`: «Letra encontrada junto al archivo: {nombre}». En un lote no se muestra. Un archivo que no se pueda leer, demasiado grande o sin tiempos se ignora sin avisar.
+
+- L-LOCAL-1. Con «tema.wav» y «tema.lrc» en la misma carpeta, se ve el aviso y la letra compite con las demás.
+- L-LOCAL-2. Un enlace simbólico, un archivo de más de 512 KB o uno que no es LRC no se usa.

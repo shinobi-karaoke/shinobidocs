@@ -402,7 +402,7 @@ R4 · Letra pendiente
 | `prog.prep.comprobando` | Comprobando la letra con la voz… |
 | `prog.prep.ajustando` | Ajustando los fines… |
 | `prog.prep.esperaSeparacion` | Empezará al terminar la separación. |
-| `prog.prep.res.candidatas` | {n} candidatas en LRCLIB · (n = 1) 1 candidata en LRCLIB |
+| `prog.prep.res.candidatas` | {n} candidatas en LRCLIB · (n = 1) 1 candidata en LRCLIB · (elegida la del archivo) sin «en LRCLIB» |
 | `prog.prep.res.noEncontrada` | No encontrada |
 | `prog.prep.res.instrumental` | Instrumental, según LRCLIB |
 | `prog.prep.res.sinConexion` | Sin conexión |
@@ -718,3 +718,10 @@ No hay vista previa, así que aplica la versión **más prudente** de la funció
 Sustituye a la feature 10 de la 0.2.2 en esta vista ([ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)). Las filas son las mismas:
 - **Buscar la letra** dice «Escribiendo la letra desde la voz…» mientras se escribe.
 - **Ajustar los fines de línea** dice «Sincronizando cada palabra con la voz…» y, al terminar, «{n} líneas sincronizadas con la voz». Si no se pudo, se ajustan los fines como siempre.
+
+## Preparar por lo que se oye (2026-12-31)
+[ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md). Las filas no cambian.
+- **En un lote**, cada canción se sincroniza en cuanto se separa: la siguiente separación espera a que termine.
+- **R1** dice cómo se eligió la letra (`prog.prep.r1.letra`, variantes): «Letra de LRCLIB, la que más se parece a lo que se oye.» · «Letra de LRCLIB, la que mejor encaja con la voz.» · «Letra del archivo que estaba junto al audio.» Sin poder comprobar sus tiempos se añade: «No hemos podido comprobar sus tiempos: al revisarla, fíjate en que vaya con la voz.» El editor usa los mismos textos en «Preparación automática».
+- En la letra que pone la app, las líneas enteras entre paréntesis quedan como coro y los versos de más de 50 letras se parten por su pausa más larga. La letra del usuario no se toca.
+- Tras un cierre brusco se retoma todo lo pendiente. Solo cuenta como interrumpido lo que se estaba procesando.
