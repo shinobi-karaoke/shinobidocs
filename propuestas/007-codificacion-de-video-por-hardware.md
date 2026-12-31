@@ -1,6 +1,6 @@
 # 007 — Codificar el video con la GPU cuando el equipo la tenga
 
-- Estado: Idea
+- Estado: Aprobada
 - Origen: estudio de la fase 6 de 0.2.0 ([ADR 0019](../adr/0019-exportacion-de-video-render-por-fotograma-y-worker-pyav.md), prueba técnica)
 - Fecha: 2026-11-20
 - Relacionadas: feature 7 (exportar a video), [pregunta 0050](../preguntas/0050-perfiles-y-concurrencia-exportacion.md)
@@ -17,4 +17,4 @@ Si el equipo tiene un codificador AV1 por hardware (NVIDIA RTX 40 o posterior co
 - Riesgos o dudas abiertas: resultados distintos según el controlador; el render deja de ser idéntico entre equipos a igual perfil (no afecta a la sincronía); en macOS, VideoToolbox no codifica AV1 ni VP9, así que no aporta nada con un formato libre.
 
 ## Decisión
-(la rellena el usuario o la sesión principal con su respuesta)
+Aprobada por el usuario (2026-12-31).

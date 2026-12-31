@@ -1,6 +1,6 @@
 # 039 — Mover una línea en el editor sin perder sus tiempos
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: prueba técnica de voces a la vez (tarea 0356, pregunta 0368; 2026-11-23)
 - Fecha: 2026-11-23
 - Relacionadas: ADR [0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md) («Resultado de la prueba técnica de voces a la vez»), feature 3 de 0.2.3
@@ -20,5 +20,4 @@ Una acción del editor que sube o baja una línea (o la lleva a su sitio por su 
 - Riesgos: interacción con las palabras hechas a mano y con el historial de deshacer.
 
 ## Decisión
-
-(la rellena el usuario o la sesión principal con su respuesta)
+Aprobada por el usuario (2026-12-31). Hecha: spec 06, «Editor más rápido».

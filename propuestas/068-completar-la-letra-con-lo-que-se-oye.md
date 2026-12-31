@@ -1,6 +1,6 @@
 # 068 — Completar la letra con lo que se oye
 
-- Estado: Idea, pedida por el usuario
+- Estado: Aprobada
 - Origen: Usuario (2026-12-30), al probar «Sincronizar con la voz»
 - Fecha: 2026-12-30
 - Relacionadas: 053, 066; [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)
@@ -22,4 +22,4 @@ La sincronía ya sabe qué voz queda sin asignar entre líneas; falta devolver e
 - Dudas abiertas: qué duración mínima merece aviso, y no proponer respiraciones ni ecos de la separación.
 
 ## Decisión
-Anotada para tenerla en cuenta (usuario, 2026-12-30). Sin orden ni fecha.
+Aprobada por el usuario (2026-12-31).

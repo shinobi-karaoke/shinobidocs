@@ -1,6 +1,6 @@
 # 072 — Nota de calidad de cada karaoke
 
-- Estado: Idea
+- Estado: Aprobada
 - Origen: Prueba del proceso automático con 68 canciones (2026-12-30), encargada por el usuario
 - Fecha: 2026-12-30
 - Relacionadas: 069
@@ -17,4 +17,4 @@ Comparar los tiempos con una segunda escucha (la de «Escribir la letra») y res
 - Dudas abiertas: la nota es prudente: en un dúo ya hecho a mano marcó «para revisar» aunque el 92 % de las palabras estaba a menos de 200 ms.
 
 ## Decisión
-Sin decidir.
+Aprobada por el usuario (2026-12-31).

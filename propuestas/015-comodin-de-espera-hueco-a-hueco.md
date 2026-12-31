@@ -1,6 +1,6 @@
 # 015 — Comodín de espera hueco a hueco
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: arquitecto, fase 5 de 0.2.0 (ADR 0018, pregunta 0100 §1)
 - Fecha: 2026-11-20
 - Relacionadas: plan 0.2.0, features 9 y 13; ADR 0018 §3 y §6
@@ -17,3 +17,4 @@ En el editor, sobre la línea de tiempo o en la lista de líneas, permitir activ
 - Dudas: ¿basta el control por canción y el umbral? Esperar al uso real de la fase 5.
 
 ## Decisión
+Aprobada por el usuario (2026-12-31), que añade: en silencios muy largos no debe salir texto. Hecha: spec 06, «Editor más rápido».

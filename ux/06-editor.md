@@ -4299,3 +4299,24 @@ Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-po
 Al terminar: «Se sincronizaron {n} líneas. Hay {m} dudosas: escúchalas con «Revisar».», con «Deshacer». Sin la función, su sitio lo ocupa la descarga. Sin letra o sin voz separada, el botón está apagado y dice por qué.
 
 **Canción sin voz** (instrumental). «Comprobar la letra con la voz», «Ajustar los silencios» y «Sincronizar con la voz» no salen. En su lugar, «Esta canción no tiene pista de voz» con **«Marcar el inicio»**: se pulsa cuando empieza la primera línea y mueve la letra entera, con «Deshacer». Si queda a más de 30 segundos, avisa y no la mueve. Con una letra sin tiempos, marca la primera línea y dice «Marcada la primera línea. Para las demás, usa «Sincronizar al ritmo».».
+
+## Editor más rápido (2026-12-31)
+Propuestas [003](../propuestas/003-calibrar-el-ajuste-de-silencios-por-cancion.md), [015](../propuestas/015-comodin-de-espera-hueco-a-hueco.md) y [039](../propuestas/039-mover-una-linea-en-el-editor.md), y dos pedidas por el usuario sin propuesta propia. Valores provisionales: [0407](../preguntas/0407-editor-mas-rapido-valores-provisionales.md).
+
+**Mover una línea.** «Subir la línea» y «Bajar la línea» en el menú de la línea, o `Alt + Mayús + ↑ / ↓`. Las pausas no se mueven. La línea conserva su texto, su cantante y sus tiempos. Si la vecina también tiene tiempos, el orden lo mandan los inicios: las dos **intercambian** su sitio en la canción, y las palabras se reparten en el tramo nuevo. Un paso de deshacer.
+- Extremos: «Ya es la primera línea.», «Ya es la última línea.»
+- Si no cabe: «No se puede mover: sus tiempos se cruzarían con los de otra línea.»
+
+**Asignar la línea que suena.** `Mayús + 1…4`, `Mayús + T` (Todos) y `Mayús + C` (Coro) asignan la línea que está sonando sin cambiar la selección. Vale hasta 1,2 s después de que termine. Con voces a la vez, la última en empezar. No funciona al sincronizar al ritmo.
+- «Ninguna línea está sonando ahora.» · «Todos» necesita dos cantantes o más.»
+
+**Mismo cantante en versos repetidos.** Al asignar, si otras líneas tienen el mismo texto (sin mirar mayúsculas, tildes ni signos) y otra parte: «Hay {n} líneas más con el mismo texto. ¿También para {parte}?» con «Aplicar también». El aviso dura 8 s y es otro paso de deshacer. No sale con `Alt + ↑ / ↓`.
+
+**Sensibilidad de «Ajustar los silencios».** En el diálogo, «Sensibilidad»: Baja, Normal y Alta, cada una con cuántas líneas cambia. Los recuentos y la lista son los de la elegida. Siempre se abre en Normal; si con la elegida no cambia nada, no se puede aplicar.
+- Baja: «Solo corta en silencios muy claros. Útil si se pierden finales suaves.»
+- Normal: «La recomendada para la mayoría de las canciones.»
+- Alta: «Corta aunque quede eco o un coro de fondo. Útil si las líneas terminan tarde.»
+
+**Comodín de un silencio concreto.** En Sincronía, con una línea que tenga antes un silencio de 1 s o más (o la primera), «Antes de esta línea»: Como en la canción, Sin comodín, Puntos ●●●, Barra o Cuenta 3·2·1. Debajo, «Silencio de {s} s» o «Es la primera línea.». Manda sobre las casillas y el silencio mínimo de la canción. Si dos líneas intercambian su sitio, el comodín se queda en el silencio.
+
+**Silencios muy largos.** Con un indicador activo y un silencio de 10 s o más, la letra desaparece 2 s después de terminar la línea y vuelve 4 s antes de la siguiente; queda solo el indicador. Se apaga en «Indicadores de espera»: «Quitar la letra en silencios de 10 s o más», con «Queda solo el indicador, y la letra vuelve 4 segundos antes de cantar.». Activado de fábrica, también en las canciones que ya existen y al exportar.

@@ -3,16 +3,22 @@
 Lista única de features desde el 2026-12-24. Una feature, una rama y un PR a `develop` ([flujo](workflow.md)). El orden es el recomendado; lo decide el usuario. Los backlogs de `versiones/` quedan como historial.
 
 ## En curso
-- **Funciones opcionales** ([ADR 0047](adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)), rama `feature/funciones-opcionales`: elegir funciones al instalar, sincronizar y escribir la letra desde la voz, novedades y uso sin modelos.
+- **Editor más rápido**, rama `feature/editor-mas-rapido`: mover líneas, asignar mientras suena, versos repetidos, sensibilidad de los silencios y comodín por hueco.
 - **«Añadir canción» nueva**: maqueta en revisión; spec [03](ux/03-anadir-cancion.md).
 
-## Orden pedido por el usuario (2026-12-29)
-1. [063](propuestas/063-elegir-funciones-y-modelos.md) Elegir funciones y modelos al instalar y en Ajustes, con la [064](propuestas/064-pantalla-de-novedades.md) pantalla de novedades. En curso.
-2. [019](propuestas/019-sincronia-automatica-por-alineacion-forzada.md) Sincronizar con la voz, en español, inglés y portugués. En curso.
-3. [053](propuestas/053-transcribir-la-letra.md) Transcribir la letra desde la voz. En curso.
-4. [065](propuestas/065-usar-la-app-sin-modelos.md) Usar la app sin modelos. En curso.
+## Orden pedido por el usuario (2026-12-31)
+1. Editor más rápido: [039](propuestas/039-mover-una-linea-en-el-editor.md) mover una línea, asignar cantante mientras suena, mismo cantante en versos repetidos, [003](propuestas/003-calibrar-el-ajuste-de-silencios-por-cancion.md) sensibilidad y [015](propuestas/015-comodin-de-espera-hueco-a-hueco.md) comodín por hueco. En curso.
+2. Letra y calidad: [066](propuestas/066-coros-de-apoyo-con-un-solo-cantante.md) coros de apoyo, [068](propuestas/068-completar-la-letra-con-lo-que-se-oye.md) completar la letra, [072](propuestas/072-nota-de-calidad-del-karaoke.md) nota de calidad y [052](propuestas/052-estructura-de-la-cancion.md) partes de la canción.
+3. [002](propuestas/002-selector-de-dispositivo-de-audio.md) Elegir la salida de audio, con salida fija en la sala y otra para editar.
+4. [007](propuestas/007-codificacion-de-video-por-hardware.md) Exportar con la tarjeta gráfica.
 
-Todo en la misma rama. Construido y pendiente de que lo revise el usuario. «Atenuar la voz sin modelo», descartada.
+## Orden pedido por el usuario (2026-12-29)
+1. [063](propuestas/063-elegir-funciones-y-modelos.md) Elegir funciones y modelos al instalar y en Ajustes, con la [064](propuestas/064-pantalla-de-novedades.md) pantalla de novedades. Hecho.
+2. [019](propuestas/019-sincronia-automatica-por-alineacion-forzada.md) Sincronizar con la voz, en español, inglés y portugués. Hecho.
+3. [053](propuestas/053-transcribir-la-letra.md) Transcribir la letra desde la voz. Hecho.
+4. [065](propuestas/065-usar-la-app-sin-modelos.md) Usar la app sin modelos. Hecho.
+
+Todo en la misma rama. Hecho y fusionado en `develop` (2026-12-31). «Atenuar la voz sin modelo», descartada.
 
 ## Orden pedido por el usuario (2026-12-27)
 Todo hecho: arreglos y publicación, imagen de la app, quién canta, QR temporal, listas de reproducción, favoritos e historial, y música entre canciones ([ADR 0043](adr/0043-listas-de-reproduccion.md) a [0046](adr/0046-la-cola-sobrevive-al-cierre.md)). Publicado en la 0.3.0.
@@ -59,4 +65,7 @@ Decidido por el usuario el 2026-12-23 y 24, para después de la 0.2.3.
 - Botón «Abrir la carpeta de registros», pruebas intermitentes, guías sin ejecutar y preguntas abiertas: [0.2.3.1](versiones/0.2.3.1/backlog.md).
 
 ## Hecho desde el último corte
-Nada todavía. Último corte: 0.3.0 (2026-12-27).
+- Funciones opcionales ([ADR 0047](adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)): elegir funciones, sincronizar y escribir la letra desde la voz, novedades y uso sin modelos.
+
+
+Último corte: 0.3.0 (2026-12-27).
