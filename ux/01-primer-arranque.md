@@ -435,5 +435,5 @@ Origen: [propuesta 026](../propuestas/026-aviso-de-version-nueva.md) («mención
 | `pa.actualizaciones` | Shinobi Karaoke comprueba como mucho una vez al día si hay una versión nueva. Puedes desactivarlo en «Licencias» o, después, en Ajustes → Acerca de. |
 
 ### Criterios de aceptación de la feature 3 (primer arranque)
-- F3-P1. En una compilación publicada, B1 muestra `pa.actualizaciones` encima de la línea de licencia, sin scroll a 1280 × 800 ni a 1024 × 576; en una compilación local no aparece.
+- F3-P1. En una compilación publicada, B1 muestra `pa.actualizaciones` encima de la línea de licencia; desde la spec 13 se llega desplazándose, sin nada que se salga a lo ancho a 1280 × 800 ni a 1024 × 576; en una compilación local no aparece.
 - F3-P2. Desde B1, «Licencias» abre el diálogo Acerca de con el bloque «Actualizaciones»; desmarcar la casilla ahí persiste y, tras completar la instalación, Ajustes → Acerca de la muestra desmarcada.

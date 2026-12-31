@@ -26,6 +26,10 @@ La primera vez se instala todo, varios GB, también para quien solo canta karaok
 
    Sus paquetes van en una lista aparte (`<plataforma>-voz.txt`, 21 a 51 MB), que se instala encima de los componentes de IA. Meterlos en la lista completa cambiaría su huella y obligaría a reparar. Una marca dentro del entorno avisa si una reparación los borró, y entonces se reponen solos.
 
+   **Voz que no está en la letra** (2026-12-30, prueba del usuario): entre líneas y al final cabe voz sin asignar, con un coste. Quitando versos a 7 canciones, las líneas a más de 1 s bajan del 4,9 al 2,0 % si falta el principio, del 10,2 al 3,0 % si falta el medio y del 8,9 al 5,3 % si falta el final. Lo que queda son estribillos repetidos.
+
+   **Inicios a mano**: mover un inicio lo anota (`origen_inicio: "manual"`). Ese inicio no cambia y la sincronía ciñe la línea a él. Marcar al ritmo no cuenta, porque es aproximado.
+
    Medidas en la [prueba técnica](../spikes/0047-voz-en-tres-idiomas/README.md).
 
 ## Alternativas

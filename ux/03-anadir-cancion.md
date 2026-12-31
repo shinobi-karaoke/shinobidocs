@@ -209,7 +209,7 @@ En YouTube el botón primario dice **"Descargar y continuar"**.
 | `add.error.URL_NO_VALIDA` | **Este enlace no es de un vídeo de YouTube.** Cópialo desde la barra de direcciones del vídeo o desde «Compartir». |
 | `add.error.URL_NO_SOPORTADA` | **Las listas y los directos no se pueden usar.** Abre el vídeo concreto y copia su enlace. |
 | `add.error.VIDEO_NO_DISPONIBLE` | **Este vídeo no está disponible.** Puede ser privado, haberse eliminado o tener restricción de edad o de país. Prueba con otro vídeo o usa un archivo. |
-| `add.error.YOUTUBE_BLOQUEADO` | **YouTube no permite la descarga ahora mismo.** Ya hemos probado a actualizar el descargador. Inténtalo más tarde o usa un archivo de tu equipo. |
+| `add.error.YOUTUBE_BLOQUEADO` | **YouTube no permite la descarga ahora mismo.** YouTube a veces limita tu conexión después de varias descargas seguidas, y suele quitarlo al cabo de un rato. El descargador ya está al día. Inténtalo más tarde o usa un archivo de tu equipo. |
 | `add.error.SIN_CONEXION` | **Sin conexión a internet.** YouTube necesita conexión. Puedes usar un archivo de tu equipo. |
 | `add.error.SIN_ESPACIO` | **No queda espacio en el disco.** Cada canción ocupa unos 100 MB. Libera espacio y vuelve a intentarlo. |
 | `add.error.generico` | **Algo salió mal.** Vuelve a intentarlo. [Copiar detalles] |

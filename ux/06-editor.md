@@ -4291,10 +4291,11 @@ Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-po
 | Línea | Qué pasa |
 |---|---|
 | Con palabras puestas a mano | No cambia |
+| Con el inicio puesto a mano | El inicio se queda y las palabras se ajustan a él. Marcar al ritmo no cuenta como puesto a mano |
 | Con el fin puesto a mano | Cambia el inicio y las palabras; el fin se queda |
 | Confianza baja | Conserva su inicio y queda dudosa, para «Revisar» |
 | Las demás | Inicio, fin y palabras nuevos |
 
 Al terminar: «Se sincronizaron {n} líneas. Hay {m} dudosas: escúchalas con «Revisar».», con «Deshacer». Sin la función, su sitio lo ocupa la descarga. Sin letra o sin voz separada, el botón está apagado y dice por qué.
 
-**Canción sin voz** (instrumental). «Comprobar la letra con la voz», «Ajustar los silencios» y «Sincronizar con la voz» no salen. En su lugar, «Esta canción no tiene pista de voz» con **«Marcar el inicio»**: se pulsa cuando empieza la primera línea y mueve la letra entera, con «Deshacer». Si queda a más de 30 segundos, avisa y no la mueve.
+**Canción sin voz** (instrumental). «Comprobar la letra con la voz», «Ajustar los silencios» y «Sincronizar con la voz» no salen. En su lugar, «Esta canción no tiene pista de voz» con **«Marcar el inicio»**: se pulsa cuando empieza la primera línea y mueve la letra entera, con «Deshacer». Si queda a más de 30 segundos, avisa y no la mueve. Con una letra sin tiempos, marca la primera línea y dice «Marcada la primera línea. Para las demás, usa «Sincronizar al ritmo».».

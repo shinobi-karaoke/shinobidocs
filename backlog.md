@@ -34,6 +34,10 @@ Todo hecho: arreglos y publicación, imagen de la app, quién canta, QR temporal
 
 Rumbo decidido, sin fecha: [060](propuestas/060-ingles-e-idiomas.md) app en varios idiomas y proyecto en inglés; con él, [062](propuestas/062-rust-y-tauri-en-lugar-de-electron.md) pasar de Electron a Rust con Tauri, conservando React y TypeScript.
 
+Pedidas por el usuario el 2026-12-30, sin orden: [066](propuestas/066-coros-de-apoyo-con-un-solo-cantante.md) coros de apoyo en canciones de un solo cantante, [067](propuestas/067-recortar-partes-de-la-cancion.md) recortar partes de la canción, también del video, y [068](propuestas/068-completar-la-letra-con-lo-que-se-oye.md) completar la letra con lo que se oye.
+
+Salidas de preparar 68 canciones seguidas (2026-12-30), sin decidir: [069](propuestas/069-elegir-la-letra-por-lo-que-se-oye.md) elegir la letra por lo que se oye, [070](propuestas/070-letras-junto-al-archivo-de-audio.md) usar la letra `.lrc` que está junto al audio, [071](propuestas/071-tema-de-cada-disco-desde-su-portada.md) crear el tema de cada disco desde su portada, [072](propuestas/072-nota-de-calidad-del-karaoke.md) nota de calidad de cada karaoke, [073](propuestas/073-mejoras-de-la-preparacion-por-lotes.md) mejoras de la preparación por lotes. La que más se nota es la 069.
+
 Sin orden: [030](propuestas/030-tono-y-tempo.md) tono y tempo, [051](propuestas/051-juegos-de-fiesta.md) juegos de fiesta, [052](propuestas/052-estructura-de-la-cancion.md) partes de la canción, [053](propuestas/053-transcribir-la-letra.md) transcribir la letra, [054](propuestas/054-separar-voz-principal-y-coros.md) separar los coros, [056](propuestas/056-cantar-a-duo-con-la-voz-original.md) dúo con la voz original, [057](propuestas/057-microfono-y-afinacion.md) micrófono y afinación y [058](propuestas/058-compartir-karaokes-con-la-comunidad.md) compartir con la comunidad, con [059](propuestas/059-licencias-marca-y-organizacion.md) licencias, marca y organización.
 
 ### Imagen
