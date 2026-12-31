@@ -1,6 +1,6 @@
 # 070 — Usar la letra `.lrc` que está junto al audio
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: Prueba del proceso automático con 68 canciones (2026-12-30), encargada por el usuario
 - Fecha: 2026-12-30
 - Relacionadas: 069
@@ -17,4 +17,4 @@ Al leer un archivo o una carpeta, tomar como candidata el `.lrc` del mismo nombr
 - Dudas abiertas: si también se lee la letra guardada en las etiquetas del audio.
 
 ## Decisión
-Sin decidir.
+Aprobada por el usuario (2026-12-31). Hecha: spec 03, «Letra junto al archivo», y [ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md).

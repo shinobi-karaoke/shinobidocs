@@ -1,6 +1,6 @@
 # 073 — Mejoras de la preparación por lotes
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: Prueba del proceso automático con 68 canciones (2026-12-30), encargada por el usuario
 - Fecha: 2026-12-30
 - Relacionadas: 066, 069
@@ -28,4 +28,4 @@ Cosas menores vistas al preparar 68 canciones seguidas:
 - Dudas abiertas: ninguna bloquea a las demás.
 
 ## Decisión
-Sin decidir.
+Aprobada por el usuario (2026-12-31). Hechos los puntos 1, 2, 3, 5 y 6: spec 04, «Preparar por lo que se oye», y [ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md). El 4 no hizo falta: la letra se compara por sus palabras, no por sus tiempos. El 7 queda pendiente.

@@ -1,6 +1,6 @@
 # 069 — Elegir la letra por lo que se oye
 
-- Estado: Idea
+- Estado: Hecha
 - Origen: Prueba del proceso automático con 68 canciones (2026-12-30), encargada por el usuario
 - Fecha: 2026-12-30
 - Relacionadas: 053, 068; [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)
@@ -20,4 +20,4 @@ La preparación automática se detuvo en «elige la letra» en 32 de 68 cancione
 - Dudas abiertas: el umbral de parecido, y qué hacer con canciones en idiomas sin soporte.
 
 ## Decisión
-Sin decidir.
+Aprobada por el usuario (2026-12-31). Hecha: spec 05, «Elegir la letra por lo que se oye», y [ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md).

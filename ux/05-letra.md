@@ -587,3 +587,25 @@ Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-po
 - **Al terminar** abre «Pega la letra» con el borrador y sus tiempos delante de cada línea. No se guarda nada hasta «Usar esta letra».
 - **Sin la función:** «¿La letra no está en internet? La app puede escribir un borrador desde la voz.», con su descarga.
 - **Errores:** «No se entendió ninguna frase en la voz.» y «No se pudo escribir la letra desde la voz.»
+
+## Elegir la letra por lo que se oye (2026-12-31)
+Decisión técnica: [ADR 0051](../adr/0051-preparar-la-letra-por-lo-que-se-oye.md). Con «Escribir la letra desde la voz» o «Sincronizar» instaladas, la preparación elige por lo que se canta y no por los tiempos. Sin ellas no cambia nada.
+
+- Las candidatas con el mismo texto cuentan como una.
+- Solo pregunta si ninguna se parece lo suficiente, y dice por qué.
+- El `.lrc` que estaba junto al audio con su mismo nombre es una candidata más. Sale la primera a igualdad de comprobación, con «Junto a tu archivo» en lugar de la duración, que un LRC no trae. Si es la única, no se muestra «Letra: LRCLIB».
+
+| Clave | Texto |
+|---|---|
+| `let.prep.motivo.noSeOye` | ninguna se parece a lo que se oye en tu audio |
+| `let.prep.motivo.noEncaja` | ninguna encaja con la voz de tu audio |
+| `let.prep.elegida.oida` | Elegimos esta letra por ti: es la que más se parece a lo que se oye en tu audio. |
+| `let.prep.elegida.alineada` | Elegimos esta letra por ti: es la que mejor encaja con la voz de tu audio. |
+| `let.prep.elegida.local` | Elegimos por ti la letra que estaba junto a tu archivo: coincide con tu audio. |
+| `let.prep.elegida.sinTiempos` | (detrás de la frase elegida; con la del archivo, detrás de «Elegimos por ti la letra que estaba junto a tu archivo.») No hemos podido comprobar sus tiempos: al revisarla, fíjate en que vaya con la voz. |
+| `let.local.origen` | Junto a tu archivo |
+
+- L-OIR-1. Con varias letras distintas y la función instalada, se guarda la que más se parece a lo oído y el aviso dice `let.prep.elegida.oida`.
+- L-OIR-2. Si ninguna se parece, la canción queda en «Elige la letra» con `noSeOye` o `noEncaja`.
+- L-OIR-3. Sin conexión y con un `.lrc` al lado, la vista lo ofrece y «Usar esta letra» lo guarda como letra de archivo.
+- La primera palabra de una línea no se estira sobre el silencio o el solo que tiene delante. Un inicio puesto a mano no se mueve.
