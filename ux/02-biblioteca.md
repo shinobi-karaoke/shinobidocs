@@ -2042,3 +2042,11 @@ Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-po
 | Convertir una canción en karaoke | Desde un archivo, una carpeta o YouTube. Separamos la voz por ti. · Sin la función: Necesita la función «Separar la voz del instrumental». Puedes descargarla al añadirla. | Añadir canción |
 
 **Avance en la tarjeta de la canción:** «Escribiendo la letra desde la voz…» y «Sincronizando con la voz…».
+
+## Nota de calidad (2026-12-31)
+Propuesta [072](../propuestas/072-nota-de-calidad-del-karaoke.md); qué significa, en [06 · Nota de calidad](06-editor.md#nota-de-calidad).
+
+- **Tarjeta**: una línea con icono y texto: «✓ Calidad buena», «⚑ Para repasar · {t}» o «⚠ Para revisar · {t}». Sin nota o con la nota caducada no sale nada.
+- **Filtro** junto a «Etiqueta», solo si alguna canción tiene nota: «Calidad», con Todas, Buena, Para repasar, Para revisar y Sin nota. Elegido, el botón dice «Calidad: {nota}».
+- **Orden**: en el mismo menú, «Primero las que hay que revisar». Pone delante las de peor nota y, a igual nota, las que tienen más por escuchar; las que no tienen nota, al final. Con una lista abierta o en el historial no se ofrece.
+- Sin resultados: «Aquí no hay canciones con esa nota.»

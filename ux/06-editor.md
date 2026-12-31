@@ -4320,3 +4320,131 @@ Propuestas [003](../propuestas/003-calibrar-el-ajuste-de-silencios-por-cancion.m
 **Comodín de un silencio concreto.** En Sincronía, con una línea que tenga antes un silencio de 1 s o más (o la primera), «Antes de esta línea»: Como en la canción, Sin comodín, Puntos ●●●, Barra o Cuenta 3·2·1. Debajo, «Silencio de {s} s» o «Es la primera línea.». Manda sobre las casillas y el silencio mínimo de la canción. Si dos líneas intercambian su sitio, el comodín se queda en el silencio.
 
 **Silencios muy largos.** Con un indicador activo y un silencio de 10 s o más, la letra desaparece 2 s después de terminar la línea y vuelve 4 s antes de la siguiente; queda solo el indicador. Se apaga en «Indicadores de espera»: «Quitar la letra en silencios de 10 s o más», con «Queda solo el indicador, y la letra vuelve 4 segundos antes de cantar.». Activado de fábrica, también en las canciones que ya existen y al exportar.
+
+## Letra completa, coros de apoyo, nota y partes (2026-12-31)
+Propuestas [068](../propuestas/068-completar-la-letra-con-lo-que-se-oye.md), [066](../propuestas/066-coros-de-apoyo-con-un-solo-cantante.md), [072](../propuestas/072-nota-de-calidad-del-karaoke.md) y [052](../propuestas/052-estructura-de-la-cancion.md). Decisión técnica: [ADR 0049](../adr/0049-coros-de-apoyo-voz-sin-letra-y-nota-de-calidad.md). Valores provisionales: [0409](../preguntas/0409-letra-completa-y-coros-de-apoyo.md) y [0410](../preguntas/0410-nota-de-calidad-y-partes-de-la-cancion.md).
+
+### Voz sin letra
+Al terminar «Sincronizar con la voz», aquí o en la preparación, la app sabe dónde se canta algo que la letra no trae. Esos tramos se ven rayados en la línea de tiempo y en **Funciones → «Voz sin letra»**, debajo de «Sincronizar con la voz». La sección no sale si no hay ninguno.
+
+```
+│ Voz sin letra                                     │
+│ Se canta en 2 sitios que la letra no trae.        │
+│ [Escribir lo que falta]                           │
+│ 1:12 – 1:16           [▶] [Descartar]             │  sin escuchar todavía
+│ 2:40 – 2:44           [▶] [Descartar]             │
+│   [ Y volver a empezar              ]             │  propuesta: campo editable
+│   [Añadir] [Como coro] [Descartar]                │
+│ 3:02 – 3:05           [▶] [Descartar]             │
+│   No se entendió ninguna palabra.                 │
+```
+
+- «Escribir lo que falta» usa el modelo de «Escribir la letra desde la voz», solo en esos tramos. Sin esa función, su sitio lo ocupa la descarga; los tramos se ven igual.
+- Nada entra en la letra sin pulsar «Añadir» (voz principal) o «Como coro» (suena la voz original). El texto se puede corregir antes. No cambia ninguna otra línea.
+- Cada acción se deshace en un paso: escribir, añadir y descartar.
+- Un tramo que se cubre de otra forma (una línea nueva o movida) deja de salir.
+- No se señalan respiraciones ni ecos. Una frase que no encaja con la voz al alinearla no se propone.
+
+| Clave | Texto |
+|---|---|
+| `edi.falta.titulo` | Voz sin letra |
+| `edi.falta.resumen` | Se canta en {n} sitios que la letra no trae. / Se canta en 1 sitio que la letra no trae. |
+| `edi.falta.escribir` | Escribir lo que falta |
+| `edi.falta.trabajando` | Escuchando lo que falta… {p} % |
+| `edi.falta.pide` | La app puede escribir lo que se canta en esos sitios. |
+| `edi.falta.escuchar` | Escuchar de {a} a {b} |
+| `edi.falta.descartarTramo` | Descartar el tramo de {a} a {b} |
+| `edi.falta.campo` | Letra oída en {a} |
+| `edi.falta.anadir` / `.coro` / `.descartar` | Añadir / Como coro / Descartar |
+| `edi.falta.nada` | No se entendió ninguna palabra. |
+| `edi.falta.hecho` | Escuchado: hay {n} propuestas. / hay 1 propuesta. / no se entendió nada. |
+| `edi.falta.noCabe` | No cabe entre las líneas de al lado. Ajusta sus tiempos primero. |
+| `edi.falta.error` | No se pudo escuchar. La letra sigue como estaba. |
+| `edi.falta.region` | Voz sin letra |
+
+### Palabras de coro
+Unas palabras de una línea pueden ser de coro aunque la línea sea de un cantante: un eco o una respuesta al final del verso.
+
+- **Marcarlas**: «Palabras de coro…» en Sincronía (bajo el texto de la línea) o en el menú de la línea. Un diálogo enseña la línea en botones, uno por palabra; los pulsados son de coro. «Lo que va entre paréntesis» los elige de una vez, si lo hay. Con todas las palabras elegidas la línea entera pasa al coro. Un paso de deshacer.
+- **Sugerencia**: en Funciones → «Cantantes y coros», lo que va entre paréntesis dentro de una línea se propone junto con las líneas enteras. Nada se marca solo.
+- **Al cantar y en el video**: en cursiva, entre paréntesis y con el color del Coro. La canción no cambia de disposición: las zonas de pantalla siguen siendo solo para líneas enteras de coro.
+- **Sonido**: la voz original suena en esas palabras, con el mismo nivel que en las líneas de coro.
+- **Al sincronizar**, la voz principal manda: el coro se coloca donde quepa y nunca la mueve.
+- La marca sigue a sus palabras al corregir el texto y al mover la línea.
+- En la lista, esas palabras van en cursiva.
+
+| Clave | Texto |
+|---|---|
+| `edi.apoyo.boton` | Palabras de coro… |
+| `edi.apoyo.titulo` | Palabras de coro |
+| `edi.apoyo.ayuda` | Pulsa las palabras que canta el coro. En ellas sonará la voz original. |
+| `edi.apoyo.parentesis` | Lo que va entre paréntesis |
+| `edi.apoyo.ninguna` | Ninguna |
+| `edi.apoyo.todas` | Con todas las palabras, la línea entera será de coro. |
+| `edi.apoyo.aplicar` | Aplicar |
+| `edi.apoyo.solapa` | No puede ser entera de coro: se pisa con la línea {k}. |
+| `edi.apoyo.anuncio` | {n} palabras de coro. / 1 palabra de coro. / Sin palabras de coro. |
+| `edi.partes.sugerenciaMixta` | {n} líneas llevan algo entre paréntesis: suele ser un coro. / 1 línea lleva algo… |
+| `edi.partes.marcarMixta` | Marcarlo como coro |
+
+### Nota de calidad
+En **Funciones → «Nota de calidad»**: compara los tiempos con lo que se oye y dice por dónde empezar.
+
+| Nota | Texto | Con qué |
+|---|---|---|
+| Buena | **Buena** · Los tiempos coinciden con la voz. | ✓ |
+| Para repasar | **Para repasar** · Conviene escuchar {t}. | ⚑ |
+| Para revisar | **Para revisar** · Conviene escuchar {t}. | ⚠ |
+
+- {t}: «menos de 1 minuto», «1 minuto» o «{n} minutos».
+- Debajo, hasta 5 tramos como botones con su minuto; llevan ahí y suenan. Con más, «y {n} más». Si la línea parece empezar antes de cantarse, el botón añade «Parece empezar antes de tiempo».
+- Aparte, hasta 5 palabras que la segunda escucha oyó de otra forma, con su minuto: **«{escrita}»: se oyó «{oída}»**. Encima: «Comprueba estas palabras. Puede que solo se oyeran mal.» No son errores, apenas cuentan para la nota y no suman minutos.
+- Una falla suelta no quita la buena nota: se enseña su minuto igualmente.
+- Con la función «Escribir la letra desde la voz» se compara con una segunda escucha. Sin ella: «Calculada solo con la confianza de la sincronía. Con «Escribir la letra desde la voz» sería más fiable.»
+- «Calcular la nota» o, si ya hay una, «Calcular de nuevo». En la preparación se calcula sola al sincronizar; con segunda escucha solo si hay tarjeta gráfica.
+- **Caduca** al cambiar la letra, los tiempos o lo que canta el coro: «La letra ha cambiado desde la última nota.»
+- Los coros, las voces a la vez y las líneas dadas por buenas no la bajan.
+
+| Clave | Texto |
+|---|---|
+| `edi.nota.titulo` | Nota de calidad |
+| `edi.nota.ayuda` | Compara los tiempos con la voz y te dice qué conviene escuchar. |
+| `edi.nota.calcular` / `.otra` | Calcular la nota / Calcular de nuevo |
+| `edi.nota.caduca` | La letra ha cambiado desde la última nota. |
+| `edi.nota.nada` | Esta letra no tiene líneas que se puedan comparar. |
+| `edi.nota.error` | No se pudo calcular la nota. |
+| `edi.nota.ir` | Escuchar desde {t} |
+| `edi.nota.antes` | Parece empezar antes de tiempo |
+| `edi.nota.comprobar` | Comprueba estas palabras. Puede que solo se oyeran mal. |
+| `edi.nota.palabra` / `.irPalabra` | «{escrita}»: se oyó «{oída}» / Escuchar «{escrita}» en {t} |
+
+### Partes de la canción
+Intro, estrofa, estribillo, puente y final. Una parte empieza en una línea y dura hasta la siguiente marca.
+
+- **A mano**: «Aquí empieza» en Sincronía, o en el menú de la línea: No marca nada, Intro, Estrofa, Estribillo, Puente o Final. Un paso de deshacer.
+- **Sugerencias**: «Sugerir por los versos repetidos» en Funciones → «Partes de la canción». Sustituye a las que hubiera, en un paso. Si nada se repite, lo dice y no cambia nada.
+- Las estrofas y los puentes se numeran si hay más de uno.
+- **Se ven** sobre el texto en la lista y como rótulos en la regla de la línea de tiempo.
+- **Saltar**: pulsar un rótulo de la línea de tiempo o una parte en Funciones lleva a su primera línea.
+- Al mover una línea, la marca se queda en su sitio de la canción.
+
+| Clave | Texto |
+|---|---|
+| `edi.seccion.titulo` | Partes de la canción |
+| `edi.seccion.ayuda` | Marca dónde empieza cada parte para verlas y saltar a ellas. |
+| `edi.seccion.sugerir` | Sugerir por los versos repetidos |
+| `edi.seccion.sinRepetir` | No hay versos que se repitan: marca las partes a mano. |
+| `edi.seccion.hecho` | {n} partes marcadas. |
+| `edi.seccion.campo` / `edi.seccion.menu` | Aquí empieza / Aquí empieza… |
+| `edi.seccion.ninguna` | No marca nada |
+| `edi.seccion.nombres` | Intro · Estrofa · Estribillo · Puente · Final |
+| `edi.seccion.ir` | Ir a {parte} |
+| `edi.seccion.sinTiempo` | sin tiempo |
+
+### Criterios
+- L1. Con una letra a la que le falta un verso, tras sincronizar sale su tramo; «Escribir lo que falta» propone el texto y «Añadir» pone la línea en su sitio con tiempos. Las demás líneas no cambian. Deshacer la quita.
+- L2. «Como coro» añade la línea al Coro y suena la voz original en ella.
+- L3. Descartar un tramo lo quita también al volver a entrar; deshacer lo recupera.
+- L4. Marcar dos palabras como coro se ve al cantar y en el video, y se conserva al corregir el texto, al mover la línea y al volver a sincronizar.
+- L5. La nota sale en la Biblioteca y en Funciones, y desaparece al mover un tiempo.
+- L6. Las partes se marcan, se sugieren, se ven y llevan a su línea.

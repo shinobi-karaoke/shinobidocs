@@ -837,3 +837,6 @@ Decisión técnica: [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-po
 Si falta una función, su aviso dice para qué sirve, su tamaño y si el equipo la soporta, con «Descargar» y el avance. Lo elegido aquí manda sobre «Buscar la letra automáticamente».
 
 Los textos viven en `vistas/anadir/textos.ts` (`PREPARA`).
+
+## Coros de apoyo (2026-12-31)
+En «Cómo se prepara», con voz y con la función de sincronizar disponible, bajo «Sincronizar cada palabra con la voz»: casilla **«Tiene coros de apoyo»**, sin marcar. Marcada: «Lo que venga entre paréntesis en la letra se tratará como coro al sincronizar, para que no mueva la voz principal. En el editor decides si se marca.» No cambia la letra ([ADR 0049](../adr/0049-coros-de-apoyo-voz-sin-letra-y-nota-de-calidad.md)).
