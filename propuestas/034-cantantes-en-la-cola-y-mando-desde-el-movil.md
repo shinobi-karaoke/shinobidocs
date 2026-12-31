@@ -1,7 +1,7 @@
 # 034 — Cantantes en la cola y mando desde el móvil
 
 - Estado: Idea
-- Origen: exploración 0.2.2 del diseñador UX ([mejoras de experiencia](../versiones/0.2.2/exploracion/mejoras-de-experiencia.md) §3.12); referentes (Karaoke Eternal, Karaoke Mugen, KaraFun)
+- Origen: exploración 0.2.2 del diseñador UX ([mejoras de experiencia](../versiones/0.2.2/exploracion/mejoras-de-experiencia.md) §3.12)
 - Fecha: 2026-11-21
 - Relacionadas: specs [02](../ux/02-biblioteca.md) y [07](../ux/07-reproductor.md) (fase 4); [ADR 0017](../adr/0017-ventana-secundaria-sesion-en-vivo-y-cola-de-reproduccion.md), [ADR 0008](../adr/0008-seguridad-de-electron-y-protocolos-propios.md); propuestas 001, 005 y 031
 
@@ -10,7 +10,7 @@ La sesión en otra pantalla está pensada para una persona que maneja y canta.
 
 - La cola no sabe quién canta. La pantalla del público muestra «A continuación» con el título, y alguien tiene que decir en voz alta a quién le toca.
 - Todo se hace desde el ordenador principal. En una reunión, quien quiere pedir una canción tiene que ir hasta el ordenador o pedírselo a quien lo maneja.
-- Los karaokes para fiestas lo resuelven con el móvil: en Karaoke Eternal los invitados escanean un QR y añaden canciones desde el navegador; Karaoke Mugen tiene una lista pública con modos restringido y cerrado; KaraFun ofrece mando desde el móvil y nombre del cantante por entrada.
+- Los karaokes para fiestas lo resuelven con el móvil: los invitados escanean un QR y añaden canciones desde el navegador, quien organiza puede restringir o cerrar la lista, y cada entrada lleva el nombre del cantante.
 
 ## Propuesta
 Dos etapas de tamaño muy distinto. La primera vale por sí sola.
@@ -37,8 +37,16 @@ Detalles para decidir:
 - Riesgos o dudas abiertas:
   - **Seguridad.** Abrir un servidor en la red local cambia el modelo del ADR 0008, que hoy no expone nada. Cortafuegos del sistema, redes de invitados que aíslan los dispositivos y redes públicas.
   - No hay evidencia de eventos con invitados en el uso real, y la sesión con dos pantallas sigue sin probarse en un equipo real.
-  - No pude confirmar cómo funciona la rotación de cantantes en los referentes; por eso no se propone.
+  - No pude confirmar cómo funciona la rotación de cantantes en otras aplicaciones; por eso no se propone.
   - Recomendación: aprobar la etapa 1 cuando se toque la cola, y dejar la etapa 2 para después de un evento real.
+
+## Ampliación (2026-12-24)
+- La sala muestra un QR y un código corto, y la lista de personas conectadas.
+- La pantalla dice quién está al micrófono, quién sigue y qué canción viene; el QR se puede volver a mostrar sin cortar la canción.
+- Con 049 y 050, un invitado podría pedir también canciones que no están en la biblioteca.
+- Hay dos tipos de sala, en línea y en red local, a elegir ([055](055-salas-en-linea-y-en-red-local.md)).
+- Enviar fotos desde el celular a la pantalla. Solo con aprobación de quien organiza, y por decidir en salas en línea.
+- El celular como micrófono queda fuera: el retraso se nota al cantar.
 
 ## Decisión
 (la rellena el usuario o la sesión principal con su respuesta)

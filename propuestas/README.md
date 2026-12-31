@@ -9,6 +9,8 @@ Ideas de mejora **todavía sin definir ni autorizar**. No forman parte del alcan
 3. **La sesión principal las cuida**: agrupa duplicadas, completa el problema y el valor, y las presenta al usuario con una recomendación.
 4. **El usuario decide**: `Aceptada` (se añade al plan de una versión y la definen arquitecto y diseñador), `Aplazada` o `Descartada`, con el motivo.
 
+Las funciones valoradas se reúnen en [funciones-exploradas.md](funciones-exploradas.md), sin nombrar productos ajenos.
+
 ## Estados
 
 `Idea` → `En discusión` → `Aceptada (versión X, fase N)` · `Aplazada` · `Descartada`
@@ -39,12 +41,12 @@ Ideas de mejora **todavía sin definir ni autorizar**. No forman parte del alcan
 | [026](026-aviso-de-version-nueva.md) | Aviso de versión nueva dentro de la app | Exploración 0.2.2; pregunta 0037 | Idea |
 | [027](027-marcar-inicio-y-fin-al-ritmo.md) | Marcar inicio y fin al ritmo manteniendo la tecla | Exploración 0.2.2 (diseñador UX) | Idea |
 | [028](028-acciones-por-lotes-en-la-biblioteca.md) | Acciones por lotes en la Biblioteca (reactiva la 006) | Exploración 0.2.2 (diseñador UX) | Idea |
-| [029](029-letra-pegada-lista-para-alinear.md) | Letra pegada lista para alinear: limpieza asistida, idioma y estribillos | Exploración 0.2.2 (diseñador UX) | Idea |
-| [030](030-tono-y-tempo.md) | Cambiar el tono y el tempo de una canción | Exploración 0.2.2 (referentes) | Idea |
+| [029](029-letra-pegada-lista-para-alinear.md) | Letra pegada lista para alinear: limpieza asistida, idioma y estribillos | Exploración 0.2.2 (diseñador UX) | En la lista, orden 9 |
+| [030](030-tono-y-tempo.md) | Cambiar el tono y el tempo de una canción | Exploración 0.2.2 | Idea |
 | [031](031-listas-guardadas-y-cola-que-no-se-pierde.md) | Listas guardadas y cola que no se pierde (amplía la 005) | Exploración 0.2.2 (diseñador UX) | Idea |
 | [032](032-saltar-intro-y-ensayar-estrofa.md) | Saltar la introducción y los silencios largos, y ensayar una estrofa | Exploración 0.2.2 (diseñador UX) | Idea |
-| [033](033-legibilidad-y-resaltado-accesible.md) | Legibilidad y resaltado que no dependa solo del color | Exploración 0.2.2 (accesibilidad) | Idea |
-| [034](034-cantantes-en-la-cola-y-mando-desde-el-movil.md) | Cantantes en la cola y mando desde el móvil | Exploración 0.2.2 (referentes) | Idea |
+| [033](033-legibilidad-y-resaltado-accesible.md) | Legibilidad y resaltado que no dependa solo del color | Exploración 0.2.2 (accesibilidad) | En la lista, orden 8 |
+| [034](034-cantantes-en-la-cola-y-mando-desde-el-movil.md) | Cantantes en la cola y mando desde el móvil | Exploración 0.2.2 | Idea |
 | [035](035-ajustes-almacenamiento-y-estado-del-motor.md) | Ajustes: almacenamiento y estado del motor | Exploración 0.2.2; feedback de alpha.1 §1.6 | Idea |
 | [036](036-varios-cantantes-y-coros.md) | Varios cantantes y coros (dúos a cuartetos, «Todos», coros con voz guía) | Usuario (2026-11-22) | Aceptada para 0.2.3 |
 | [038](038-sincronizar-con-la-voz-solo-a-peticion.md) | «Sincronizar con la voz» solo a petición, sin automatismos | Arquitecto, medidas de las features 4, 5 y 10 (2026-11-23) | Idea (condicionada a la fase 2 de ADR 0028) |
@@ -55,3 +57,31 @@ Ideas de mejora **todavía sin definir ni autorizar**. No forman parte del alcan
 | [043](043-fin-de-linea-tras-la-ultima-voz-antes-del-inicio-siguiente.md) | «Ajustar los silencios»: que el fin no corte la voz que sigue a una pausa interior | Prueba manual del usuario en Windows, con medidas (2026-11-23) | Idea |
 | [044](044-canciones-que-ocupan-menos.md) | Canciones que ocupan menos en el disco | Usuario (2026-12-23), con medidas | Aceptada |
 | [045](045-buscador-y-cabecera-de-la-biblioteca.md) | Buscador fijo, búsqueda en la letra y nueva cabecera | Usuario (2026-12-23) | Aceptada |
+| [046](046-cancion-que-ya-es-instrumental.md) | Añadir una canción que ya es instrumental | Usuario (2026-12-24) | Aceptada (2026-12-24) |
+| [047](047-editor-de-estilos-aparte.md) | Editor de estilos sin abrir una canción | Usuario (2026-12-24) | En discusión |
+| [048](048-imagen-o-video-de-fondo.md) | Imagen o video de fondo | Usuario (2026-12-24) | En discusión |
+| [049](049-karaoke-en-video.md) | Reproducir un karaoke que ya viene en video | Usuario (2026-12-24) | En discusión |
+| [050](050-buscar-en-youtube.md) | Buscar en YouTube al añadir una canción | Usuario (2026-12-24) | En discusión |
+| [051](051-juegos-de-fiesta.md) | Juegos de fiesta: completa la letra y adivina la canción | Exploración de funciones (2026-12-24) | Idea |
+| [052](052-estructura-de-la-cancion.md) | Marcar estrofas y estribillos | Exploración de funciones (2026-12-24) | Idea |
+| [053](053-transcribir-la-letra.md) | Transcribir la letra desde la voz | Exploración de funciones (2026-12-24) | Idea |
+| [054](054-separar-voz-principal-y-coros.md) | Separar la voz principal de los coros | Exploración de funciones (2026-12-24) | Idea |
+| [055](055-salas-en-linea-y-en-red-local.md) | Salas en línea y en red local para conectar los celulares | Usuario (2026-12-24) | En discusión |
+| [056](056-cantar-a-duo-con-la-voz-original.md) | Cantar a dúo con la voz original | Exploración de funciones (2026-12-24) | Idea |
+| [057](057-microfono-y-afinacion.md) | Micrófono y puntuación por afinación | Exploración de funciones (2026-12-24) | Idea |
+| [058](058-compartir-karaokes-con-la-comunidad.md) | Compartir karaokes con la comunidad | Usuario (2026-12-24) | En discusión |
+| [059](059-licencias-marca-y-organizacion.md) | Licencias, marca y organización del proyecto | Usuario (2026-12-24) | En discusión |
+| [060](060-ingles-e-idiomas.md) | Proyecto en inglés y app en varios idiomas | Usuario (2026-12-26) | Aceptada en rumbo, sin fecha |
+| [061](061-portada-propia-genero-y-etiquetas.md) | Portada propia, género y etiquetas | Usuario (2026-12-26) | En la lista, orden 10 |
+| [062](062-rust-y-tauri-en-lugar-de-electron.md) | Rust y Tauri en lugar de Electron | Usuario (2026-12-26) | Aceptada en rumbo, sin fecha |
+| [063](063-elegir-funciones-y-modelos.md) | Elegir funciones y modelos al instalar y en Ajustes | Usuario (2026-12-29) | En discusión |
+| [064](064-pantalla-de-novedades.md) | Pantalla de novedades de cada versión | Usuario (2026-12-29) | En discusión |
+| [065](065-usar-la-app-sin-modelos.md) | Usar la app sin modelos | Usuario (2026-12-29) | Idea |
+| [066](066-coros-de-apoyo-con-un-solo-cantante.md) | Coros de apoyo con un solo cantante | Usuario (2026-12-30) | Idea |
+| [067](067-recortar-partes-de-la-cancion.md) | Recortar partes de la canción, también del video | Usuario (2026-12-30) | Idea |
+| [068](068-completar-la-letra-con-lo-que-se-oye.md) | Completar la letra con lo que se oye | Usuario (2026-12-30) | Idea |
+| [069](069-elegir-la-letra-por-lo-que-se-oye.md) | Elegir la letra por lo que se oye | Prueba con 68 canciones (2026-12-30) | Idea |
+| [070](070-letras-junto-al-archivo-de-audio.md) | Usar la letra `.lrc` que está junto al audio | Prueba con 68 canciones (2026-12-30) | Idea |
+| [071](071-tema-de-cada-disco-desde-su-portada.md) | Crear el tema de cada disco desde su portada | Prueba con 68 canciones (2026-12-30) | Idea |
+| [072](072-nota-de-calidad-del-karaoke.md) | Nota de calidad de cada karaoke | Prueba con 68 canciones (2026-12-30) | Idea |
+| [073](073-mejoras-de-la-preparacion-por-lotes.md) | Mejoras de la preparación por lotes | Prueba con 68 canciones (2026-12-30) | Idea |
