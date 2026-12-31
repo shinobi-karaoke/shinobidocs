@@ -1,6 +1,6 @@
 # 002 — Elegir el dispositivo de salida de audio
 
-- Estado: Idea
+- Estado: Aprobada
 - Origen: plan 0.2.0, feature 10 («mejora futura de prioridad baja»)
 - Fecha: 2026-11-20
 - Relacionadas: ADR 0017, ADR 0011
@@ -17,3 +17,4 @@ Un selector de dispositivo de salida en Ajustes › Reproductor, recordado entre
 - Riesgos: diferencias entre sistemas operativos.
 
 ## Decisión
+Aprobada por el usuario (2026-12-31), sobre todo para la sala: dejar fija la salida del karaoke desde ahí, y que el editor use otra salida o «Silencio» (guiándose por la onda de la voz; si no hay voz, se permite igual).

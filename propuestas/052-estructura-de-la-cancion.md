@@ -1,6 +1,6 @@
 # 052 — Marcar estrofas y estribillos
 
-- Estado: Idea
+- Estado: Aprobada
 - Origen: Exploración de funciones (2026-12-24)
 - Fecha: 2026-12-24
 - Relacionadas: 029 y 032
@@ -18,4 +18,4 @@ Etiquetar partes (intro, estrofa, estribillo, puente), a mano y con sugerencias 
   - Vale poco por sí sola: conviene hacerla con la primera función que la use.
 
 ## Decisión
-(pendiente del usuario)
+Aprobada por el usuario (2026-12-31).

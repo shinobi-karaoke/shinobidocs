@@ -1,6 +1,6 @@
 # 066 — Coros de apoyo con un solo cantante
 
-- Estado: Idea, pedida por el usuario
+- Estado: Aprobada
 - Origen: Usuario (2026-12-30)
 - Fecha: 2026-12-30
 - Relacionadas: 053, 054; [ADR 0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md), [ADR 0030](../adr/0030-voz-original-en-las-lineas-de-coro.md), [ADR 0047](../adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)
@@ -29,7 +29,7 @@ Separar los coros en su propia pista de audio es la 054.
   - Qué hacer cuando el coro suena a la vez que la voz principal.
 
 ## Decisión
-Anotada para tenerla en cuenta (usuario, 2026-12-30). Sin orden ni fecha.
+Aprobada por el usuario (2026-12-31).
 
 ## Nota de la prueba con 68 canciones (2026-12-30)
 Casi todas las líneas dudosas eran coros de apoyo («Oh-oh, oh-oh»). Las letras suelen traerlos entre paréntesis: marcar como coro las líneas enteras entre paréntesis bastó para 16 líneas.
