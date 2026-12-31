@@ -3,14 +3,13 @@
 Lista única de features desde el 2026-12-24. Una feature, una rama y un PR a `develop` ([flujo](workflow.md)). El orden es el recomendado; lo decide el usuario. Los backlogs de `versiones/` quedan como historial.
 
 ## En curso
-- **Editor más rápido**, rama `feature/editor-mas-rapido`: mover líneas, asignar mientras suena, versos repetidos, sensibilidad de los silencios y comodín por hueco.
 - **«Añadir canción» nueva**: maqueta en revisión; spec [03](ux/03-anadir-cancion.md).
 
 ## Orden pedido por el usuario (2026-12-31)
-1. Editor más rápido: [039](propuestas/039-mover-una-linea-en-el-editor.md) mover una línea, asignar cantante mientras suena, mismo cantante en versos repetidos, [003](propuestas/003-calibrar-el-ajuste-de-silencios-por-cancion.md) sensibilidad y [015](propuestas/015-comodin-de-espera-hueco-a-hueco.md) comodín por hueco. En curso.
-2. Letra y calidad: [066](propuestas/066-coros-de-apoyo-con-un-solo-cantante.md) coros de apoyo, [068](propuestas/068-completar-la-letra-con-lo-que-se-oye.md) completar la letra, [072](propuestas/072-nota-de-calidad-del-karaoke.md) nota de calidad y [052](propuestas/052-estructura-de-la-cancion.md) partes de la canción.
-3. [002](propuestas/002-selector-de-dispositivo-de-audio.md) Elegir la salida de audio, con salida fija en la sala y otra para editar.
-4. [007](propuestas/007-codificacion-de-video-por-hardware.md) Exportar con la tarjeta gráfica.
+1. Editor más rápido: [039](propuestas/039-mover-una-linea-en-el-editor.md) mover una línea, asignar cantante mientras suena, mismo cantante en versos repetidos, [003](propuestas/003-calibrar-el-ajuste-de-silencios-por-cancion.md) sensibilidad y [015](propuestas/015-comodin-de-espera-hueco-a-hueco.md) comodín por hueco. Hecho.
+2. Letra y calidad: [066](propuestas/066-coros-de-apoyo-con-un-solo-cantante.md) coros de apoyo, [068](propuestas/068-completar-la-letra-con-lo-que-se-oye.md) completar la letra, [072](propuestas/072-nota-de-calidad-del-karaoke.md) nota de calidad y [052](propuestas/052-estructura-de-la-cancion.md) partes de la canción; con la preparación automática: [069](propuestas/069-elegir-la-letra-por-lo-que-se-oye.md), [070](propuestas/070-letras-junto-al-archivo-de-audio.md), [071](propuestas/071-tema-de-cada-disco-desde-su-portada.md) y [073](propuestas/073-mejoras-de-la-preparacion-por-lotes.md). Hecho.
+3. [002](propuestas/002-selector-de-dispositivo-de-audio.md) Elegir la salida de audio, con salida fija en la sala y otra para editar. Hecho.
+4. [007](propuestas/007-codificacion-de-video-por-hardware.md) Exportar con la tarjeta gráfica. Hecho.
 
 ## Orden pedido por el usuario (2026-12-29)
 1. [063](propuestas/063-elegir-funciones-y-modelos.md) Elegir funciones y modelos al instalar y en Ajustes, con la [064](propuestas/064-pantalla-de-novedades.md) pantalla de novedades. Hecho.
@@ -40,11 +39,9 @@ Todo hecho: arreglos y publicación, imagen de la app, quién canta, QR temporal
 
 Rumbo decidido, sin fecha: [060](propuestas/060-ingles-e-idiomas.md) app en varios idiomas y proyecto en inglés; con él, [062](propuestas/062-rust-y-tauri-en-lugar-de-electron.md) pasar de Electron a Rust con Tauri, conservando React y TypeScript.
 
-Pedidas por el usuario el 2026-12-30, sin orden: [066](propuestas/066-coros-de-apoyo-con-un-solo-cantante.md) coros de apoyo en canciones de un solo cantante, [067](propuestas/067-recortar-partes-de-la-cancion.md) recortar partes de la canción, también del video, y [068](propuestas/068-completar-la-letra-con-lo-que-se-oye.md) completar la letra con lo que se oye.
+Pedida por el usuario el 2026-12-30, sin orden: [067](propuestas/067-recortar-partes-de-la-cancion.md) recortar partes de la canción, también del video.
 
-Salidas de preparar 68 canciones seguidas (2026-12-30), sin decidir: [069](propuestas/069-elegir-la-letra-por-lo-que-se-oye.md) elegir la letra por lo que se oye, [070](propuestas/070-letras-junto-al-archivo-de-audio.md) usar la letra `.lrc` que está junto al audio, [071](propuestas/071-tema-de-cada-disco-desde-su-portada.md) crear el tema de cada disco desde su portada, [072](propuestas/072-nota-de-calidad-del-karaoke.md) nota de calidad de cada karaoke, [073](propuestas/073-mejoras-de-la-preparacion-por-lotes.md) mejoras de la preparación por lotes. La que más se nota es la 069.
-
-Sin orden: [030](propuestas/030-tono-y-tempo.md) tono y tempo, [051](propuestas/051-juegos-de-fiesta.md) juegos de fiesta, [052](propuestas/052-estructura-de-la-cancion.md) partes de la canción, [053](propuestas/053-transcribir-la-letra.md) transcribir la letra, [054](propuestas/054-separar-voz-principal-y-coros.md) separar los coros, [056](propuestas/056-cantar-a-duo-con-la-voz-original.md) dúo con la voz original, [057](propuestas/057-microfono-y-afinacion.md) micrófono y afinación y [058](propuestas/058-compartir-karaokes-con-la-comunidad.md) compartir con la comunidad, con [059](propuestas/059-licencias-marca-y-organizacion.md) licencias, marca y organización.
+Sin orden: [030](propuestas/030-tono-y-tempo.md) tono y tempo, [051](propuestas/051-juegos-de-fiesta.md) juegos de fiesta, [054](propuestas/054-separar-voz-principal-y-coros.md) separar los coros, [056](propuestas/056-cantar-a-duo-con-la-voz-original.md) dúo con la voz original, [057](propuestas/057-microfono-y-afinacion.md) micrófono y afinación y [058](propuestas/058-compartir-karaokes-con-la-comunidad.md) compartir con la comunidad, con [059](propuestas/059-licencias-marca-y-organizacion.md) licencias, marca y organización.
 
 ### Imagen
 Decidido por el usuario el 2026-12-24.
@@ -66,6 +63,10 @@ Decidido por el usuario el 2026-12-23 y 24, para después de la 0.2.3.
 
 ## Hecho desde el último corte
 - Funciones opcionales ([ADR 0047](adr/0047-funciones-opcionales-e-instalacion-por-piezas.md)): elegir funciones, sincronizar y escribir la letra desde la voz, novedades y uso sin modelos.
+- Editor más rápido: mover líneas, asignar cantante mientras suena, versos repetidos, sensibilidad de los silencios y comodín por hueco.
+- Salida de audio de la sala, del reproductor y del editor ([spec 15](ux/15-salida-de-audio.md)).
+- Video con la tarjeta gráfica y captura comprobada ([ADR 0050](adr/0050-video-con-la-tarjeta-grafica.md)).
+- Letra y calidad: coros de apoyo, completar la letra, nota de calidad y partes ([ADR 0049](adr/0049-coros-de-apoyo-voz-sin-letra-y-nota-de-calidad.md)); preparación automática por lo que se oye y tema con la portada ([ADR 0051](adr/0051-preparar-la-letra-por-lo-que-se-oye.md)).
 
 
 Último corte: 0.3.0 (2026-12-27).
