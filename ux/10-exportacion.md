@@ -908,3 +908,34 @@ Amplía lo anterior; decisión en el [ADR 0041](../adr/0041-mp4-con-los-codecs-d
 ## Cambio de línea (2026-12-27)
 
 Las duraciones, la curva y las opciones «Desplazamiento», «Fundido» y «Sin animación» de 0.2.2 se sustituyen por «Deslizar suave» (650 ms), «Estrofa quieta» (650 ms entre páginas), «Cascada» (800 ms) y «Corriente» (continua). El cambio se adelanta hasta 450 ms al inicio de la línea. Reglas completas en el [ADR 0022](../adr/0022-letra-en-pantalla-varias-lineas-y-subrayado-de-lo-cantado.md), revisión 2026-12-27.
+
+## Usar la tarjeta gráfica (2026-12-31)
+
+Amplía el formulario (A), el lote (G), el progreso (B) y el éxito (C). Decisión en el [ADR 0050](../adr/0050-video-con-la-tarjeta-grafica.md); valores provisionales en [0411](../preguntas/0411-video-con-la-tarjeta-grafica-valores-provisionales.md).
+
+- **Casilla `exp.graficos`**, debajo de la pista de «Formato», con `exp.graficos.ayuda` como descripción. La misma en A y en G.
+- **Cuándo se ve:** con MKV y con WebM en Windows y Linux. Con MP4 no, porque siempre usa los códecs del equipo. En Mac tampoco.
+- **Si el equipo no puede con ese formato:** la casilla se ve desactivada y sin marcar, y la ayuda se sustituye por el motivo (`exp.graficos.no.*`).
+- **Valor inicial:** marcada si la tarjeta es de las medidas (NVIDIA); si no, sin marcar. Lo que elija el usuario se recuerda para los dos formatos, aunque la casilla esté un tiempo desactivada.
+- **Estimación:** se recalcula al marcarla o desmarcarla. El tiempo se aprende aparte del de los videos sin tarjeta.
+- **Si la tarjeta falla** al empezar o a mitad, el video vuelve a empezar sin ella, solo. B muestra la nota `info` `exp.graficos.respaldo.curso` y la barra vuelve a 0. La casilla queda desactivada hasta reiniciar.
+- **Al terminar:** C añade `exp.graficos.ok` o `exp.graficos.respaldo.ok` debajo de «Tardó…». En un lote no se dice por canción.
+
+| Clave | Texto |
+|---|---|
+| `exp.graficos` | Usar la tarjeta gráfica |
+| `exp.graficos.ayuda` | El video tarda menos y el procesador trabaja menos. Si la tarjeta falla, el video se termina sin ella. |
+| `exp.graficos.no.sinCodificador` | (MKV) No disponible: hace falta una NVIDIA RTX 40, AMD RX 7000 o Intel Arc, o posterior, con el controlador al día. · (WebM) No disponible: tu tarjeta gráfica no crea videos WebM. |
+| `exp.graficos.no.formato` | No disponible con WebM. Con MKV sí puedes usarla. |
+| `exp.graficos.no.fallo` | No disponible: la tarjeta gráfica falló con otro video. Se volverá a ofrecer al reiniciar Shinobi Karaoke. |
+| `exp.graficos.no.noComprobado` | No disponible: no se pudo comprobar tu tarjeta gráfica. |
+| `exp.graficos.respaldo.curso` | La tarjeta gráfica falló. El video ha vuelto a empezar sin ella. |
+| `exp.graficos.ok` | Creado con la tarjeta gráfica. |
+| `exp.graficos.respaldo.ok` | La tarjeta gráfica falló y el video se creó sin ella. |
+
+### Criterios de aceptación
+- G1. Con una tarjeta compatible y MKV, la casilla está activa; marcarla cambia la estimación y el video sale en MKV con AV1 y Opus.
+- G2. Sin tarjeta compatible, la casilla está desactivada con su motivo y el video se crea como siempre.
+- G3. Con MP4 y en Mac no hay casilla.
+- G4. Un fallo de la tarjeta a mitad termina en un video completo, sin archivos a medias y con `exp.graficos.respaldo.ok`.
+- G5. Cada fotograma y el sonido caen en el mismo instante con y sin la tarjeta.
