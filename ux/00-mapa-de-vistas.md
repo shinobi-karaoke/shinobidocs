@@ -19,6 +19,7 @@
 | 10 | **Sala desde el celular** | [12-sala-desde-el-celular.md](12-sala-desde-el-celular.md) | Diálogo y página web | Botón «Pedir desde el celular…» del panel de la cola |
 | 11 | **Funciones opcionales** | [13-funciones-opcionales.md](13-funciones-opcionales.md) | Bienvenida, Ajustes y avisos | Primer arranque, Ajustes y donde haga falta una función |
 | 12 | **Novedades** | [14-novedades.md](14-novedades.md) | Diálogo | Una vez por versión, y Ajustes |
+| 13 | **Salida de audio** | [15-salida-de-audio.md](15-salida-de-audio.md) | Selectores dentro de otras vistas | Cola, sala, abrir la otra pantalla, editor y Ajustes |
 | 7b | **Reproductor en otra pantalla** (0.2.0, fase 4) | [07 · Fase 4](07-reproductor.md#fase-4-de-020--ventana-secundaria-y-cola) | **Segunda ventana** de rol fijo, en la pantalla elegida | «Abrir en otra pantalla…» de la Biblioteca o de su panel de cola |
 | 2b | **Panel «Cola de reproducción»** (0.2.0, fase 4) | [02 · Fase 4](02-biblioteca.md#fase-4-de-020--ventana-secundaria-y-cola) | Panel lateral de la Biblioteca | Al abrir una sesión, «Cola {n}» de la cabecera, indicador de sesión de la barra superior |
 

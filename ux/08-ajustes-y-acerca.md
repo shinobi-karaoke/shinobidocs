@@ -1115,3 +1115,6 @@ El avance y el resultado están en una región `role="status"`; la barra lleva l
 
 ## Temas a la vista (2026-12-27)
 La lista «Tus temas» enseña los cinco primeros y, además, el predeterminado y el que está abierto o borrándose. Con siete temas o más, debajo sale «Ver los N temas», que la despliega entera, y «Ver menos», que la recoge. Si el foco va a un tema escondido, se despliega sola.
+
+## Salida de audio (2026-12-31)
+En «Reproductor», antes de «Cuenta entre canciones»: «Salida del karaoke» y «Salida del editor», cada una con su ayuda. Opciones, textos y estados en la spec [15](15-salida-de-audio.md).
